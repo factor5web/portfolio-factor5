@@ -1,4 +1,4 @@
-/* Loja da Travessa — Catálogo, filtros, guia de tamanhos, seleção e WhatsApp */
+/* Loja da Travessa — Catálogo compacto, filtros em linha, ficha de artigo e gaveta lateral de Seleção */
 const LOJA = {
   nome: "Loja da Travessa",
   whatsappNumber: "351910000000",
@@ -202,16 +202,29 @@ async function registarReservaSheets(payload) {
 const state = {
   categoria: "todas",
   tamanho: "todos",
-  // Tamanho atualmente selecionado em cada cartão (por id de produto)
-  tamanhoPorCartao: {},
-  // Lista de artigos adicionados: { key, productId, size, qty }
+  // Artigo aberto na Ficha do Artigo
+  produtoAbertoId: null,
+  // Tamanho selecionado na Ficha do Artigo
+  tamanhoAtivoFicha: "",
+  // Itens adicionados à seleção: { key, productId, size, qty }
   selecao: []
 };
 
+let ultimoTriggerProduto = null;
+let ultimoTriggerSelecao = null;
 let ultimoTriggerGuia = null;
 
 const formatarEuros = (centimos) => `${(centimos / 100).toFixed(2).replace(".", ",")} €`;
 const obterProduto = (id) => LOJA.products.find((p) => p.id === id);
+
+/* Sincronização de scroll do fundo quando qualquer painel/modal está aberto */
+function sincronizarScrollFundo() {
+  const algumAberto =
+    !document.getElementById("drawer-produto").hidden ||
+    !document.getElementById("drawer-selecao").hidden ||
+    !document.getElementById("modal-guia").hidden;
+  document.body.classList.toggle("overlay-open", algumAberto);
+}
 
 /* Ligações diretas WhatsApp */
 function iniciarLigacoesWhatsApp() {
@@ -231,52 +244,55 @@ function iniciarLigacoesWhatsApp() {
     `https://wa.me/${LOJA.whatsappNumber}?text=${encodeURIComponent(msgDuvida)}`;
 }
 
-/* Filtros */
-function iniciarFiltros() {
-  const selectCat = document.getElementById("filtro-categoria");
-  LOJA.categories.forEach((cat) => {
-    const opt = document.createElement("option");
-    opt.value = cat;
-    opt.textContent = cat;
-    selectCat.append(opt);
-  });
+/* Filtros horizontais deslizáveis */
+function renderizarBotoesFiltro() {
+  const catWrap = document.getElementById("filtro-categorias");
+  const cats = [{ value: "todas", label: "Todas" }, ...LOJA.categories.map((c) => ({ value: c, label: c }))];
 
-  const selectTam = document.getElementById("filtro-tamanho");
-  LOJA.sizes.forEach((tam) => {
-    const opt = document.createElement("option");
-    opt.value = tam;
-    opt.textContent = tam;
-    selectTam.append(opt);
-  });
+  catWrap.replaceChildren(
+    ...cats.map(({ value, label }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn";
+      btn.dataset.filterCat = value;
+      btn.textContent = label;
+      const ativo = state.categoria === value;
+      btn.classList.toggle("is-active", ativo);
+      btn.setAttribute("aria-pressed", String(ativo));
+      return btn;
+    })
+  );
+
+  const tamWrap = document.getElementById("filtro-tamanhos");
+  const tams = [{ value: "todos", label: "Todos" }, ...LOJA.sizes.map((t) => ({ value: t, label: t }))];
+
+  tamWrap.replaceChildren(
+    ...tams.map(({ value, label }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn";
+      btn.dataset.filterSize = value;
+      btn.textContent = label;
+      const ativo = state.tamanho === value;
+      btn.classList.toggle("is-active", ativo);
+      btn.setAttribute("aria-pressed", String(ativo));
+      return btn;
+    })
+  );
 }
 
 function obterProdutosFiltrados() {
   return LOJA.products.filter((produto) => {
     const matchCategoria = state.categoria === "todas" || produto.category === state.categoria;
-    const matchTamanho =
-      state.tamanho === "todos" || produto.sizes[state.tamanho] === true;
+    const matchTamanho = state.tamanho === "todos" || produto.sizes[state.tamanho] === true;
     return matchCategoria && matchTamanho;
   });
 }
 
-function obterTamanhoInicialCartao(produto) {
-  // Se o filtro de tamanho estiver ativo e existir nesse artigo, pré-seleciona-o
-  if (state.tamanho !== "todos" && produto.sizes[state.tamanho] === true) {
-    return state.tamanho;
-  }
-  const escolhido = state.tamanhoPorCartao[produto.id];
-  if (escolhido && produto.sizes[escolhido] === true) {
-    return escolhido;
-  }
-  const disponiveis = Object.entries(produto.sizes).filter(([, ok]) => ok);
-  if (disponiveis.length === 1) {
-    return disponiveis[0][0];
-  }
-  return "";
-}
-
-/* Renderização do catálogo */
+/* Grelha compacta do catálogo */
 function renderizarCatalogo() {
+  renderizarBotoesFiltro();
+
   const grelha = document.getElementById("grelha-catalogo");
   const vazio = document.getElementById("catalogo-vazio");
   const contador = document.getElementById("estado-catalogo");
@@ -306,18 +322,17 @@ function renderizarCatalogo() {
 
   grelha.replaceChildren(
     ...filtrados.map((produto) => {
-      const tamanhoAtivo = obterTamanhoInicialCartao(produto);
-      state.tamanhoPorCartao[produto.id] = tamanhoAtivo;
-
       const card = document.createElement("article");
       card.className = "product-card";
-      card.dataset.productId = produto.id;
 
-      // Espaço fotográfico neutro (4:5)
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "product-card-btn";
+      btn.dataset.openProduct = produto.id;
+      btn.setAttribute("aria-label", `Ver ficha de ${produto.name}, ${formatarEuros(produto.priceCents)}`);
+
       const fig = document.createElement("figure");
       fig.className = "photo-slot slot-product";
-      fig.setAttribute("aria-label", `Espaço reservado para fotografia de ${produto.name}`);
-
       const placeholder = document.createElement("div");
       placeholder.className = "photo-placeholder";
       const fileTag = document.createElement("span");
@@ -329,104 +344,190 @@ function renderizarCatalogo() {
       placeholder.append(fileTag, caption);
       fig.append(placeholder);
 
-      // Referência e preço alinhado
-      const topRow = document.createElement("div");
-      topRow.className = "product-top-row";
+      const metaRow = document.createElement("div");
+      metaRow.className = "card-meta-row";
       const refEl = document.createElement("span");
       refEl.className = "product-ref mono";
       refEl.textContent = produto.ref;
       const priceEl = document.createElement("span");
       priceEl.className = "product-price mono";
       priceEl.textContent = formatarEuros(produto.priceCents);
-      topRow.append(refEl, priceEl);
+      metaRow.append(refEl, priceEl);
 
-      // Nome, composição e cuidados
       const titleEl = document.createElement("h3");
       titleEl.className = "product-name";
       titleEl.textContent = produto.name;
 
-      const compEl = document.createElement("p");
-      compEl.className = "product-composition";
-      compEl.textContent = produto.composition;
+      btn.append(fig, metaRow, titleEl);
 
-      const careEl = document.createElement("p");
-      careEl.className = "product-care";
-      careEl.textContent = produto.care;
-
-      // Seletor de tamanhos com indicação de esgotado
-      const picker = document.createElement("div");
-      picker.className = "size-picker";
-
-      const pickerLabel = document.createElement("div");
-      pickerLabel.className = "size-picker-label";
-      const labelTxt = document.createElement("span");
-      labelTxt.textContent = "Tamanho";
-      const statusTxt = document.createElement("span");
-      statusTxt.className = "mono";
-      statusTxt.textContent = tamanhoAtivo ? `Selecionado: ${tamanhoAtivo}` : "Escolha um tamanho";
-      pickerLabel.append(labelTxt, statusTxt);
-
-      const btnRow = document.createElement("div");
-      btnRow.className = "size-buttons";
-      let temEsgotado = false;
-
-      Object.entries(produto.sizes).forEach(([tam, disponivel]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "size-btn";
-        btn.textContent = tam;
-        btn.dataset.action = "pick-size";
-        btn.dataset.productId = produto.id;
-        btn.dataset.size = tam;
-
-        if (!disponivel) {
-          temEsgotado = true;
-          btn.disabled = true;
-          btn.setAttribute("aria-label", `Tamanho ${tam} — esgotado`);
-          btn.title = "Esgotado";
-        } else {
-          const isSelected = tamanhoAtivo === tam;
-          btn.classList.toggle("is-selected", isSelected);
-          btn.setAttribute("aria-pressed", String(isSelected));
-          btn.setAttribute("aria-label", `Tamanho ${tam} — stock disponível`);
-        }
-
-        btnRow.append(btn);
-      });
-
-      picker.append(pickerLabel, btnRow);
-
-      if (temEsgotado) {
-        const leg = document.createElement("span");
-        leg.className = "size-soldout-legend";
-        leg.textContent = "Tamanhos rasurados encontram-se esgotados.";
-        picker.append(leg);
+      if (state.tamanho !== "todos") {
+        const stockTag = document.createElement("span");
+        stockTag.className = "card-stock-tag mono";
+        stockTag.textContent = `Tam. ${state.tamanho} em stock`;
+        btn.append(stockTag);
       }
 
-      // Botão adicionar à seleção + feedback discreto
-      const actions = document.createElement("div");
-      actions.className = "product-actions";
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "btn btn-outline btn-sm";
-      addBtn.dataset.action = "add-to-selection";
-      addBtn.dataset.productId = produto.id;
-      addBtn.textContent = "Adicionar à seleção";
-
-      const feedback = document.createElement("p");
-      feedback.className = "product-feedback";
-      feedback.id = `feedback-${produto.id}`;
-      feedback.setAttribute("aria-live", "polite");
-
-      actions.append(addBtn, feedback);
-
-      card.append(fig, topRow, titleEl, compEl, careEl, picker, actions);
+      card.append(btn);
       return card;
     })
   );
 }
 
-/* Gestão da Seleção e cálculo de totais */
+/* Ficha do Artigo (anterior / seguinte + tamanhos + adicionar) */
+function obterTamanhoInicialFicha(produto) {
+  if (state.tamanho !== "todos" && produto.sizes[state.tamanho] === true) {
+    return state.tamanho;
+  }
+  const disponiveis = Object.entries(produto.sizes).filter(([, ok]) => ok);
+  if (disponiveis.length === 1) {
+    return disponiveis[0][0];
+  }
+  return "";
+}
+
+function limparFeedbackFicha() {
+  const wrap = document.getElementById("produto-feedback-wrap");
+  wrap.hidden = true;
+  wrap.classList.remove("is-error");
+  document.getElementById("produto-feedback").textContent = "";
+  document.getElementById("btn-feedback-selecao").hidden = true;
+}
+
+function atualizarBotaoAdicionarFicha(produto) {
+  const btn = document.getElementById("btn-adicionar-selecao");
+  const temStock = Object.values(produto.sizes).some(Boolean);
+  if (!temStock) {
+    btn.disabled = true;
+    btn.textContent = "Artigo esgotado";
+    return;
+  }
+  btn.disabled = false;
+  if (state.tamanhoAtivoFicha) {
+    btn.textContent = `Adicionar — Tam. ${state.tamanhoAtivoFicha} · ${formatarEuros(produto.priceCents)}`;
+  } else {
+    btn.textContent = "Adicionar à seleção";
+  }
+}
+
+function renderizarFichaArtigo(productId) {
+  const produto = obterProduto(productId);
+  if (!produto) return;
+
+  const lista = obterProdutosFiltrados();
+  const idx = lista.findIndex((p) => p.id === productId);
+  const totalLista = lista.length;
+
+  state.produtoAbertoId = productId;
+  state.tamanhoAtivoFicha = obterTamanhoInicialFicha(produto);
+
+  document.getElementById("produto-indice").textContent = idx >= 0 ? `${idx + 1} / ${totalLista}` : "1 / 1";
+  document.getElementById("btn-prod-anterior").disabled = totalLista <= 1;
+  document.getElementById("btn-prod-seguinte").disabled = totalLista <= 1;
+
+  document.getElementById("produto-foto-ficheiro").textContent = produto.imageFile;
+  document.getElementById("produto-foto-nota").textContent = `4:5 · ${produto.photoNote}`;
+  document.getElementById("produto-categoria").textContent = produto.category;
+  document.getElementById("produto-ref-topo").textContent = produto.ref;
+  document.getElementById("produto-titulo").textContent = produto.name;
+  document.getElementById("produto-preco").textContent = formatarEuros(produto.priceCents);
+  document.getElementById("produto-composicao").textContent = produto.composition;
+  document.getElementById("produto-cuidados").textContent = produto.care;
+  document.getElementById("produto-ref-spec").textContent = produto.ref;
+
+  document.getElementById("produto-tam-estado").textContent = state.tamanhoAtivoFicha
+    ? `— ${state.tamanhoAtivoFicha}`
+    : "";
+
+  const tamanhosWrap = document.getElementById("produto-tamanhos");
+  let temEsgotado = false;
+
+  tamanhosWrap.replaceChildren(
+    ...Object.entries(produto.sizes).map(([tam, disponivel]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "size-btn";
+      btn.textContent = tam;
+      btn.dataset.sheetSize = tam;
+
+      if (!disponivel) {
+        temEsgotado = true;
+        btn.disabled = true;
+        btn.setAttribute("aria-label", `Tamanho ${tam} — esgotado`);
+        btn.title = "Esgotado";
+      } else {
+        const ativo = state.tamanhoAtivoFicha === tam;
+        btn.classList.toggle("is-selected", ativo);
+        btn.setAttribute("aria-pressed", String(ativo));
+        btn.setAttribute("aria-label", `Tamanho ${tam} — stock disponível`);
+      }
+      return btn;
+    })
+  );
+
+  document.getElementById("produto-legenda-esgotado").hidden = !temEsgotado;
+
+  const msgPeca = [
+    `Olá. Tenho uma dúvida sobre o artigo [${produto.ref}] ${produto.name} (${formatarEuros(produto.priceCents)}).`,
+    state.tamanhoAtivoFicha ? `Tamanho em vista: ${state.tamanhoAtivoFicha}` : "Tamanho em vista: ",
+    "Questão: "
+  ].join("\n");
+  document.getElementById("link-wa-peca").href =
+    `https://wa.me/${LOJA.whatsappNumber}?text=${encodeURIComponent(msgPeca)}`;
+
+  limparFeedbackFicha();
+  atualizarBotaoAdicionarFicha(produto);
+  document.getElementById("produto-scroll-body").scrollTop = 0;
+}
+
+function abrirFichaArtigo(productId, triggerEl) {
+  ultimoTriggerProduto = triggerEl || document.activeElement;
+  renderizarFichaArtigo(productId);
+  document.getElementById("drawer-produto").hidden = false;
+  sincronizarScrollFundo();
+  document.getElementById("btn-fechar-produto").focus();
+}
+
+function fecharFichaArtigo(restaurarFoco = true) {
+  const drawer = document.getElementById("drawer-produto");
+  if (drawer.hidden) return;
+  drawer.hidden = true;
+  state.produtoAbertoId = null;
+  sincronizarScrollFundo();
+  if (restaurarFoco && ultimoTriggerProduto && typeof ultimoTriggerProduto.focus === "function") {
+    ultimoTriggerProduto.focus();
+  }
+}
+
+function navegarFichaArtigo(direcao) {
+  const lista = obterProdutosFiltrados();
+  if (lista.length <= 1 || !state.produtoAbertoId) return;
+  const idx = lista.findIndex((p) => p.id === state.produtoAbertoId);
+  const novoIdx = idx === -1 ? 0 : (idx + direcao + lista.length) % lista.length;
+  renderizarFichaArtigo(lista[novoIdx].id);
+}
+
+/* Gaveta lateral de Seleção */
+function abrirGavetaSelecao(triggerEl) {
+  ultimoTriggerSelecao = triggerEl || document.getElementById("btn-abrir-selecao");
+  renderizarSelecao();
+  document.getElementById("drawer-selecao").hidden = false;
+  document.getElementById("btn-abrir-selecao").setAttribute("aria-expanded", "true");
+  sincronizarScrollFundo();
+  document.getElementById("btn-fechar-selecao").focus();
+}
+
+function fecharGavetaSelecao(restaurarFoco = true) {
+  const drawer = document.getElementById("drawer-selecao");
+  if (drawer.hidden) return;
+  drawer.hidden = true;
+  document.getElementById("btn-abrir-selecao").setAttribute("aria-expanded", "false");
+  sincronizarScrollFundo();
+  if (restaurarFoco && ultimoTriggerSelecao && typeof ultimoTriggerSelecao.focus === "function") {
+    ultimoTriggerSelecao.focus();
+  }
+}
+
+/* Gestão da Seleção e cálculo de portes */
 function calcularTotais() {
   const subtotalCents = state.selecao.reduce((acc, item) => {
     const produto = obterProduto(item.productId);
@@ -468,13 +569,14 @@ function calcularTotais() {
   };
 }
 
-function atualizarContadorTopo() {
+function atualizarContadores() {
   const totalUnidades = state.selecao.reduce((acc, item) => acc + item.qty, 0);
   document.getElementById("contador-selecao-topo").textContent = String(totalUnidades);
+  document.getElementById("selecao-contador-drawer").textContent = String(totalUnidades);
 }
 
 function renderizarSelecao() {
-  atualizarContadorTopo();
+  atualizarContadores();
 
   const lista = document.getElementById("lista-selecao");
   const vazia = document.getElementById("selecao-vazia");
@@ -489,7 +591,6 @@ function renderizarSelecao() {
         const produto = obterProduto(item.productId);
         const li = document.createElement("li");
         li.className = "selection-item";
-        li.dataset.key = item.key;
 
         const top = document.createElement("div");
         top.className = "item-top";
@@ -500,7 +601,7 @@ function renderizarSelecao() {
         title.textContent = produto.name;
         const meta = document.createElement("p");
         meta.className = "item-meta mono";
-        meta.textContent = `${produto.ref} · Tamanho ${item.size} · ${formatarEuros(produto.priceCents)}`;
+        meta.textContent = `${produto.ref} · Tam. ${item.size} · ${formatarEuros(produto.priceCents)}`;
         info.append(title, meta);
 
         const sub = document.createElement("span");
@@ -560,47 +661,46 @@ function renderizarSelecao() {
   atualizarPrevisualizacaoSeAberta();
 }
 
-function adicionarArtigoASelecao(productId) {
-  const produto = obterProduto(productId);
+function adicionarDaFicha() {
+  const produto = obterProduto(state.produtoAbertoId);
   if (!produto) return;
 
-  const tamanho = state.tamanhoPorCartao[productId];
-  const feedback = document.getElementById(`feedback-${productId}`);
+  const wrap = document.getElementById("produto-feedback-wrap");
+  const msg = document.getElementById("produto-feedback");
+  const btnVer = document.getElementById("btn-feedback-selecao");
+  const tamanho = state.tamanhoAtivoFicha;
 
   if (!tamanho || produto.sizes[tamanho] !== true) {
-    if (feedback) {
-      feedback.textContent = "Selecione primeiro um tamanho disponível.";
-    }
+    wrap.hidden = false;
+    wrap.classList.add("is-error");
+    msg.textContent = "Selecione primeiro um tamanho disponível.";
+    btnVer.hidden = true;
     return;
   }
 
-  const key = `${productId}__${tamanho}`;
+  const key = `${produto.id}__${tamanho}`;
   const existente = state.selecao.find((item) => item.key === key);
   if (existente) {
     existente.qty += 1;
   } else {
-    state.selecao.push({ key, productId, size: tamanho, qty: 1 });
+    state.selecao.push({ key, productId: produto.id, size: tamanho, qty: 1 });
   }
 
   limparErroGenerico("erro-selecao");
   renderizarSelecao();
 
-  if (feedback) {
-    feedback.textContent = `Adicionado (${tamanho}) à seleção.`;
-    setTimeout(() => {
-      if (feedback.textContent === `Adicionado (${tamanho}) à seleção.`) {
-        feedback.textContent = "";
-      }
-    }, 2400);
-  }
+  wrap.hidden = false;
+  wrap.classList.remove("is-error");
+  msg.textContent = `Adicionado (${tamanho}) à seleção.`;
+  btnVer.hidden = false;
+  btnVer.textContent = `Ver seleção (${state.selecao.reduce((acc, i) => acc + i.qty, 0)})`;
 }
 
 /* Modal: Guia de tamanhos */
 function abrirGuiaTamanhos(triggerEl) {
   ultimoTriggerGuia = triggerEl || document.activeElement;
-  const modal = document.getElementById("modal-guia");
-  modal.hidden = false;
-  document.body.classList.add("modal-open");
+  document.getElementById("modal-guia").hidden = false;
+  sincronizarScrollFundo();
   document.getElementById("btn-fechar-guia").focus();
 }
 
@@ -608,7 +708,7 @@ function fecharGuiaTamanhos() {
   const modal = document.getElementById("modal-guia");
   if (modal.hidden) return;
   modal.hidden = true;
-  document.body.classList.remove("modal-open");
+  sincronizarScrollFundo();
   if (ultimoTriggerGuia && typeof ultimoTriggerGuia.focus === "function") {
     ultimoTriggerGuia.focus();
   }
@@ -689,7 +789,7 @@ function validarFormulario() {
     errSel.hidden = false;
     alerta.textContent = "A seleção ainda não contém artigos.";
     alerta.hidden = false;
-    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("btn-explorar-vazio").focus();
     return false;
   }
 
@@ -824,56 +924,90 @@ async function copiarTexto(botao) {
 
 /* Eventos */
 function ligarEventos() {
-  // Filtros do catálogo
-  document.getElementById("filtro-categoria").addEventListener("change", (e) => {
-    state.categoria = e.target.value;
+  // Filtros horizontais
+  document.getElementById("filtro-categorias").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter-cat]");
+    if (!btn) return;
+    state.categoria = btn.dataset.filterCat;
     renderizarCatalogo();
   });
 
-  document.getElementById("filtro-tamanho").addEventListener("change", (e) => {
-    state.tamanho = e.target.value;
+  document.getElementById("filtro-tamanhos").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter-size]");
+    if (!btn) return;
+    state.tamanho = btn.dataset.filterSize;
     renderizarCatalogo();
   });
 
   const limparFiltros = () => {
     state.categoria = "todas";
     state.tamanho = "todos";
-    document.getElementById("filtro-categoria").value = "todas";
-    document.getElementById("filtro-tamanho").value = "todos";
     renderizarCatalogo();
   };
 
   document.getElementById("btn-limpar-filtros").addEventListener("click", limparFiltros);
   document.getElementById("btn-reset-vazio").addEventListener("click", limparFiltros);
 
-  // Interações nos cartões do catálogo
+  // Abrir ficha a partir do cartão compacto
   document.getElementById("grelha-catalogo").addEventListener("click", (e) => {
-    const sizeBtn = e.target.closest('button[data-action="pick-size"]');
-    if (sizeBtn && !sizeBtn.disabled) {
-      const { productId, size } = sizeBtn.dataset;
-      state.tamanhoPorCartao[productId] = size;
-
-      const card = sizeBtn.closest(".product-card");
-      card.querySelectorAll('button[data-action="pick-size"]').forEach((btn) => {
-        const ativo = btn.dataset.size === size;
-        btn.classList.toggle("is-selected", ativo);
-        btn.setAttribute("aria-pressed", String(ativo));
-      });
-      const labelStatus = card.querySelector(".size-picker-label .mono");
-      if (labelStatus) labelStatus.textContent = `Selecionado: ${size}`;
-
-      const feedback = document.getElementById(`feedback-${productId}`);
-      if (feedback) feedback.textContent = "";
-      return;
-    }
-
-    const addBtn = e.target.closest('button[data-action="add-to-selection"]');
-    if (addBtn) {
-      adicionarArtigoASelecao(addBtn.dataset.productId);
-    }
+    const btn = e.target.closest("button[data-open-product]");
+    if (!btn) return;
+    abrirFichaArtigo(btn.dataset.openProduct, btn);
   });
 
-  // Controlos da lista de seleção
+  // Controlos da Ficha do Artigo
+  document.getElementById("btn-prod-anterior").addEventListener("click", () => navegarFichaArtigo(-1));
+  document.getElementById("btn-prod-seguinte").addEventListener("click", () => navegarFichaArtigo(1));
+  document.getElementById("btn-fechar-produto").addEventListener("click", () => fecharFichaArtigo(true));
+  document.getElementById("drawer-produto").addEventListener("click", (e) => {
+    if (e.target.id === "drawer-produto") fecharFichaArtigo(true);
+  });
+
+  document.getElementById("produto-tamanhos").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-sheet-size]");
+    if (!btn || btn.disabled) return;
+
+    const produto = obterProduto(state.produtoAbertoId);
+    if (!produto) return;
+
+    state.tamanhoAtivoFicha = btn.dataset.sheetSize;
+    document.getElementById("produto-tam-estado").textContent = `— ${state.tamanhoAtivoFicha}`;
+
+    document.querySelectorAll("#produto-tamanhos .size-btn").forEach((b) => {
+      const ativo = b.dataset.sheetSize === state.tamanhoAtivoFicha;
+      b.classList.toggle("is-selected", ativo);
+      b.setAttribute("aria-pressed", String(ativo));
+    });
+
+    const msgPeca = [
+      `Olá. Tenho uma dúvida sobre o artigo [${produto.ref}] ${produto.name} (${formatarEuros(produto.priceCents)}).`,
+      `Tamanho em vista: ${state.tamanhoAtivoFicha}`,
+      "Questão: "
+    ].join("\n");
+    document.getElementById("link-wa-peca").href =
+      `https://wa.me/${LOJA.whatsappNumber}?text=${encodeURIComponent(msgPeca)}`;
+
+    limparFeedbackFicha();
+    atualizarBotaoAdicionarFicha(produto);
+  });
+
+  document.getElementById("btn-adicionar-selecao").addEventListener("click", adicionarDaFicha);
+  document.getElementById("btn-feedback-selecao").addEventListener("click", () => {
+    fecharFichaArtigo(false);
+    abrirGavetaSelecao(document.getElementById("btn-abrir-selecao"));
+  });
+
+  // Gaveta de Seleção
+  document.getElementById("btn-abrir-selecao").addEventListener("click", (e) => abrirGavetaSelecao(e.currentTarget));
+  document.getElementById("btn-fechar-selecao").addEventListener("click", () => fecharGavetaSelecao(true));
+  document.getElementById("drawer-selecao").addEventListener("click", (e) => {
+    if (e.target.id === "drawer-selecao") fecharGavetaSelecao(true);
+  });
+  document.getElementById("btn-explorar-vazio").addEventListener("click", () => {
+    fecharGavetaSelecao(false);
+    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   document.getElementById("lista-selecao").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
@@ -896,7 +1030,7 @@ function ligarEventos() {
     renderizarSelecao();
   });
 
-  // Guia de tamanhos (modal)
+  // Guia de tamanhos (modal sobreposto)
   document.querySelectorAll("[data-open-size-guide]").forEach((btn) => {
     btn.addEventListener("click", () => abrirGuiaTamanhos(btn));
   });
@@ -904,11 +1038,28 @@ function ligarEventos() {
   document.getElementById("modal-guia").addEventListener("click", (e) => {
     if (e.target.id === "modal-guia") fecharGuiaTamanhos();
   });
+
+  // Atalhos de teclado: Escape fecha a camada superior; setas navegam artigos na ficha
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") fecharGuiaTamanhos();
+    const modalGuia = document.getElementById("modal-guia");
+    const gavetaSelecao = document.getElementById("drawer-selecao");
+    const fichaProduto = document.getElementById("drawer-produto");
+
+    if (e.key === "Escape") {
+      if (!modalGuia.hidden) fecharGuiaTamanhos();
+      else if (!gavetaSelecao.hidden) fecharGavetaSelecao(true);
+      else if (!fichaProduto.hidden) fecharFichaArtigo(true);
+      return;
+    }
+
+    const focoEmCampo = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+    if (!fichaProduto.hidden && modalGuia.hidden && gavetaSelecao.hidden && !focoEmCampo) {
+      if (e.key === "ArrowLeft") navegarFichaArtigo(-1);
+      if (e.key === "ArrowRight") navegarFichaArtigo(1);
+    }
   });
 
-  // Formulário
+  // Formulário de reserva / encomenda
   document.querySelectorAll('input[name="modalidade"]').forEach((radio) => {
     radio.addEventListener("change", sincronizarModalidade);
   });
@@ -971,7 +1122,6 @@ function ligarEventos() {
 
 document.addEventListener("DOMContentLoaded", () => {
   iniciarLigacoesWhatsApp();
-  iniciarFiltros();
   renderizarCatalogo();
   sincronizarModalidade();
   ligarEventos();
