@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabinete Tília — Centro de Estética</title>
+  <meta name="description" content="Preçário e pedido de marcação por WhatsApp do Gabinete Tília. Unhas, pestanas, sobrancelhas, depilação e cuidados de rosto. Conceito demonstrativo — Portefólio Factor 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Bloco 1: Cabeçalho e abertura limpa -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Início">
+        <span class="brand-name js-brand-name">Gabinete Tília</span>
+        <span class="brand-sub">Estética</span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir navegação">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#precario">Preçário</a>
+        <a href="#regras">Regras práticas</a>
+        <a href="#contactos">Contactos</a>
+        <a href="#marcacao" class="nav-booking">
+          Marcação (<span class="js-selected-count">0</span>)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-status" id="hero-status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">A verificar horário de funcionamento...</span>
+          </p>
+
+          <h1 id="hero-heading">Cuidados de estética com horário organizado e tempo respeitado.</h1>
+
+          <p class="hero-lead">
+            Unhas, pestanas, sobrancelhas, depilação e cuidados de rosto. Consulte os preços e durações abaixo, selecione os serviços pretendidos e envie o pedido de marcação por WhatsApp.
+          </p>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Horário</dt>
+              <dd>Ter–Sex: 09h30–13h00 · 14h30–19h00<br>Sáb: 09h30–13h00 (enc. dom e seg)</dd>
+            </div>
+            <div>
+              <dt>Localização</dt>
+              <dd>Rua de Santo António, n.º 42<br>Centro, Portugal</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a href="#precario" class="btn-primary">Ver preçário e marcar</a>
+            <a href="#regras" class="text-link">Condições de remarcação</a>
+          </div>
+        </div>
+
+        <!-- Para usar fotografia real: guarde espaco.jpg nesta pasta e substitua o .photo-placeholder por <img src="espaco.jpg" alt="Receção do Gabinete Tília"> -->
+        <figure class="photo-frame photo-4x3" aria-label="Espaço reservado para fotografia do gabinete">
+          <div class="photo-placeholder">
+            <span class="photo-label">espaco.jpg · 4:3</span>
+            <p>Receção luminosa em tons neutros, paredes claras, madeira natural e luz suave de janela.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bloco 2: Preçário interativo com seleção -->
+    <section id="precario" class="services-section" aria-labelledby="precario-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Serviços e valores</p>
+            <h2 id="precario-heading">Preçário</h2>
+          </div>
+          <p class="section-note">
+            Valores indicativos com IVA incluído. Pode selecionar mais do que um serviço para calcular a duração e o total estimado da visita.
+          </p>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Filtrar serviços por categoria" id="category-tabs"></div>
+
+        <div id="services-container" class="services-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Bloco 3: Resumo e pedido de marcação -->
+    <section id="marcacao" class="booking-section" aria-labelledby="marcacao-heading">
+      <div class="container">
+        <div class="section-head booking-head">
+          <div>
+            <p class="kicker">Pedido de marcação</p>
+            <h2 id="marcacao-heading">Marcar visita</h2>
+          </div>
+          <p class="section-note">
+            O horário escolhido corresponde a uma preferência. A marcação só fica concluída após confirmação por WhatsApp.
+          </p>
+        </div>
+
+        <div class="booking-grid">
+          <form id="booking-form" class="booking-form" novalidate>
+            <fieldset class="form-block">
+              <legend>1. Data e hora preferida</legend>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="booking-date" class="field-label">Data pretendida *</label>
+                  <input type="date" id="booking-date" name="bookingDate" required>
+                  <p class="field-hint" id="date-hint">Encerrado ao domingo e à segunda-feira.</p>
+                  <div class="field-error-wrap" id="err-date-wrap" hidden>
+                    <p class="field-error" id="err-date"></p>
+                    <button type="button" class="btn-inline-link" id="btn-next-open-day">Usar próximo dia disponível</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label" id="slots-label">Hora sugerida *</span>
+                  <div class="slot-grid" role="radiogroup" aria-labelledby="slots-label" id="slot-grid"></div>
+                  <p class="field-hint" id="slot-hint">Pedido sujeito a confirmação de disponibilidade.</p>
+                  <p class="field-error" id="err-slot" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-block">
+              <legend>2. Detalhes da visita</legend>
+
+              <label class="check-row" for="removal-toggle">
+                <input type="checkbox" id="removal-toggle" name="needsRemoval">
+                <span class="check-copy">
+                  <strong>Preciso de remoção de material de outro espaço</strong>
+                  <span>Acrescenta 15 min e 5,00 € à estimativa (aplicável a verniz de gel ou unhas de gel).</span>
+                </span>
+              </label>
+
+              <div class="field">
+                <label for="booking-notes" class="field-label">Nota rápida (opcional)</label>
+                <textarea id="booking-notes" name="bookingNotes" rows="3" placeholder="Ex.: 1.ª vez, alergias a algum produto, preferência de técnica ou tom desejado"></textarea>
+              </div>
+
+              <label class="check-row" for="reminder-toggle">
+                <input type="checkbox" id="reminder-toggle" name="whatsappReminder" checked>
+                <span class="check-copy">
+                  <strong>Receber lembrete por WhatsApp na véspera</strong>
+                  <span>Enviamos uma mensagem curta no dia anterior para confirmar a hora.</span>
+                </span>
+              </label>
+            </fieldset>
+
+            <fieldset class="form-block">
+              <legend>3. Os seus dados</legend>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="customer-name" class="field-label">Nome *</label>
+                  <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ex.: Beatriz Costa" required>
+                  <p class="field-error" id="err-name" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="customer-phone" class="field-label">Telemóvel *</label>
+                  <input type="tel" id="customer-phone" name="customerPhone" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
+                  <p class="field-error" id="err-phone" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn-primary btn-submit" id="submit-booking">
+                Enviar pedido por WhatsApp
+              </button>
+              <button type="button" class="btn-outline" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">
+                Pré-visualizar mensagem
+              </button>
+            </div>
+
+            <p class="payment-note">Sem pagamento online. O pagamento é efetuado no gabinete após o serviço.</p>
+
+            <div class="fallback-box" id="fallback-box" role="status" hidden>
+              <p>O resumo está pronto para envio. Se o WhatsApp não abriu automaticamente, utilize a ligação abaixo:</p>
+              <a id="fallback-wa-link" class="text-link" href="#marcacao">Abrir WhatsApp</a>
+            </div>
+
+            <div class="preview-panel" id="preview-panel" hidden>
+              <pre id="preview-text"></pre>
+              <button type="button" class="btn-small" id="copy-preview">Copiar texto</button>
+            </div>
+          </form>
+
+          <aside class="booking-summary" aria-label="Resumo dos serviços selecionados">
+            <div class="summary-head">
+              <h3>Resumo da visita</h3>
+              <button type="button" class="btn-clear" id="clear-services" hidden>Limpar</button>
+            </div>
+
+            <div id="selected-list" class="selected-list"></div>
+
+            <dl class="summary-totals">
+              <div>
+                <dt>Duração estimada</dt>
+                <dd id="summary-duration">0 min</dd>
+              </div>
+              <div class="summary-total-row">
+                <dt>Valor estimado</dt>
+                <dd id="summary-total">0,00 €</dd>
+              </div>
+            </dl>
+
+            <p class="summary-footnote">
+              Os valores e tempos podem sofrer ligeiro ajuste conforme o estado das unhas, pelo ou pele.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco 4: Regras práticas e remarcação -->
+    <section id="regras" class="rules-section" aria-labelledby="regras-heading">
+      <div class="container rules-grid">
+        <div>
+          <p class="kicker">Informação útil</p>
+          <h2 id="regras-heading">Regras práticas</h2>
+
+          <dl class="rules-list">
+            <div>
+              <dt>Desmarcação e remarcação</dt>
+              <dd>Pedimos que avise com pelo menos 24 horas de antecedência, de forma a disponibilizar o horário a outra cliente.</dd>
+            </div>
+            <div>
+              <dt>Tolerância de atraso</dt>
+              <dd>Tolerância máxima de 10 minutos. Após esse período, poderá ser necessário encurtar o serviço ou remarcar a visita.</dd>
+            </div>
+            <div>
+              <dt>Estacionamento próximo</dt>
+              <dd>Estacionamento público tarifado na rua adjacente e parque descoberto gratuito a cerca de 3 minutos a pé.</dd>
+            </div>
+            <div>
+              <dt>Confirmação da marcação</dt>
+              <dd>Os pedidos enviados por WhatsApp são respondidos dentro do horário de funcionamento e ficam ativos após confirmação escrita.</dd>
+            </div>
+          </dl>
+
+          <div class="reschedule-row">
+            <p>Já tem uma marcação feita e precisa de alterar o dia ou a hora?</p>
+            <a id="reschedule-wa" class="btn-outline btn-reschedule" href="#regras">Precisa de remarcar?</a>
+          </div>
+        </div>
+
+        <!-- Para usar fotografia real: guarde detalhe.jpg nesta pasta e substitua o .photo-placeholder por <img src="detalhe.jpg" alt="Bancada de estética organizada"> -->
+        <figure class="photo-frame photo-4x5" aria-label="Espaço reservado para fotografia de detalhe">
+          <div class="photo-placeholder">
+            <span class="photo-label">detalhe.jpg · 4:5</span>
+            <p>Bancada de estética organizada com toalhas de algodão dobradas, frascos discretos e foco suave.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bloco 5: Rodapé -->
+  <footer id="contactos" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand js-brand-name">Gabinete Tília</p>
+        <p class="footer-line" id="footer-address">Rua de Santo António, n.º 42, r/c Esq. — 2000-000 Centro, Portugal</p>
+        <p class="footer-line">Terça a sexta: 09h30–13h00 e 14h30–19h00 · Sábado: 09h30–13h00</p>
+        <p class="footer-line">Encerrado ao domingo e à segunda-feira</p>
+      </div>
+
+      <div class="footer-contacts">
+        <p class="footer-line">Telemóvel: <a id="footer-phone" href="tel:+351910000000">+351 910 000 000</a></p>
+        <p class="footer-line">E-mail: <a id="footer-email" href="mailto:marcacoes@exemplo-factor5.pt">marcacoes@exemplo-factor5.pt</a></p>
+        <p class="footer-line"><a id="footer-wa" href="#contactos">Enviar mensagem por WhatsApp</a></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Conceito demonstrativo — Portefólio Factor 5</p>
+      <p>Morada, contactos e preçário fictícios.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobile-bar" hidden>
+    <div class="mobile-bar-meta">
+      <span id="mobile-bar-info">0 serviços · 0 min</span>
+      <strong id="mobile-bar-total">0,00 €</strong>
+    </div>
+    <a href="#marcacao" class="btn-primary btn-bar">Marcar</a>
+  </div>
+</body>
+</html>

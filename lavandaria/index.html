@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lavandaria Factor 5 — Simulador de Orçamento Online</title>
+  <meta name="description" content="Conceito demonstrativo de lavandaria com simulador de preços para restauração, alojamento local e particulares. Portefólio Factor 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+            <circle cx="12" cy="13" r="4.5"></circle>
+            <circle cx="8" cy="6.5" r="0.8" fill="currentColor"></circle>
+            <circle cx="11" cy="6.5" r="0.8" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">Lavandaria</span>
+          <span class="brand-name js-brand-name">Factor 5</span>
+        </span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#restauracao">Restauração</a>
+        <a href="#precario">Preçário</a>
+        <a href="#contactos">Contactos</a>
+        <a href="#simulador" class="nav-cta">Pedir Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="hero-badge">Entrega em 24h–48h · Recolha disponível</p>
+          <h1>Roupa impecável para a sua casa ou negócio, sem perder tempo.</h1>
+          <p class="hero-subtitle">
+            Calcule o valor estimado em segundos — por quantidade para restauração e empresas, ou por peso para particulares — e envie o pedido pronto pelo WhatsApp.
+          </p>
+        </div>
+
+        <div id="simulador" class="simulator-card" aria-labelledby="sim-heading">
+          <div class="sim-header">
+            <h2 id="sim-heading">Simulador de Preços</h2>
+            <p>Orçamento rápido por quantidade ou peso — Ideal para restauração e particulares</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <div class="tabs" role="tablist" aria-label="Tipo de cliente">
+                <button type="button" role="tab" class="tab-btn is-active" id="tab-restauracao" data-tab="restauracao" aria-selected="true" aria-controls="panel-restauracao">
+                  Restauração / Quantidade
+                </button>
+                <button type="button" role="tab" class="tab-btn" id="tab-particulares" data-tab="particulares" aria-selected="false" aria-controls="panel-particulares">
+                  Por Peso (kg)
+                </button>
+              </div>
+
+              <div class="service-group" aria-label="Serviços pretendidos">
+                <button type="button" class="service-btn is-active" data-service="lavar" aria-pressed="true">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>Lavar</span>
+                </button>
+                <button type="button" class="service-btn" data-service="secar" aria-pressed="false">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>Secar</span>
+                </button>
+                <button type="button" class="service-btn" data-service="engomar" aria-pressed="false">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>Engomar</span>
+                </button>
+              </div>
+
+              <div class="preset-row">
+                <span class="preset-label">Atalhos rápidos:</span>
+                <button type="button" class="preset-btn" id="preset-restaurante">Exemplo Restaurante</button>
+                <button type="button" class="preset-btn" id="preset-al">Exemplo AL</button>
+                <button type="button" class="preset-btn preset-clear" id="preset-clear">Limpar</button>
+              </div>
+
+              <div id="panel-restauracao" role="tabpanel" aria-labelledby="tab-restauracao" class="tab-panel">
+                <div id="restauracao-items" class="items-grid"></div>
+              </div>
+
+              <div id="panel-particulares" role="tabpanel" aria-labelledby="tab-particulares" class="tab-panel" hidden>
+                <div class="kg-card">
+                  <div class="item-meta">
+                    <span class="item-title">Roupa do dia a dia (ao kg)</span>
+                    <span class="item-unit">Mínimo recomendado: 5 kg · dobragem simples incluída ao engomar</span>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="kg-minus" aria-label="Diminuir quilos">−</button>
+                    <output class="step-value" id="kg-value" aria-live="polite">6 kg</output>
+                    <button type="button" class="step-btn" id="kg-plus" aria-label="Aumentar quilos">+</button>
+                  </div>
+                </div>
+
+                <h3 class="sub-heading">Peças grandes (preço fixo por unidade)</h3>
+                <p class="sub-note">Lavagem e secagem incluídas, independentemente dos serviços acima.</p>
+                <div id="particulares-large-items" class="items-grid"></div>
+              </div>
+
+              <label class="pickup-card" for="pickup-toggle">
+                <input type="checkbox" id="pickup-toggle">
+                <span class="pickup-copy">
+                  <strong>Recolha e entrega ao domicílio</strong>
+                  <span id="pickup-status">Opcional: +4,00 € (grátis em pedidos ≥ 50,00 €)</span>
+                </span>
+              </label>
+            </div>
+
+            <aside class="sim-summary" aria-label="Resumo do orçamento">
+              <p class="summary-label">Total Estimado</p>
+              <p class="summary-total" id="summary-total" aria-live="polite">62,50 €</p>
+              <p class="summary-tax">Valores indicativos com IVA incluído, sujeitos a confirmação.</p>
+
+              <p class="sim-notice" id="sim-notice" role="status" aria-live="polite" hidden></p>
+
+              <ul class="summary-breakdown" id="summary-breakdown"></ul>
+
+              <a id="wa-btn" class="btn-primary" href="#simulador" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Pedir Orçamento por WhatsApp</span>
+              </a>
+
+              <div class="summary-secondary">
+                <button type="button" class="btn-ghost" id="preview-toggle" aria-expanded="false" aria-controls="preview-box">
+                  Pré-visualizar mensagem
+                </button>
+              </div>
+
+              <div class="preview-box" id="preview-box" hidden>
+                <pre id="preview-text"></pre>
+                <button type="button" class="btn-copy" id="copy-btn">Copiar mensagem</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Simples e rápido</p>
+          <h2>Como funciona</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Simule e envie pelo WhatsApp</h3>
+            <p>Escolha as peças ou o peso, selecione os serviços e envie o resumo pré-preenchido em segundos.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Entregue ou agende recolha</h3>
+            <p>Traga a roupa à loja ou solicite recolha programada no seu domicílio, restaurante ou alojamento local.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Receba pronto a usar</h3>
+            <p>Devolvemos tudo lavado, higienizado, dobrado ou engomado dentro do prazo combinado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="restauracao" class="section">
+      <div class="container b2b-grid">
+        <div>
+          <p class="eyebrow">B2B · Restauração e Empresas</p>
+          <h2>Tratamento de têxteis pensado para quem não pode parar.</h2>
+          <p class="section-text">
+            Apoiamos restaurantes, cafés, clínicas e unidades de alojamento local com recolha periódica, prazos fiáveis e faturação mensal simplificada.
+          </p>
+          <ul class="check-list">
+            <li>Recolha e entrega programadas (diária, bissemanal ou semanal)</li>
+            <li>Faturação mensal consolidada com detalhe por entrega</li>
+            <li>Remoção de nódoas difíceis e acabamento engomado</li>
+            <li>Prioridade de resposta por WhatsApp para reposições urgentes</li>
+          </ul>
+          <button type="button" class="btn-outline" id="btn-b2b-simulate">
+            Simular pedido de restauração
+          </button>
+        </div>
+
+        <div class="b2b-card">
+          <h3>Perfis mais frequentes</h3>
+          <div class="b2b-pill-row">
+            <span>Restaurantes e cafés</span>
+            <span>Alojamento local</span>
+            <span>Clínicas e estética</span>
+            <span>Ginásios</span>
+            <span>Eventos e catering</span>
+          </div>
+          <p class="b2b-note">
+            Precisa de um plano recorrente com volume semanal fixo? Envie a estimativa no simulador e indique a periodicidade no WhatsApp para receber proposta dedicada.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="precario" class="section section-cream">
+      <div class="container">
+        <div class="section-heading section-heading-dark">
+          <p class="eyebrow eyebrow-dark">Transparência total</p>
+          <h2>Preçário de Referência</h2>
+          <p>Valores indicativos com IVA incluído. Preços especiais disponíveis para contratos mensais.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>Restauração / Empresas (por unidade)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Artigo</th>
+                    <th>Lavar</th>
+                    <th>+ Secar</th>
+                    <th>+ Engomar</th>
+                    <th>Completo</th>
+                  </tr>
+                </thead>
+                <tbody id="pricing-restauracao-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pricing-stack">
+            <div class="pricing-card">
+              <h3>Particulares (ao kg)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Serviço</th>
+                      <th>Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pricing-kg-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="pricing-card">
+              <h3>Peças Grandes (preço fixo)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Peça</th>
+                      <th>Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pricing-large-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container faq-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Dúvidas comuns</p>
+          <h2>Perguntas Frequentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Qual é o prazo médio de entrega?</summary>
+            <p>Para roupa do dia a dia e pedidos correntes, o prazo habitual é de 24 a 48 horas úteis. Edredões e lotes de maior dimensão são confirmados no momento da recolha.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O valor calculado no simulador é definitivo?</summary>
+            <p>Não. O simulador apresenta um valor indicativo para facilitar a decisão. O montante final é confirmado após pesagem ou contagem das peças e avaliação de nódoas especiais.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como funciona a recolha grátis?</summary>
+            <p>A taxa de recolha e entrega é de 4,00 € no raio demonstrativo de 10 km e passa automaticamente a grátis em pedidos iguais ou superiores a 50,00 €.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Fazem recolhas regulares para restaurantes e AL?</summary>
+            <p>Sim. É possível definir dias fixos de recolha e entrega com faturação mensal. Basta enviar uma simulação inicial pelo WhatsApp indicando a frequência pretendida.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contactos" class="section">
+      <div class="container contacts-grid">
+        <div class="contact-card">
+          <p class="eyebrow">Contactos</p>
+          <h2>Fale connosco</h2>
+          <p class="section-text">Resposta rápida por WhatsApp para orçamentos, dúvidas e agendamento de recolhas.</p>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Morada demonstrativa</dt>
+              <dd id="contact-address">Rua do Comércio, n.º 123 — Centro da Vila (raio de recolha: 10 km)</dd>
+            </div>
+            <div>
+              <dt>Horário</dt>
+              <dd>Seg–Sex: 08h30–19h30 · Sáb: 09h00–13h00 · Dom: Encerrado</dd>
+            </div>
+            <div>
+              <dt>Telefone</dt>
+              <dd><a id="contact-phone" href="tel:+351910000000">+351 910 000 000</a></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a id="contact-email" href="mailto:geral@exemplo-factor5.pt">geral@exemplo-factor5.pt</a></dd>
+            </div>
+          </dl>
+
+          <a id="contact-wa" class="btn-primary btn-inline" href="#simulador" target="_blank" rel="noopener noreferrer">
+            Abrir WhatsApp
+          </a>
+        </div>
+
+        <div class="map-card" aria-label="Área de cobertura demonstrativa">
+          <div class="map-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3>Zona de cobertura local</h3>
+          <p>Espaço reservado para incorporar o mapa do Google Maps do cliente final.</p>
+          <span class="map-pill">Raio de recolha demonstrativo: 10 km</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="js-brand-name">Factor 5</strong> — Lavandaria
+      </div>
+      <p class="demo-note">Conceito demonstrativo — Portefólio Factor 5</p>
+      <p class="copyright">© <span id="current-year">2026</span> · Dados, preços e contactos meramente ilustrativos.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" aria-label="Resumo rápido">
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-label">Total estimado</span>
+      <strong id="mobile-total">62,50 €</strong>
+    </div>
+    <a id="mobile-wa-btn" class="btn-primary btn-compact" href="#simulador" target="_blank" rel="noopener noreferrer">
+      WhatsApp
+    </a>
+  </div>
+</body>
+</html>
