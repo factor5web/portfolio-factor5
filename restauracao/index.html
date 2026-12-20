@@ -3,318 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forno &amp; Chapa — Pizzas em Forno de Pedra e Hambúrgueres</title>
-  <meta name="description" content="Ementa digital, horários de entrega e pedidos por WhatsApp da Forno &amp; Chapa. Conceito demonstrativo — Portefólio Factor 5.">
+  <title>Taberna da Calçada — Forno de Lenha &amp; Mesa de Partilha</title>
+  <meta name="description" content="Pizzas de massa mãe, petiscos de partilha, vinhos selecionados e reserva de mesa em Santarém. Conceito demonstrativo — Portefólio Factor 5.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#topo" class="brand" aria-label="Início">
-        <span class="brand-name js-brand-name">Forno &amp; Chapa</span>
-        <span class="brand-sub">Pizzas e hambúrgueres</span>
-      </a>
+  <!-- Bloco 1: Cabeçalho editorial e abertura -->
+  <header class="site-header" id="topo">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <a href="#topo" class="brand" aria-label="Taberna da Calçada — Início">
+          <span class="brand-name">Taberna da Calçada</span>
+          <span class="brand-sub">Forno de Lenha &amp; Mesa de Partilha</span>
+        </a>
 
-      <div class="header-status" id="header-status" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="js-status-short">A verificar horário...</span>
+        <nav class="topnav" aria-label="Navegação principal">
+          <a href="#ementa">Ementa</a>
+          <a href="#casa">A Casa</a>
+          <a href="#contactos">Contactos</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm header-reserve" id="header-reserve-btn" aria-haspopup="dialog" aria-controls="action-drawer">
+            Reservar mesa
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="header-order-btn" aria-haspopup="dialog" aria-controls="action-drawer">
+            <span>Pedido</span>
+            <span class="mono btn-count js-cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero">
+      <div class="hero-copy">
+        <p class="status-line">
+          <span class="status-dot" id="status-indicator" aria-hidden="true"></span>
+          <span class="mono" id="status-text">A verificar horário...</span>
+        </p>
+
+        <h1>Pizzas de massa mãe e petiscos para dividir à mesa.</h1>
+
+        <p class="hero-lead">
+          Massa de fermentação natural de 48 horas, cozida em forno de lenha, ao lado de queijos, enchidos e pratos simples para partilhar. Reserve mesa ou organize o seu pedido para levar ou receber em casa.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#ementa" class="btn btn-primary">Ver ementa</a>
+          <button type="button" class="btn btn-outline" id="hero-reserve-btn" aria-haspopup="dialog" aria-controls="action-drawer">
+            Reservar mesa
+          </button>
+        </div>
+
+        <dl class="hero-facts">
+          <div>
+            <dt>Horário</dt>
+            <dd class="mono">Ter–Dom: 12h00–15h00 · 19h00–23h00<br>Segunda-feira: Encerrado</dd>
+          </div>
+          <div>
+            <dt>Morada</dt>
+            <dd>Travessa da Calçada, n.º 18<br>2000-000 Santarém, Portugal</dd>
+          </div>
+          <div>
+            <dt>WhatsApp direto</dt>
+            <dd><a id="header-wa-link" class="text-link mono" href="#contactos">+351 910 000 000</a></dd>
+          </div>
+        </dl>
       </div>
 
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir navegação">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-        <a href="#horarios">Horários</a>
-        <a href="#ementa">Ementa</a>
-        <a href="#pedido" class="nav-order">
-          Pedido (<span class="js-cart-count">0</span>)
-        </a>
-      </nav>
+      <figure class="editorial-frame frame-sala">
+        <img id="sala-img" src="sala.jpg" alt="Mesa de carvalho com louça de grés bege e jarro de terracota na Taberna da Calçada">
+        <figcaption class="frame-fallback" id="sala-fallback" hidden>
+          <span class="mono fallback-tag">sala.jpg</span>
+          <span class="fallback-desc">Proporção 4:3 — Guarde a imagem da sala com este nome na mesma pasta do ficheiro index.html.</span>
+        </figcaption>
+      </figure>
     </div>
   </header>
 
-  <main id="topo">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="status-line" id="hero-status" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="status-detail">A verificar horário de funcionamento...</span>
+  <main>
+    <!-- Bloco 2: Ementa interativa em folha editorial -->
+    <section id="ementa" class="section" aria-labelledby="ementa-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">01 / Ementa</p>
+            <h2 id="ementa-title">Carta do dia</h2>
           </div>
-
-          <h1 class="js-brand-title">Pizzas em forno de pedra e hambúrgueres feitos na chapa.</h1>
-
-          <p class="hero-lead">
-            Massa aberta à mão, hambúrgueres em pão brioche e acompanhamentos feitos na hora.
-            Peça para levantar ao balcão ou receber em casa sem passar por aplicações de terceiros.
+          <p class="section-note">
+            Adicione diretamente com <strong>+</strong> ou escolha <strong>Personalizar</strong> para acrescentar extras, pedir ajustes ou deixar uma observação específica para a cozinha. Preços com IVA incluído.
           </p>
-
-          <div class="hero-meta">
-            <span>Rua da Fonte, n.º 18 — Centro</span>
-            <span class="meta-sep" aria-hidden="true">/</span>
-            <span>Entregas: 25–45 min</span>
-          </div>
-
-          <div class="hero-actions">
-            <a href="#ementa" class="btn-primary">Ver ementa</a>
-            <a href="#horarios" class="btn-link">Zonas e taxas de entrega</a>
-          </div>
         </div>
 
-        <figure class="photo-frame photo-4x3" aria-label="Espaço reservado para fotografia principal">
-          <div class="photo-placeholder">
-            <span class="photo-tag">Fotografia · 4:3</span>
-            <p>Pizza acabada de sair do forno sobre tábua de madeira, com luz natural lateral e plano ligeiramente inclinado.</p>
+        <div class="category-tabs" role="tablist" aria-label="Categorias da ementa" id="category-tabs"></div>
+
+        <div class="menu-list" id="menu-list" aria-live="polite"></div>
+
+        <figure class="menu-feature">
+          <div class="editorial-frame frame-pizza">
+            <img id="pizza-img" src="pizza.jpg" alt="Pizza de massa mãe acabada de sair do forno com presunto curado e rúcula">
+            <div class="frame-fallback" id="pizza-fallback" hidden>
+              <span class="mono fallback-tag">pizza.jpg</span>
+              <span class="fallback-desc">Proporção 3:2 — Guarde a imagem da pizza com este nome na mesma pasta do ficheiro index.html.</span>
+            </div>
           </div>
+          <figcaption class="menu-feature-caption">
+            <p class="feature-kicker mono">Do forno</p>
+            <h3>Fermentação lenta, farinha moída em pedra e ingredientes da época.</h3>
+            <p>
+              Todas as pizzas podem levar notas individuais de confeção — massa bem passada, corte à escolha, ingrediente retirado ou extras como burrata fresca e presunto curado.
+            </p>
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="horarios" class="info-strip" aria-labelledby="horarios-heading">
-      <div class="container">
-        <h2 id="horarios-heading" class="visually-hidden">Horários e entregas ao domicílio</h2>
+    <!-- Bloco 3: Na mesa ou para levar -->
+    <section id="casa" class="section section-paper" aria-labelledby="casa-title">
+      <div class="container house-grid">
+        <div>
+          <p class="eyebrow mono">02 / Na mesa ou para levar</p>
+          <h2 id="casa-title">Notas práticas</h2>
 
-        <div class="info-grid">
-          <div class="info-col">
-            <p class="kicker">Balcão e sala</p>
-            <p class="info-main">Terça a domingo</p>
-            <p class="info-detail">12h00–15h00 e 18h30–23h00. Encerra à segunda-feira.</p>
-          </div>
-
-          <div class="info-col">
-            <p class="kicker">Entregas ao domicílio</p>
-            <p class="info-main">12h15–14h30 · 19h00–22h30</p>
-            <p class="info-detail">Pedido mínimo de 12,00 € para entrega. Sem mínimo ao balcão.</p>
-          </div>
-
-          <div class="info-col">
-            <p class="kicker">Zonas, taxas e tempos</p>
-            <ul class="zone-list">
-              <li>
-                <span>Levantamento ao balcão</span>
-                <strong>0,00 € · 15–20 min</strong>
-              </li>
-              <li>
-                <span>Zona A (até 3 km)</span>
-                <strong>2,00 € · 25–35 min</strong>
-              </li>
-              <li>
-                <span>Zona B (3 a 6 km)</span>
-                <strong>3,50 € · 35–45 min</strong>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="ementa" class="menu-section" aria-labelledby="ementa-heading">
-      <div class="container">
-        <div class="menu-head">
-          <div>
-            <p class="kicker">Carta do dia</p>
-            <h2 id="ementa-heading">Ementa</h2>
-          </div>
-          <p class="menu-note">Preços com IVA incluído. Indique alergias ou alterações nas observações do pedido.</p>
+          <ol class="notes-list">
+            <li>
+              <span class="mono note-index">01</span>
+              <div>
+                <h3>Reservas e grupos</h3>
+                <p>Aceitamos reservas para almoço e jantar até às 22h00, de terça a domingo. Para mesas acima de 10 pessoas, indique o número e o turno nas observações.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono note-index">02</span>
+              <div>
+                <h3>Levantamento e entregas</h3>
+                <p>O levantamento ao balcão não tem valor mínimo. Entregas ao domicílio disponíveis por zona (2,50 € a 4,50 €), sujeitas a confirmação de tempo por WhatsApp.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono note-index">03</span>
+              <div>
+                <h3>Alergénios e pagamentos</h3>
+                <p>As massas contêm glúten e existem opções vegetarianas assinaladas na ementa. Aceitamos Multibanco, MB WAY e numerário, pagos no restaurante ou na entrega.</p>
+              </div>
+            </li>
+          </ol>
         </div>
 
-        <div class="category-tabs" role="tablist" aria-label="Filtrar ementa por categoria" id="category-tabs"></div>
-
-        <div id="menu-container" class="menu-container" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section id="pedido" class="order-section" aria-labelledby="pedido-heading">
-      <div class="container">
-        <div class="order-head">
-          <p class="kicker">Encomenda direta</p>
-          <h2 id="pedido-heading">Concluir pedido</h2>
-          <p class="order-intro">
-            Revise os artigos, preencha os dados abaixo e envie o resumo já preparado por WhatsApp. O pagamento é efetuado na entrega ou ao balcão.
+        <aside class="house-aside">
+          <p class="aside-title">Prefere jantar na sala ou na esplanada?</p>
+          <p class="aside-copy">
+            O pedido de reserva segue estruturado por WhatsApp e fica confirmado assim que respondermos com a mesa atribuída.
           </p>
-        </div>
-
-        <div class="order-grid">
-          <form id="order-form" class="order-form" novalidate>
-            <fieldset class="form-block">
-              <legend>1. Como prefere receber o pedido?</legend>
-              <div class="choice-row">
-                <label class="choice-option" id="label-entrega">
-                  <input type="radio" name="fulfillment" value="entrega" checked>
-                  <span class="choice-text">
-                    <strong>Entrega ao domicílio</strong>
-                    <span>Mínimo 12,00 € · 25–45 min</span>
-                  </span>
-                </label>
-                <label class="choice-option" id="label-levantamento">
-                  <input type="radio" name="fulfillment" value="levantamento">
-                  <span class="choice-text">
-                    <strong>Levantamento ao balcão</strong>
-                    <span>Sem taxa · 15–20 min</span>
-                  </span>
-                </label>
-              </div>
-
-              <div class="zone-fieldset" id="delivery-zone-wrap">
-                <label for="delivery-zone" class="field-label">Zona de entrega</label>
-                <select id="delivery-zone" name="deliveryZone">
-                  <option value="zona_a">Zona A — até 3 km (2,00 € · 25–35 min)</option>
-                  <option value="zona_b">Zona B — 3 a 6 km (3,50 € · 35–45 min)</option>
-                </select>
-              </div>
-            </fieldset>
-
-            <fieldset class="form-block">
-              <legend>2. Os seus dados</legend>
-              <div class="field-grid">
-                <div class="field">
-                  <label for="customer-name" class="field-label">Nome *</label>
-                  <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ex.: Inês Mendes" required>
-                  <p class="field-error" id="err-name" hidden></p>
-                </div>
-
-                <div class="field">
-                  <label for="customer-phone" class="field-label">Telemóvel *</label>
-                  <input type="tel" id="customer-phone" name="customerPhone" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
-                  <p class="field-error" id="err-phone" hidden></p>
-                </div>
-              </div>
-
-              <div id="address-fields" class="address-fields">
-                <div class="field">
-                  <label for="customer-address" class="field-label">Morada *</label>
-                  <input type="text" id="customer-address" name="customerAddress" autocomplete="street-address" placeholder="Rua, número e lote">
-                  <p class="field-error" id="err-address" hidden></p>
-                </div>
-
-                <div class="field-grid">
-                  <div class="field">
-                    <label for="customer-postal" class="field-label">Código postal *</label>
-                    <input type="text" id="customer-postal" name="customerPostal" inputmode="numeric" maxlength="8" autocomplete="postal-code" placeholder="0000-000">
-                    <p class="field-error" id="err-postal" hidden></p>
-                  </div>
-
-                  <div class="field">
-                    <label for="customer-complement" class="field-label">Andar / campainha (opcional)</label>
-                    <input type="text" id="customer-complement" name="customerComplement" placeholder="Ex.: 2.º Esq.">
-                  </div>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="order-notes" class="field-label">Observações (opcional)</label>
-                <textarea id="order-notes" name="orderNotes" rows="3" placeholder="Ex.: sem cebola no hambúrguer, bebida cola, pão de alho bem tostado"></textarea>
-              </div>
-            </fieldset>
-
-            <fieldset class="form-block">
-              <legend>3. Método de pagamento</legend>
-              <div class="payment-row">
-                <label class="choice-option">
-                  <input type="radio" name="payment" value="MB WAY" checked>
-                  <span class="choice-text">
-                    <strong>MB WAY</strong>
-                    <span>Indicamos o número na resposta</span>
-                  </span>
-                </label>
-
-                <label class="choice-option">
-                  <input type="radio" name="payment" value="Multibanco">
-                  <span class="choice-text">
-                    <strong id="payment-card-label">Multibanco na entrega</strong>
-                    <span>Terminal portátil</span>
-                  </span>
-                </label>
-
-                <label class="choice-option">
-                  <input type="radio" name="payment" value="Dinheiro">
-                  <span class="choice-text">
-                    <strong>Dinheiro</strong>
-                    <span>No momento da entrega ou levantamento</span>
-                  </span>
-                </label>
-              </div>
-
-              <div class="field change-field" id="change-wrap" hidden>
-                <label for="cash-change" class="field-label">Precisa de troco para... (opcional)</label>
-                <input type="text" id="cash-change" name="cashChange" placeholder="Ex.: 20 € ou 50 €">
-              </div>
-            </fieldset>
-
-            <div class="form-alert" id="form-alert" role="alert" hidden></div>
-
-            <div class="form-submit-row">
-              <button type="submit" class="btn-primary btn-submit" id="submit-order">
-                Concluir pedido por WhatsApp
-              </button>
-              <button type="button" class="btn-outline" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">
-                Pré-visualizar mensagem
-              </button>
-            </div>
-
-            <div class="order-success" id="order-success" role="status" hidden>
-              <p>O resumo foi preparado para envio no WhatsApp. Se não abriu automaticamente, utilize a ligação abaixo:</p>
-              <a id="fallback-wa-link" class="btn-link" href="#pedido">Abrir WhatsApp novamente</a>
-            </div>
-
-            <div class="preview-panel" id="preview-panel" hidden>
-              <pre id="preview-text"></pre>
-              <button type="button" class="btn-small" id="copy-preview">Copiar texto</button>
-            </div>
-          </form>
-
-          <aside class="order-summary" aria-label="Resumo do pedido">
-            <div class="summary-head">
-              <h3>O seu pedido</h3>
-              <button type="button" class="btn-text" id="clear-cart" hidden>Limpar</button>
-            </div>
-
-            <div id="cart-items" class="cart-items"></div>
-
-            <dl class="summary-totals">
-              <div>
-                <dt>Subtotal</dt>
-                <dd id="summary-subtotal">0,00 €</dd>
-              </div>
-              <div>
-                <dt id="summary-fee-label">Entrega (Zona A)</dt>
-                <dd id="summary-fee">2,00 €</dd>
-              </div>
-              <div class="summary-eta-row">
-                <dt>Tempo estimado</dt>
-                <dd id="summary-eta">25–35 min</dd>
-              </div>
-              <div class="summary-grand-row">
-                <dt>Total</dt>
-                <dd id="summary-total">0,00 €</dd>
-              </div>
-            </dl>
-
-            <p class="min-order-note" id="min-order-note" hidden></p>
-          </aside>
-        </div>
+          <div class="aside-actions">
+            <button type="button" class="btn btn-primary" id="reserve-inline-btn" aria-haspopup="dialog" aria-controls="action-drawer">
+              Pedir reserva de mesa
+            </button>
+            <a id="change-reservation-wa" class="btn btn-outline" href="#contactos">Alterar ou cancelar reserva</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- Bloco 4: Rodapé editorial -->
+  <footer id="contactos" class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="footer-brand js-brand-name">Forno &amp; Chapa</p>
-        <p class="footer-line" id="footer-address">Rua da Fonte, n.º 18 — Centro, Portugal</p>
-        <p class="footer-line">Terça a domingo: 12h00–15h00 e 18h30–23h00 · Encerra à segunda-feira</p>
+        <p class="footer-brand">Taberna da Calçada</p>
+        <p>Travessa da Calçada, n.º 18 — 2000-000 Santarém, Portugal</p>
+        <p class="mono footer-hours">Ter–Dom: 12h00–15h00 · 19h00–23h00 | Segunda-feira: Encerrado</p>
       </div>
 
-      <div class="footer-contacts">
-        <p class="footer-line">Telemóvel: <a id="footer-phone" href="tel:+351910000000">+351 910 000 000</a></p>
-        <p class="footer-line">E-mail: <a id="footer-email" href="mailto:pedidos@exemplo-factor5.pt">pedidos@exemplo-factor5.pt</a></p>
+      <div class="footer-links">
+        <p>Telefone / WhatsApp: <a id="footer-phone" class="mono text-link" href="tel:+351910000000">+351 910 000 000</a></p>
+        <p>E-mail: <a id="footer-email" class="text-link" href="mailto:mesa@exemplo-factor5.pt">mesa@exemplo-factor5.pt</a></p>
+        <p><a id="footer-wa" class="text-link" href="#contactos">Falar connosco no WhatsApp</a></p>
       </div>
     </div>
 
@@ -324,12 +192,323 @@
     </div>
   </footer>
 
+  <!-- Barra fixa em telemóvel quando existem pratos no pedido -->
   <div class="mobile-bar" id="mobile-bar" hidden>
-    <div class="mobile-bar-meta">
-      <span id="mobile-bar-count">0 artigos</span>
-      <strong id="mobile-bar-total">0,00 €</strong>
+    <div class="mobile-bar-copy">
+      <span class="mono" id="mobile-bar-meta">0 itens</span>
+      <strong class="mono" id="mobile-bar-total">0,00 €</strong>
     </div>
-    <a href="#pedido" class="btn-primary btn-bar">Ver pedido</a>
+    <button type="button" class="btn btn-primary btn-sm" id="mobile-bar-open" aria-haspopup="dialog" aria-controls="action-drawer">
+      Ver pedido
+    </button>
+  </div>
+
+  <!-- Gaveta lateral com dois fluxos: Encomenda e Reserva de mesa -->
+  <div class="drawer-backdrop" id="action-backdrop" aria-hidden="true"></div>
+
+  <aside class="drawer" id="action-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow mono">Sem pagamento online</p>
+        <h2 id="drawer-heading">Pedido ou reserva</h2>
+      </div>
+      <button type="button" class="btn-close" id="drawer-close" aria-label="Fechar painel">Fechar</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Tipo de pedido">
+      <button type="button" role="tab" class="drawer-tab is-active" id="drawer-tab-order" aria-selected="true" aria-controls="drawer-panel-order">
+        Encomenda (<span class="mono js-cart-count">0</span>)
+      </button>
+      <button type="button" role="tab" class="drawer-tab" id="drawer-tab-reserve" aria-selected="false" aria-controls="drawer-panel-reserve">
+        Reserva de mesa
+      </button>
+    </div>
+
+    <!-- Separador 1: Encomenda -->
+    <div class="drawer-panel" id="drawer-panel-order" role="tabpanel" aria-labelledby="drawer-tab-order">
+      <div class="drawer-scroll">
+        <section class="cart-section" aria-label="Itens escolhidos">
+          <div class="cart-head">
+            <h3>Itens selecionados</h3>
+            <button type="button" class="btn-link" id="cart-clear-btn" hidden>Limpar</button>
+          </div>
+          <ul class="cart-list" id="cart-items-list"></ul>
+        </section>
+
+        <form id="order-form" class="panel-form" novalidate>
+          <fieldset class="form-fieldset">
+            <legend>Modo de entrega</legend>
+            <div class="segment-group">
+              <label class="segment-option">
+                <input type="radio" name="orderMode" id="mode-pickup" value="pickup" checked>
+                <span>Levantamento ao balcão</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="orderMode" id="mode-delivery" value="delivery">
+                <span>Entrega ao domicílio</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="delivery-fields" id="delivery-fields" hidden>
+            <div class="field">
+              <label for="delivery-zone">Zona de entrega *</label>
+              <select id="delivery-zone" name="deliveryZone"></select>
+              <p class="field-hint" id="delivery-zone-hint"></p>
+            </div>
+            <div class="field">
+              <label for="delivery-address">Morada completa *</label>
+              <input type="text" id="delivery-address" name="deliveryAddress" placeholder="Rua, número, código postal e localidade">
+              <p class="field-error" id="err-delivery-address" hidden></p>
+            </div>
+            <div class="field">
+              <label for="delivery-notes-addr">Andar / porta / indicações (opcional)</label>
+              <input type="text" id="delivery-notes-addr" name="deliveryNotesAddr" placeholder="Ex.: 2.º Esq., tocar na campainha">
+            </div>
+          </div>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="order-date">Data *</label>
+              <input type="date" id="order-date" class="mono" required>
+              <p class="field-hint" id="order-date-hint">Encerrado à segunda-feira.</p>
+              <div class="error-inline" id="err-order-date-wrap" hidden>
+                <p class="field-error" id="err-order-date"></p>
+                <button type="button" class="btn-link" id="order-next-open-btn">Próximo dia aberto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label-text" id="order-slot-label">Hora pretendida *</span>
+            <div class="slot-grid" id="order-slot-grid" role="radiogroup" aria-labelledby="order-slot-label"></div>
+            <p class="field-hint">Tempo final confirmado por WhatsApp.</p>
+            <p class="field-error" id="err-order-slot" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="order-notes">Observações gerais (opcional)</label>
+            <textarea id="order-notes" rows="2" placeholder="Ex.: sem guardanapos descartáveis, pedido para empresa"></textarea>
+          </div>
+
+          <label class="check-row" for="order-reminder">
+            <input type="checkbox" id="order-reminder" checked>
+            <span>Receber confirmação do tempo estimado por WhatsApp</span>
+          </label>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="order-name">Nome *</label>
+              <input type="text" id="order-name" autocomplete="name" placeholder="Ex.: Joana Silva" required>
+              <p class="field-error" id="err-order-name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="order-phone">Telemóvel *</label>
+              <input type="tel" id="order-phone" class="mono" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
+              <p class="field-error" id="err-order-phone" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-alert" id="order-alert" role="alert" hidden></div>
+
+          <div class="preview-wrap">
+            <button type="button" class="btn-link" id="order-preview-toggle" aria-expanded="false" aria-controls="order-preview-panel">
+              Pré-visualizar mensagem
+            </button>
+            <div class="preview-panel" id="order-preview-panel" hidden>
+              <pre class="mono" id="order-preview-text"></pre>
+              <button type="button" class="btn btn-outline btn-sm" id="order-copy-btn">Copiar texto</button>
+            </div>
+          </div>
+
+          <div class="fallback-box" id="order-fallback-box" role="status" hidden>
+            <p>Mensagem pronta. Se o WhatsApp não abriu automaticamente:</p>
+            <a id="order-fallback-link" class="text-link mono" href="#contactos">Abrir WhatsApp</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="drawer-footer">
+        <dl class="totals-list">
+          <div>
+            <dt>Subtotal</dt>
+            <dd class="mono" id="order-subtotal">0,00 €</dd>
+          </div>
+          <div id="order-fee-row" hidden>
+            <dt>Taxa de entrega</dt>
+            <dd class="mono" id="order-fee">0,00 €</dd>
+          </div>
+          <div class="total-row">
+            <dt>Total estimado</dt>
+            <dd class="mono" id="order-total">0,00 €</dd>
+          </div>
+        </dl>
+        <p class="min-order-note" id="order-min-note" hidden></p>
+        <button type="submit" form="order-form" class="btn btn-primary btn-full" id="order-submit-btn">
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- Separador 2: Reserva de mesa -->
+    <div class="drawer-panel" id="drawer-panel-reserve" role="tabpanel" aria-labelledby="drawer-tab-reserve" hidden>
+      <div class="drawer-scroll">
+        <form id="reserve-form" class="panel-form" novalidate>
+          <p class="panel-intro">
+            Indique a data, o turno e o número de pessoas. Respondemos por WhatsApp para confirmar a disponibilidade da sala ou da esplanada.
+          </p>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="res-date">Data *</label>
+              <input type="date" id="res-date" class="mono" required>
+              <p class="field-hint" id="res-date-hint">Encerrado à segunda-feira.</p>
+              <div class="error-inline" id="err-res-date-wrap" hidden>
+                <p class="field-error" id="err-res-date"></p>
+                <button type="button" class="btn-link" id="res-next-open-btn">Próximo dia aberto</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="res-guests">Pessoas *</label>
+              <select id="res-guests" class="mono">
+                <option value="1">1 pessoa</option>
+                <option value="2" selected>2 pessoas</option>
+                <option value="3">3 pessoas</option>
+                <option value="4">4 pessoas</option>
+                <option value="5">5 pessoas</option>
+                <option value="6">6 pessoas</option>
+                <option value="7">7 pessoas</option>
+                <option value="8">8 pessoas</option>
+                <option value="9">9 pessoas</option>
+                <option value="10">10 pessoas</option>
+                <option value="10+">Mais de 10 (indicar na nota)</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>Turno</legend>
+            <div class="segment-group">
+              <label class="segment-option">
+                <input type="radio" name="resShift" id="shift-lunch" value="lunch">
+                <span>Almoço</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="resShift" id="shift-dinner" value="dinner" checked>
+                <span>Jantar</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <span class="label-text" id="res-slot-label">Hora preferida *</span>
+            <div class="slot-grid" id="res-slot-grid" role="radiogroup" aria-labelledby="res-slot-label"></div>
+            <p class="field-error" id="err-res-slot" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="res-zone">Preferência de mesa</label>
+            <select id="res-zone">
+              <option value="Sem preferência">Sem preferência</option>
+              <option value="Sala interior">Sala interior</option>
+              <option value="Junto ao forno">Junto ao forno</option>
+              <option value="Esplanada">Esplanada (sujeita ao tempo)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="res-notes">Observações (opcional)</label>
+            <textarea id="res-notes" rows="3" placeholder="Ex.: cadeira de criança, alergias ou intolerâncias, aniversário, grupo de 12 pessoas"></textarea>
+          </div>
+
+          <label class="check-row" for="res-reminder">
+            <input type="checkbox" id="res-reminder" checked>
+            <span>Receber lembrete da reserva por WhatsApp no próprio dia</span>
+          </label>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="res-name">Nome *</label>
+              <input type="text" id="res-name" autocomplete="name" placeholder="Ex.: Pedro Almeida" required>
+              <p class="field-error" id="err-res-name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="res-phone">Telemóvel *</label>
+              <input type="tel" id="res-phone" class="mono" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
+              <p class="field-error" id="err-res-phone" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-alert" id="res-alert" role="alert" hidden></div>
+
+          <div class="preview-wrap">
+            <button type="button" class="btn-link" id="res-preview-toggle" aria-expanded="false" aria-controls="res-preview-panel">
+              Pré-visualizar mensagem
+            </button>
+            <div class="preview-panel" id="res-preview-panel" hidden>
+              <pre class="mono" id="res-preview-text"></pre>
+              <button type="button" class="btn btn-outline btn-sm" id="res-copy-btn">Copiar texto</button>
+            </div>
+          </div>
+
+          <div class="fallback-box" id="res-fallback-box" role="status" hidden>
+            <p>Pedido de reserva preparado. Se o WhatsApp não abriu automaticamente:</p>
+            <a id="res-fallback-link" class="text-link mono" href="#contactos">Abrir WhatsApp</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="drawer-footer">
+        <p class="footer-reserve-note">A reserva só fica confirmada após resposta escrita da equipa.</p>
+        <button type="submit" form="reserve-form" class="btn btn-primary btn-full" id="res-submit-btn">
+          Pedir reserva por WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal de personalização por prato (extras e observações) -->
+  <div class="modal-backdrop" id="dish-modal-backdrop" aria-hidden="true"></div>
+
+  <div class="dish-modal" id="dish-modal" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title" aria-hidden="true">
+    <div class="modal-header">
+      <div>
+        <p class="drawer-eyebrow mono" id="dish-modal-cat"></p>
+        <h2 id="dish-modal-title"></h2>
+      </div>
+      <button type="button" class="btn-close" id="dish-modal-close" aria-label="Fechar personalização">Fechar</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-desc" id="dish-modal-desc"></p>
+      <p class="mono modal-base-price" id="dish-modal-base-price"></p>
+
+      <div class="modal-extras" id="dish-extras-wrap">
+        <h3 class="modal-subtitle">Extras e opções</h3>
+        <div class="extras-list" id="dish-extras-list"></div>
+      </div>
+
+      <div class="field">
+        <label for="dish-note-input">Observação para a cozinha (opcional)</label>
+        <textarea id="dish-note-input" rows="2" placeholder="Ex.: bem passada, sem cebola, cortada em 8 fatias, molho à parte"></textarea>
+      </div>
+
+      <div class="modal-qty-row">
+        <span class="label-text">Quantidade</span>
+        <div class="qty-control">
+          <button type="button" class="qty-btn" id="dish-qty-minus" aria-label="Diminuir quantidade">-</button>
+          <span class="mono qty-val" id="dish-qty-value">1</span>
+          <button type="button" class="qty-btn" id="dish-qty-plus" aria-label="Aumentar quantidade">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary btn-full" id="dish-modal-submit">
+        Adicionar ao pedido
+      </button>
+    </div>
   </div>
 </body>
 </html>

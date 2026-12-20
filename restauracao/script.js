@@ -1,251 +1,196 @@
-/* ==========================================================================
-   Configuração central — Forno & Chapa
-   Valores monetários em cêntimos para evitar erros de arredondamento.
-   ========================================================================== */
+/* Taberna da Calçada — Ementa, extras/notas por prato, encomenda e reserva de mesa */
 const CONFIG = {
-  brandName: "Forno & Chapa",
-  whatsappNumber: "351910000000", // Número demonstrativo (sem '+' nem espaços)
+  brandName: "Taberna da Calçada",
+  whatsappNumber: "351910000000",
   phoneDisplay: "+351 910 000 000",
   phoneHref: "tel:+351910000000",
-  email: "pedidos@exemplo-factor5.pt",
-  address: "Rua da Fonte, n.º 18 — Centro, Portugal",
-  minDeliveryCents: 1200,
-  pickupEta: "15–20 min",
-  zones: {
-    zona_a: {
-      label: "Zona A (até 3 km)",
-      feeCents: 200,
-      eta: "25–35 min"
-    },
-    zona_b: {
-      label: "Zona B (3 a 6 km)",
-      feeCents: 350,
-      eta: "35–45 min"
-    }
+  email: "mesa@exemplo-factor5.pt",
+  closedDays: [1], // 1 = segunda-feira
+  schedule: [
+    { start: 12 * 60, end: 15 * 60, label: "almoço" },
+    { start: 19 * 60, end: 23 * 60, label: "jantar" }
+  ],
+  orderSlots: ["12h15", "12h45", "13h15", "13h45", "19h15", "19h45", "20h15", "20h45", "21h15", "21h45"],
+  reservationSlots: {
+    lunch: ["12h30", "13h00", "13h30", "14h00"],
+    dinner: ["19h30", "20h00", "20h30", "21h00", "21h30", "22h00"]
   },
-  // Horários em minutos desde a meia-noite (terça a domingo; segunda encerrado)
-  schedule: {
-    closedDay: 1, // 0 = domingo, 1 = segunda, ...
-    counter: [
-      { start: 12 * 60, end: 15 * 60 },
-      { start: 18 * 60 + 30, end: 23 * 60 }
+  deliveryZones: [
+    { id: "centro", label: "Centro histórico", feeCents: 250, minOrderCents: 1800, estimate: "30–40 min" },
+    { id: "adjacentes", label: "Bairros adjacentes", feeCents: 350, minOrderCents: 2400, estimate: "35–50 min" },
+    { id: "periferia", label: "Periferia até 6 km", feeCents: 450, minOrderCents: 3000, estimate: "45–60 min" }
+  ],
+  extrasByGroup: {
+    pizza: [
+      { id: "burrata", label: "Burrata fresca", priceCents: 280 },
+      { id: "presunto", label: "Presunto curado", priceCents: 250 },
+      { id: "cogumelos", label: "Cogumelos assados", priceCents: 150 },
+      { id: "rucula", label: "Extra rúcula", priceCents: 100 },
+      { id: "azeite-picante", label: "Azeite picante da casa", priceCents: 80 },
+      { id: "sem-oregaos", label: "Sem orégãos", priceCents: 0 }
     ],
-    delivery: [
-      { start: 12 * 60 + 15, end: 14 * 60 + 30 },
-      { start: 19 * 60, end: 22 * 60 + 30 }
+    petisco: [
+      { id: "pao-extra", label: "Pão de massa mãe extra", priceCents: 200 },
+      { id: "compota-figo", label: "Compota de figo", priceCents: 150 },
+      { id: "azeite-picante", label: "Azeite picante da casa", priceCents: 80 }
+    ],
+    sobremesa: [
+      { id: "gelado-baunilha", label: "Bola de gelado de baunilha", priceCents: 180 },
+      { id: "frutos-vermelhos", label: "Calda de frutos vermelhos", priceCents: 100 }
+    ],
+    bebida: [
+      { id: "sem-gelo", label: "Sem gelo", priceCents: 0 },
+      { id: "com-limao", label: "Com rodela de limão", priceCents: 0 }
     ]
   },
   categories: [
-    {
-      id: "pizzas",
-      label: "Pizzas em Forno de Pedra",
-      shortLabel: "Pizzas",
-      photo: {
-        ratio: "photo-16x9",
-        tag: "Fotografia · 16:9",
-        caption: "Bancada de pedra enfarinhada com massa aberta à mão e forno aceso ao fundo ligeiramente desfocado."
-      }
-    },
-    {
-      id: "hamburgueres",
-      label: "Hambúrgueres de Bairro",
-      shortLabel: "Hambúrgueres",
-      photo: {
-        ratio: "photo-4x3",
-        tag: "Fotografia · 4:3",
-        caption: "Hambúrguer em pão brioche cortado a meio sobre papel vegetal, junto a dose de batata frita caseira."
-      }
-    },
-    {
-      id: "acompanhamentos",
-      label: "Acompanhamentos e Entradas",
-      shortLabel: "Acompanhamentos"
-    },
-    {
-      id: "bebidas",
-      label: "Bebidas",
-      shortLabel: "Bebidas"
-    },
-    {
-      id: "menus",
-      label: "Menus",
-      shortLabel: "Menus"
-    }
+    { id: "partilhar", label: "Para Partilhar" },
+    { id: "pizzas", label: "Pizzas de Massa Mãe" },
+    { id: "sobremesas", label: "Sobremesas" },
+    { id: "bebidas", label: "Vinhos & Bebidas" }
   ],
-  menu: [
-    {
-      id: "margarida",
-      category: "pizzas",
-      name: "Margarida",
-      description: "Molho de tomate, mozzarella, manjericão fresco e fio de azeite.",
-      priceCents: 950
-    },
-    {
-      id: "fiambre-cogumelos",
-      category: "pizzas",
-      name: "Fiambre e Cogumelos",
-      description: "Molho de tomate, mozzarella, fiambre e cogumelos frescos.",
-      priceCents: 1150
-    },
-    {
-      id: "chourico-azeitonas",
-      category: "pizzas",
-      name: "Chouriço e Azeitonas",
-      description: "Molho de tomate, mozzarella, chouriço curado, cebola roxa e azeitonas pretas.",
-      priceCents: 1250
-    },
-    {
-      id: "presunto-ilha",
-      category: "pizzas",
-      name: "Presunto e Queijo da Ilha",
-      description: "Molho de tomate, mozzarella, queijo da ilha, presunto curado e rúcula.",
-      priceCents: 1400
-    },
-    {
-      id: "classico",
-      category: "hamburgueres",
-      name: "O Clássico",
-      description: "Carne de vaca (150 g), pão brioche, queijo cheddar, alface, tomate e molho da casa.",
-      priceCents: 850
-    },
-    {
-      id: "cogumelos-alho",
-      category: "hamburgueres",
-      name: "Cogumelos e Alho",
-      description: "Carne de vaca (150 g), pão brioche, cogumelos frescos salteados, mozzarella e maionese de alho.",
-      priceCents: 950
-    },
-    {
-      id: "ilha-bacon",
-      category: "hamburgueres",
-      name: "Queijo da Ilha e Bacon",
-      description: "Carne de vaca (150 g), pão brioche, queijo da ilha, bacon tostado e cebola caramelizada.",
-      priceCents: 1100
-    },
-    {
-      id: "batata-caseira",
-      category: "acompanhamentos",
-      name: "Batata Frita Caseira",
-      description: "Dose individual com casca e maionese de alho.",
-      priceCents: 300
-    },
-    {
-      id: "batata-doce",
-      category: "acompanhamentos",
-      name: "Batata-Doce Frita",
-      description: "Dose individual com flor de sal e molho de iogurte e ervas.",
-      priceCents: 380
-    },
-    {
-      id: "pao-alho",
-      category: "acompanhamentos",
-      name: "Pão de Alho com Queijo",
-      description: "Massa fina do forno de pedra, alho, orégãos e mozzarella.",
-      priceCents: 450
-    },
-    {
-      id: "agua",
-      category: "bebidas",
-      name: "Água Mineral (50 cl)",
-      description: "Lisa ou com gás (indicar nas observações).",
-      priceCents: 150
-    },
-    {
-      id: "refrigerante",
-      category: "bebidas",
-      name: "Refrigerante (33 cl)",
-      description: "Lata fresca: cola, laranja ou chá frio de limão (indicar nas observações).",
-      priceCents: 220
-    },
-    {
-      id: "cerveja",
-      category: "bebidas",
-      name: "Cerveja (33 cl)",
-      description: "Garrafa fresca: com ou sem álcool (indicar nas observações).",
-      priceCents: 260
-    },
-    {
-      id: "menu-classico",
-      category: "menus",
-      name: "Menu Clássico",
-      description: "Hambúrguer O Clássico, batata frita caseira e bebida (33 cl).",
-      priceCents: 1150
-    },
-    {
-      id: "menu-dois",
-      category: "menus",
-      name: "Menu Dois em Casa",
-      description: "2 pizzas (Margarida ou Fiambre e Cogumelos), 1 pão de alho com queijo e 2 bebidas (33 cl).",
-      priceCents: 2450
-    }
+  dishes: [
+    { id: "focaccia-alecrim", category: "partilhar", extraGroup: "petisco", name: "Focaccia de alecrim e flor de sal", description: "Massa de fermentação longa assada na pedra, servida com azeite virgem extra e alecrim.", priceCents: 550, tag: "Vegetariano" },
+    { id: "tabua-queijos", category: "partilhar", extraGroup: "petisco", name: "Tábua de queijos regionais", description: "Três queijos portugueses curados, nozes tostadas, compota de abóbora e pão do forno.", priceCents: 1250, tag: "Vegetariano" },
+    { id: "pica-pau-taberna", category: "partilhar", extraGroup: "petisco", name: "Pica-pau de vazia à taberna", description: "Tiras de novilho salteadas em alho, louro e cerveja artesanal, com pickles caseiros.", priceCents: 1380, tag: "" },
+    { id: "cogumelos-alho", category: "partilhar", extraGroup: "petisco", name: "Cogumelos Portobello no forno", description: "Assados em barro com alho, tomilho-limão e lascas de queijo curado.", priceCents: 890, tag: "Vegetariano" },
+
+    { id: "margarida-casa", category: "pizzas", extraGroup: "pizza", name: "Margarida da Calçada", description: "Tomate San Marzano, mozzarella fior di latte, manjericão fresco e fio de azeite.", priceCents: 1150, tag: "Vegetariano" },
+    { id: "presunto-rucula", category: "pizzas", extraGroup: "pizza", name: "Presunto curado e rúcula", description: "Base de tomate e mozzarella, presunto curado fatiado à mão e rúcula fresca após o forno.", priceCents: 1480, tag: "Clássica" },
+    { id: "chourico-cebola", category: "pizzas", extraGroup: "pizza", name: "Chouriço do Ribatejo e cebola roxa", description: "Tomate, mozzarella, rodelas finas de chouriço fumado, cebola caramelizada e orégãos.", priceCents: 1420, tag: "" },
+    { id: "quatro-queijos", category: "pizzas", extraGroup: "pizza", name: "Quatro queijos portugueses", description: "Base branca com mozzarella, queijo de cabra curado, ilha de São Jorge e requeijão.", priceCents: 1390, tag: "Vegetariano" },
+    { id: "cogumelos-trufa", category: "pizzas", extraGroup: "pizza", name: "Cogumelos silvestres e tomilho", description: "Base branca, mistura de cogumelos salteados, mozzarella, tomilho fresco e azeite trufado.", priceCents: 1450, tag: "Vegetariano" },
+    { id: "diavola-casa", category: "pizzas", extraGroup: "pizza", name: "Salame picante e mel de alecrim", description: "Tomate, mozzarella, salame picante, malagueta suave e toque final de mel.", priceCents: 1460, tag: "Picante" },
+
+    { id: "tiramisu-casa", category: "sobremesas", extraGroup: "sobremesa", name: "Tiramisu clássico", description: "Café expresso, creme de mascarpone leve e cacau amargo.", priceCents: 520, tag: "" },
+    { id: "mousse-chocolate", category: "sobremesas", extraGroup: "sobremesa", name: "Mousse de chocolate 70%", description: "Servida com flor de sal e fio de azeite doce.", priceCents: 480, tag: "" },
+    { id: "tarte-queijo", category: "sobremesas", extraGroup: "sobremesa", name: "Tarte de queijo basca", description: "Interior cremoso cozido no forno a alta temperatura.", priceCents: 550, tag: "" },
+
+    { id: "vinho-tinto-casa", category: "bebidas", extraGroup: null, name: "Vinho tinto da casa (garrafa 75 cl)", description: "Seleção regional do Tejo, encorpado e seco.", priceCents: 1400, tag: "" },
+    { id: "vinho-branco-casa", category: "bebidas", extraGroup: null, name: "Vinho branco da casa (garrafa 75 cl)", description: "Fresco e mineral, servido bem frio.", priceCents: 1400, tag: "" },
+    { id: "limonada-hortela", category: "bebidas", extraGroup: "bebida", name: "Limonada fresca com hortelã", description: "Preparada no momento com limão espremido.", priceCents: 320, tag: "" },
+    { id: "agua-pedras", category: "bebidas", extraGroup: "bebida", name: "Água com gás (25 cl)", description: "Servida fresca em garrafa de vidro.", priceCents: 200, tag: "" }
   ]
 };
 
-const state = {
-  activeCategory: "all",
-  cart: {}, // { itemId: quantity }
-  fulfillment: "entrega",
-  deliveryZone: "zona_a",
-  payment: "MB WAY"
+/*
+ * Preparado para futura ligação a Webhook / Google Sheets Apps Script (CRM Factor 5).
+ * Mantém `enabled: false` até configurar o URL real da implementação.
+ */
+const WEBHOOK_CONFIG = {
+  enabled: false,
+  endpointUrl: "",
+  timeoutMs: 5000
 };
 
-/* Utilitários */
-function formatEUR(cents) {
-  return `${(cents / 100).toFixed(2).replace(".", ",")} €`;
-}
-
-function getItemById(id) {
-  return CONFIG.menu.find((item) => item.id === id);
-}
-
-function isInRange(minutes, ranges) {
-  return ranges.some((r) => minutes >= r.start && minutes < r.end);
-}
-
-function formatMinutes(total) {
-  const h = String(Math.floor(total / 60)).padStart(2, "0");
-  const m = String(total % 60).padStart(2, "0");
-  return `${h}h${m}`;
-}
-
-/* Sobreposição opcional da marca via URL (?marca=...) */
-function applyUrlBrandOverride() {
-  const params = new URLSearchParams(window.location.search);
-  const custom = params.get("marca");
-  if (!custom) return;
-
-  const clean = custom.trim().slice(0, 40);
-  if (!clean) return;
-
-  CONFIG.brandName = clean;
-  document.title = `${clean} — Pizzas em Forno de Pedra e Hambúrgueres`;
-  document.querySelectorAll(".js-brand-name").forEach((el) => {
-    el.textContent = clean;
-  });
-}
-
-function initContacts() {
-  document.querySelectorAll(".js-brand-name").forEach((el) => {
-    el.textContent = CONFIG.brandName;
-  });
-
-  const addr = document.getElementById("footer-address");
-  if (addr) addr.textContent = CONFIG.address;
-
-  const phone = document.getElementById("footer-phone");
-  if (phone) {
-    phone.textContent = CONFIG.phoneDisplay;
-    phone.href = CONFIG.phoneHref;
+async function registarNoWebhook(payload) {
+  if (!WEBHOOK_CONFIG.enabled || !WEBHOOK_CONFIG.endpointUrl) {
+    return { ok: true, skipped: true };
   }
-
-  const email = document.getElementById("footer-email");
-  if (email) {
-    email.textContent = CONFIG.email;
-    email.href = `mailto:${CONFIG.email}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), WEBHOOK_CONFIG.timeoutMs);
+  try {
+    const response = await fetch(WEBHOOK_CONFIG.endpointUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    return { ok: response.ok, status: response.status };
+  } catch (error) {
+    return { ok: false, error: String(error) };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-/* Estado dinâmico de abertura (fuso horário Europe/Lisbon) */
+const state = {
+  activeCategory: "all",
+  activeDrawerTab: "order",
+  cart: [], // { key, dishId, extraIds, note, qty }
+  orderMode: "pickup",
+  deliveryZoneId: CONFIG.deliveryZones[0].id,
+  orderDate: "",
+  orderSlot: CONFIG.orderSlots[0],
+  resDate: "",
+  resShift: "dinner",
+  resSlot: CONFIG.reservationSlots.dinner[0],
+  modalDishId: null,
+  modalEditingKey: null,
+  modalQty: 1,
+  lastFocused: null
+};
+
+const formatEUR = (cents) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
+const getDish = (id) => CONFIG.dishes.find((d) => d.id === id);
+const getCategoryLabel = (id) => CONFIG.categories.find((c) => c.id === id)?.label || "";
+const getExtrasForDish = (dish) => (dish?.extraGroup ? CONFIG.extrasByGroup[dish.extraGroup] || [] : []);
+const getZone = (id) => CONFIG.deliveryZones.find((z) => z.id === id) || CONFIG.deliveryZones[0];
+
+function buildCartKey(dishId, extraIds, note) {
+  const sortedExtras = [...extraIds].sort().join(",");
+  return `${dishId}::${sortedExtras}::${note.trim().toLowerCase()}`;
+}
+
+function getItemUnitCents(item) {
+  const dish = getDish(item.dishId);
+  if (!dish) return 0;
+  const extras = getExtrasForDish(dish);
+  const extrasTotal = item.extraIds.reduce((acc, exId) => {
+    const found = extras.find((e) => e.id === exId);
+    return acc + (found ? found.priceCents : 0);
+  }, 0);
+  return dish.priceCents + extrasTotal;
+}
+
+function getCartTotals() {
+  const count = state.cart.reduce((acc, item) => acc + item.qty, 0);
+  const subtotalCents = state.cart.reduce((acc, item) => acc + getItemUnitCents(item) * item.qty, 0);
+  const zone = getZone(state.deliveryZoneId);
+  const feeCents = state.orderMode === "delivery" && count > 0 ? zone.feeCents : 0;
+  const totalCents = subtotalCents + feeCents;
+  const belowMin = state.orderMode === "delivery" && count > 0 && subtotalCents < zone.minOrderCents;
+  return { count, subtotalCents, feeCents, totalCents, zone, belowMin };
+}
+
+/* Datas e fuso horário de Lisboa */
+function toISODate(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function parseISODate(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const [y, m, d] = iso.split("-").map(Number);
+  const parsed = new Date(y, m - 1, d);
+  return parsed.getFullYear() === y && parsed.getMonth() === m - 1 && parsed.getDate() === d ? parsed : null;
+}
+
+function getTodayLisbon() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Lisbon",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return parseISODate(`${map.year}-${map.month}-${map.day}`);
+}
+
+function findNextOpenDate(fromDate) {
+  const cursor = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
+  for (let i = 0; i < 14; i += 1) {
+    if (!CONFIG.closedDays.includes(cursor.getDay())) return cursor;
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return cursor;
+}
+
+function formatDatePt(iso) {
+  const d = parseISODate(iso);
+  if (!d) return "";
+  return new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" }).format(d);
+}
+
 function getLisbonClock() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Lisbon",
@@ -254,706 +199,1085 @@ function getLisbonClock() {
     minute: "2-digit",
     hour12: false
   }).formatToParts(new Date());
-
-  const map = {};
-  parts.forEach((p) => {
-    map[p.type] = p.value;
-  });
-
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
   const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  const hour = Number(map.hour) % 24;
-  const minute = Number(map.minute);
-
   return {
     day: dayMap[map.weekday] ?? new Date().getDay(),
-    minutes: hour * 60 + minute
+    minutes: (Number(map.hour) % 24) * 60 + Number(map.minute)
   };
 }
 
-function updateLiveStatus() {
-  const { day, minutes } = getLisbonClock();
-  const isClosedDay = day === CONFIG.schedule.closedDay;
-  const counterOpen = !isClosedDay && isInRange(minutes, CONFIG.schedule.counter);
-  const deliveryOpen = !isClosedDay && isInRange(minutes, CONFIG.schedule.delivery);
+const formatClock = (total) => `${String(Math.floor(total / 60)).padStart(2, "0")}h${String(total % 60).padStart(2, "0")}`;
 
-  let shortText = "Encerrado agora";
-  let detailText = "Encerrado · Abre amanhã às 12h00";
-
-  if (counterOpen) {
-    if (deliveryOpen) {
-      const slot = CONFIG.schedule.delivery.find((r) => minutes >= r.start && minutes < r.end);
-      shortText = "Aberto agora";
-      detailText = `Aberto agora · Entregas ativas até às ${formatMinutes(slot.end)}`;
-    } else {
-      const slot = CONFIG.schedule.counter.find((r) => minutes >= r.start && minutes < r.end);
-      shortText = "Balcão aberto";
-      const nextDelivery = CONFIG.schedule.delivery.find((r) => minutes < r.start);
-      detailText = nextDelivery
-        ? `Balcão aberto até às ${formatMinutes(slot.end)} · Entregas às ${formatMinutes(nextDelivery.start)}`
-        : `Balcão aberto até às ${formatMinutes(slot.end)} · Entregas já encerradas`;
-    }
-  } else if (isClosedDay) {
-    detailText = "Encerrado à segunda-feira · Abre terça às 12h00";
-  } else if (minutes < CONFIG.schedule.counter[0].start) {
-    detailText = "Encerrado · Abre hoje às 12h00";
-  } else if (minutes < CONFIG.schedule.counter[1].start) {
-    detailText = "Encerrado para intervalo · Reabre hoje às 18h30";
-  } else if (day === 0) {
-    detailText = "Encerrado · Abre terça às 12h00";
-  } else {
-    detailText = "Encerrado · Abre amanhã às 12h00";
+function getDateValidationError(iso) {
+  if (!iso) return "Escolha uma data.";
+  const parsed = parseISODate(iso);
+  if (!parsed) return "A data indicada não é válida.";
+  if (parsed < getTodayLisbon()) return "Escolha uma data igual ou posterior ao dia de hoje.";
+  if (CONFIG.closedDays.includes(parsed.getDay())) {
+    return "Encerramos à segunda-feira. Escolha entre terça e domingo.";
   }
-
-  const headerStatus = document.getElementById("header-status");
-  const heroStatus = document.getElementById("hero-status");
-
-  [headerStatus, heroStatus].forEach((el) => {
-    if (el) el.classList.toggle("is-open", counterOpen);
-  });
-
-  document.querySelectorAll(".js-status-short").forEach((el) => {
-    el.textContent = shortText;
-  });
-
-  const detailEl = document.getElementById("status-detail");
-  if (detailEl) detailEl.textContent = detailText;
+  return "";
 }
 
-/* Renderização dos filtros e da ementa */
+/* Inicialização de contactos, imagens e estado */
+function initLinks() {
+  const infoMsg = `Olá! Gostaria de obter uma informação na ${CONFIG.brandName}.`;
+  const infoUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(infoMsg)}`;
+  document.getElementById("header-wa-link").href = infoUrl;
+  document.getElementById("footer-wa").href = infoUrl;
+
+  const changeMsg = [
+    `Olá! Preciso de alterar ou cancelar uma reserva na ${CONFIG.brandName}.`,
+    "",
+    "Nome: ",
+    "Data e hora atuais: ",
+    "Nova preferência: "
+  ].join("\n");
+  document.getElementById("change-reservation-wa").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(changeMsg)}`;
+
+  const phoneEl = document.getElementById("footer-phone");
+  phoneEl.textContent = CONFIG.phoneDisplay;
+  phoneEl.href = CONFIG.phoneHref;
+
+  const emailEl = document.getElementById("footer-email");
+  emailEl.textContent = CONFIG.email;
+  emailEl.href = `mailto:${CONFIG.email}`;
+}
+
+function initImageFallbacks() {
+  [
+    { imgId: "sala-img", fallbackId: "sala-fallback" },
+    { imgId: "pizza-img", fallbackId: "pizza-fallback" }
+  ].forEach(({ imgId, fallbackId }) => {
+    const img = document.getElementById(imgId);
+    const fallback = document.getElementById(fallbackId);
+    if (!img || !fallback) return;
+
+    const showFallback = () => {
+      img.hidden = true;
+      fallback.hidden = false;
+    };
+    img.addEventListener("error", showFallback);
+    if (img.complete && img.naturalWidth === 0) showFallback();
+  });
+}
+
+function updateLiveStatus() {
+  const indicator = document.getElementById("status-indicator");
+  const textEl = document.getElementById("status-text");
+  const { day, minutes } = getLisbonClock();
+
+  const isClosedDay = CONFIG.closedDays.includes(day);
+  const currentRange = !isClosedDay
+    ? CONFIG.schedule.find((r) => minutes >= r.start && minutes < r.end)
+    : null;
+
+  indicator.classList.toggle("is-open", Boolean(currentRange));
+
+  if (currentRange) {
+    textEl.textContent = `Aberto agora · ${currentRange.label} até às ${formatClock(currentRange.end)}`;
+  } else if (day === 1) {
+    textEl.textContent = "Encerrado · abre terça às 12h00";
+  } else if (minutes < CONFIG.schedule[0].start) {
+    textEl.textContent = "Encerrado · almoço a partir das 12h00";
+  } else if (minutes < CONFIG.schedule[1].start) {
+    textEl.textContent = "Pausa · jantar a partir das 19h00";
+  } else if (day === 0) {
+    textEl.textContent = "Encerrado · abre terça às 12h00";
+  } else {
+    textEl.textContent = "Encerrado · abre amanhã às 12h00";
+  }
+}
+
+/* Renderização da ementa */
 function renderCategoryTabs() {
-  const tabsEl = document.getElementById("category-tabs");
-  if (!tabsEl) return;
+  const container = document.getElementById("category-tabs");
+  const items = [{ id: "all", label: "Toda a carta" }, ...CONFIG.categories];
 
-  const tabs = [{ id: "all", shortLabel: "Tudo" }, ...CONFIG.categories];
-
-  tabsEl.replaceChildren(
-    ...tabs.map((tab) => {
+  container.replaceChildren(
+    ...items.map((cat) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.role = "tab";
       btn.className = "tab-btn";
-      btn.dataset.category = tab.id;
-      const active = state.activeCategory === tab.id;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-      btn.textContent = tab.shortLabel;
+      btn.dataset.category = cat.id;
+      const isActive = state.activeCategory === cat.id;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.textContent = cat.label;
       return btn;
     })
   );
 }
 
-function createQtyStepper(itemId, itemName, qty) {
-  const wrap = document.createElement("div");
-  wrap.className = "qty-control";
-
-  const minus = document.createElement("button");
-  minus.type = "button";
-  minus.className = "qty-btn";
-  minus.dataset.action = "dec";
-  minus.dataset.itemId = itemId;
-  minus.textContent = "−";
-  minus.setAttribute("aria-label", `Remover uma unidade de ${itemName}`);
-
-  const val = document.createElement("span");
-  val.className = "qty-value";
-  val.textContent = String(qty);
-
-  const plus = document.createElement("button");
-  plus.type = "button";
-  plus.className = "qty-btn";
-  plus.dataset.action = "inc";
-  plus.dataset.itemId = itemId;
-  plus.textContent = "+";
-  plus.setAttribute("aria-label", `Adicionar mais uma unidade de ${itemName}`);
-
-  wrap.append(minus, val, plus);
-  return wrap;
+function getDishCartQty(dishId) {
+  return state.cart
+    .filter((item) => item.dishId === dishId)
+    .reduce((acc, item) => acc + item.qty, 0);
 }
 
-function createMenuRow(item) {
+function createDishRow(dish) {
   const row = document.createElement("article");
   row.className = "menu-row";
 
-  const info = document.createElement("div");
-  info.className = "menu-item-info";
+  const main = document.createElement("div");
+  main.className = "menu-row-main";
 
-  const name = document.createElement("h4");
+  const titleLine = document.createElement("div");
+  titleLine.className = "menu-title-line";
+  const name = document.createElement("h3");
   name.className = "menu-item-name";
-  name.textContent = item.name;
+  name.textContent = dish.name;
+  titleLine.append(name);
+
+  if (dish.tag) {
+    const tag = document.createElement("span");
+    tag.className = "menu-tag mono";
+    tag.textContent = dish.tag;
+    titleLine.append(tag);
+  }
 
   const desc = document.createElement("p");
   desc.className = "menu-item-desc";
-  desc.textContent = item.description;
+  desc.textContent = dish.description;
+  main.append(titleLine, desc);
 
-  info.append(name, desc);
-
-  const action = document.createElement("div");
-  action.className = "menu-item-action";
-
-  const price = document.createElement("span");
-  price.className = "menu-item-price";
-  price.textContent = formatEUR(item.priceCents);
-
-  const qty = state.cart[item.id] || 0;
-  let control;
-  if (qty > 0) {
-    control = createQtyStepper(item.id, item.name, qty);
-  } else {
-    control = document.createElement("button");
-    control.type = "button";
-    control.className = "btn-add";
-    control.dataset.action = "inc";
-    control.dataset.itemId = item.id;
-    control.textContent = "Adicionar";
-    control.setAttribute("aria-label", `Adicionar ${item.name}`);
+  const qtyInCart = getDishCartQty(dish.id);
+  if (qtyInCart > 0) {
+    const note = document.createElement("p");
+    note.className = "menu-item-in-cart mono";
+    note.textContent = `${qtyInCart} no pedido`;
+    main.append(note);
   }
 
-  action.append(price, control);
-  row.append(info, action);
+  const side = document.createElement("div");
+  side.className = "menu-row-side";
+
+  const price = document.createElement("span");
+  price.className = "menu-price mono";
+  price.textContent = formatEUR(dish.priceCents);
+
+  const controls = document.createElement("div");
+  controls.className = "menu-controls";
+
+  const customBtn = document.createElement("button");
+  customBtn.type = "button";
+  customBtn.className = "btn-customize";
+  customBtn.dataset.customizeDish = dish.id;
+  customBtn.textContent = "Personalizar";
+
+  const addBtn = document.createElement("button");
+  addBtn.type = "button";
+  addBtn.className = "btn-quick-add";
+  addBtn.dataset.quickAdd = dish.id;
+  addBtn.setAttribute("aria-label", `Adicionar ${dish.name}`);
+  addBtn.textContent = "+";
+
+  controls.append(customBtn, addBtn);
+  side.append(price, controls);
+  row.append(main, side);
   return row;
 }
 
 function renderMenu() {
-  const container = document.getElementById("menu-container");
-  if (!container) return;
+  const container = document.getElementById("menu-list");
+  const groups = state.activeCategory === "all"
+    ? CONFIG.categories
+    : CONFIG.categories.filter((c) => c.id === state.activeCategory);
 
-  const groupsToShow =
-    state.activeCategory === "all"
-      ? CONFIG.categories
-      : CONFIG.categories.filter((c) => c.id === state.activeCategory);
+  const fragment = document.createDocumentFragment();
+  groups.forEach((cat) => {
+    const dishes = CONFIG.dishes.filter((d) => d.category === cat.id);
+    if (dishes.length === 0) return;
 
-  container.replaceChildren(
-    ...groupsToShow.map((cat) => {
-      const items = CONFIG.menu.filter((item) => item.category === cat.id);
-      const section = document.createElement("div");
-      section.className = "menu-group";
+    if (state.activeCategory === "all") {
+      const heading = document.createElement("h3");
+      heading.className = "menu-group-title";
+      heading.textContent = cat.label;
+      fragment.append(heading);
+    }
 
-      const header = document.createElement("div");
-      header.className = "menu-group-header";
-
-      const title = document.createElement("h3");
-      title.textContent = cat.label;
-
-      const count = document.createElement("span");
-      count.className = "menu-group-count";
-      count.textContent = items.length === 1 ? "1 opção" : `${items.length} opções`;
-
-      header.append(title, count);
-      section.append(header);
-
-      const list = document.createElement("div");
-      list.className = "menu-list";
-      items.forEach((item) => list.append(createMenuRow(item)));
-
-      if (cat.photo && cat.id === "hamburgueres") {
-        const split = document.createElement("div");
-        split.className = "menu-group-with-photo";
-
-        const fig = document.createElement("figure");
-        fig.className = `photo-frame ${cat.photo.ratio} menu-group-photo`;
-        const ph = document.createElement("div");
-        ph.className = "photo-placeholder";
-        const tag = document.createElement("span");
-        tag.className = "photo-tag";
-        tag.textContent = cat.photo.tag;
-        const p = document.createElement("p");
-        p.textContent = cat.photo.caption;
-        ph.append(tag, p);
-        fig.append(ph);
-
-        split.append(fig, list);
-        section.append(split);
-      } else {
-        if (cat.photo) {
-          const fig = document.createElement("figure");
-          fig.className = `photo-frame ${cat.photo.ratio} menu-group-photo`;
-          const ph = document.createElement("div");
-          ph.className = "photo-placeholder";
-          const tag = document.createElement("span");
-          tag.className = "photo-tag";
-          tag.textContent = cat.photo.tag;
-          const p = document.createElement("p");
-          p.textContent = cat.photo.caption;
-          ph.append(tag, p);
-          fig.append(ph);
-          section.append(fig);
-        }
-        section.append(list);
-      }
-
-      return section;
-    })
-  );
-}
-
-/* Cálculos do pedido */
-function calculateOrder() {
-  const lines = [];
-  let itemCount = 0;
-  let subtotalCents = 0;
-
-  CONFIG.menu.forEach((item) => {
-    const qty = state.cart[item.id] || 0;
-    if (qty <= 0) return;
-    const lineCents = qty * item.priceCents;
-    itemCount += qty;
-    subtotalCents += lineCents;
-    lines.push({
-      id: item.id,
-      name: item.name,
-      unitCents: item.priceCents,
-      qty,
-      lineCents
-    });
+    dishes.forEach((dish) => fragment.append(createDishRow(dish)));
   });
 
-  const isDelivery = state.fulfillment === "entrega";
-  const zone = CONFIG.zones[state.deliveryZone];
-  const feeCents = isDelivery && itemCount > 0 ? zone.feeCents : 0;
-  const eta = isDelivery ? zone.eta : CONFIG.pickupEta;
-  const totalCents = subtotalCents + feeCents;
-  const missingMinCents = isDelivery
-    ? Math.max(0, CONFIG.minDeliveryCents - subtotalCents)
-    : 0;
-
-  return {
-    lines,
-    itemCount,
-    subtotalCents,
-    feeCents,
-    eta,
-    totalCents,
-    isDelivery,
-    zoneLabel: zone.label,
-    missingMinCents
-  };
+  container.replaceChildren(fragment);
 }
 
-function renderCartSummary() {
-  const order = calculateOrder();
-  const cartEl = document.getElementById("cart-items");
-  const clearBtn = document.getElementById("clear-cart");
+/* Modal de personalização por prato */
+function openDishModal(dishId, editingKey = null) {
+  const dish = getDish(dishId);
+  if (!dish) return;
 
-  document.querySelectorAll(".js-cart-count").forEach((el) => {
-    el.textContent = String(order.itemCount);
-  });
+  state.modalDishId = dishId;
+  state.modalEditingKey = editingKey;
 
-  clearBtn.hidden = order.itemCount === 0;
+  const existing = editingKey ? state.cart.find((item) => item.key === editingKey) : null;
+  state.modalQty = existing ? existing.qty : 1;
 
-  if (order.lines.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "cart-empty";
-    empty.textContent = "Ainda não adicionou artigos. Escolha a partir da ementa acima.";
-    cartEl.replaceChildren(empty);
+  document.getElementById("dish-modal-cat").textContent = getCategoryLabel(dish.category);
+  document.getElementById("dish-modal-title").textContent = dish.name;
+  document.getElementById("dish-modal-desc").textContent = dish.description;
+  document.getElementById("dish-modal-base-price").textContent = `Preço base: ${formatEUR(dish.priceCents)}`;
+  document.getElementById("dish-note-input").value = existing ? existing.note : "";
+  document.getElementById("dish-qty-value").textContent = String(state.modalQty);
+
+  const extras = getExtrasForDish(dish);
+  const extrasWrap = document.getElementById("dish-extras-wrap");
+  const extrasList = document.getElementById("dish-extras-list");
+
+  if (extras.length === 0) {
+    extrasWrap.hidden = true;
+    extrasList.replaceChildren();
   } else {
-    cartEl.replaceChildren(
-      ...order.lines.map((line) => {
-        const row = document.createElement("div");
-        row.className = "cart-row";
+    extrasWrap.hidden = false;
+    extrasList.replaceChildren(
+      ...extras.map((extra) => {
+        const label = document.createElement("label");
+        label.className = "extra-row";
 
-        const left = document.createElement("div");
-        const title = document.createElement("p");
-        title.className = "cart-row-name";
-        title.textContent = line.name;
-        const sub = document.createElement("p");
-        sub.className = "cart-row-sub";
-        sub.textContent = `${formatEUR(line.unitCents)} cada`;
-        left.append(title, sub);
+        const left = document.createElement("span");
+        left.className = "extra-row-left";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "dishExtra";
+        checkbox.value = extra.id;
+        checkbox.checked = Boolean(existing && existing.extraIds.includes(extra.id));
+        const text = document.createElement("span");
+        text.textContent = extra.label;
+        left.append(checkbox, text);
 
-        const right = document.createElement("div");
-        right.className = "cart-row-controls";
-        const stepper = createQtyStepper(line.id, line.name, line.qty);
         const price = document.createElement("span");
-        price.className = "cart-row-price";
-        price.textContent = formatEUR(line.lineCents);
-        right.append(stepper, price);
+        price.className = "extra-price mono";
+        price.textContent = extra.priceCents > 0 ? `+${formatEUR(extra.priceCents)}` : "Incluído";
 
-        row.append(left, right);
-        return row;
+        label.append(left, price);
+        return label;
       })
     );
   }
 
-  document.getElementById("summary-subtotal").textContent = formatEUR(order.subtotalCents);
+  updateModalButtonLabel();
 
-  const feeLabel = document.getElementById("summary-fee-label");
-  const feeValue = document.getElementById("summary-fee");
-  if (order.isDelivery) {
-    feeLabel.textContent = order.zoneLabel.replace(" (", " · ").replace(")", "");
-    feeValue.textContent =
-      order.itemCount > 0 ? formatEUR(order.feeCents) : formatEUR(CONFIG.zones[state.deliveryZone].feeCents);
-  } else {
-    feeLabel.textContent = "Levantamento ao balcão";
-    feeValue.textContent = "0,00 €";
+  document.getElementById("dish-modal-backdrop").classList.add("is-open");
+  document.getElementById("dish-modal").classList.add("is-open");
+  document.getElementById("dish-modal-backdrop").setAttribute("aria-hidden", "false");
+  document.getElementById("dish-modal").setAttribute("aria-hidden", "false");
+  document.body.classList.add("overlay-open");
+  document.getElementById("dish-modal-close").focus();
+}
+
+function closeDishModal() {
+  document.getElementById("dish-modal-backdrop").classList.remove("is-open");
+  document.getElementById("dish-modal").classList.remove("is-open");
+  document.getElementById("dish-modal-backdrop").setAttribute("aria-hidden", "true");
+  document.getElementById("dish-modal").setAttribute("aria-hidden", "true");
+  if (!document.getElementById("action-drawer").classList.contains("is-open")) {
+    document.body.classList.remove("overlay-open");
+  }
+  state.modalDishId = null;
+  state.modalEditingKey = null;
+}
+
+function getSelectedModalExtraIds() {
+  return Array.from(document.querySelectorAll('#dish-extras-list input[name="dishExtra"]:checked'))
+    .map((el) => el.value);
+}
+
+function updateModalButtonLabel() {
+  const dish = getDish(state.modalDishId);
+  if (!dish) return;
+  const extraIds = getSelectedModalExtraIds();
+  const unitCents = getItemUnitCents({ dishId: dish.id, extraIds });
+  const totalCents = unitCents * state.modalQty;
+  const verb = state.modalEditingKey ? "Guardar alterações" : "Adicionar ao pedido";
+  document.getElementById("dish-modal-submit").textContent = `${verb} · ${formatEUR(totalCents)}`;
+}
+
+function saveModalItem() {
+  const dish = getDish(state.modalDishId);
+  if (!dish) return;
+
+  const extraIds = getSelectedModalExtraIds();
+  const note = document.getElementById("dish-note-input").value.trim();
+  const newKey = buildCartKey(dish.id, extraIds, note);
+
+  if (state.modalEditingKey) {
+    const oldIndex = state.cart.findIndex((i) => i.key === state.modalEditingKey);
+    if (oldIndex !== -1) state.cart.splice(oldIndex, 1);
   }
 
-  document.getElementById("summary-eta").textContent = order.eta;
-  document.getElementById("summary-total").textContent = formatEUR(order.totalCents);
+  const existing = state.cart.find((i) => i.key === newKey);
+  if (existing) {
+    existing.qty = Math.min(20, existing.qty + state.modalQty);
+  } else {
+    state.cart.push({ key: newKey, dishId: dish.id, extraIds, note, qty: state.modalQty });
+  }
 
-  const minNote = document.getElementById("min-order-note");
-  if (order.isDelivery && order.itemCount > 0 && order.missingMinCents > 0) {
-    minNote.textContent = `Faltam ${formatEUR(order.missingMinCents)} para atingir o pedido mínimo de entrega (${formatEUR(CONFIG.minDeliveryCents)}).`;
+  closeDishModal();
+  renderMenu();
+  renderCart();
+  updateOrderPreviewIfOpen();
+}
+
+/* Carrinho */
+function quickAddDish(dishId) {
+  const key = buildCartKey(dishId, [], "");
+  const existing = state.cart.find((i) => i.key === key);
+  if (existing) {
+    existing.qty = Math.min(20, existing.qty + 1);
+  } else {
+    state.cart.push({ key, dishId, extraIds: [], note: "", qty: 1 });
+  }
+  renderMenu();
+  renderCart();
+  updateOrderPreviewIfOpen();
+}
+
+function updateCartItemQty(key, delta) {
+  const idx = state.cart.findIndex((i) => i.key === key);
+  if (idx === -1) return;
+  const nextQty = state.cart[idx].qty + delta;
+  if (nextQty <= 0) {
+    state.cart.splice(idx, 1);
+  } else {
+    state.cart[idx].qty = Math.min(20, nextQty);
+  }
+  renderMenu();
+  renderCart();
+  updateOrderPreviewIfOpen();
+}
+
+function removeCartItem(key) {
+  state.cart = state.cart.filter((i) => i.key !== key);
+  renderMenu();
+  renderCart();
+  updateOrderPreviewIfOpen();
+}
+
+function renderCart() {
+  const totals = getCartTotals();
+  document.querySelectorAll(".js-cart-count").forEach((el) => {
+    el.textContent = String(totals.count);
+  });
+
+  document.getElementById("cart-clear-btn").hidden = state.cart.length === 0;
+  const listEl = document.getElementById("cart-items-list");
+
+  if (state.cart.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "cart-empty";
+    empty.textContent = "Ainda não adicionou pratos ao pedido.";
+    listEl.replaceChildren(empty);
+  } else {
+    listEl.replaceChildren(
+      ...state.cart.map((item) => {
+        const dish = getDish(item.dishId);
+        const extras = getExtrasForDish(dish);
+        const unitCents = getItemUnitCents(item);
+
+        const li = document.createElement("li");
+        li.className = "cart-row";
+
+        const top = document.createElement("div");
+        top.className = "cart-row-top";
+
+        const info = document.createElement("div");
+        const name = document.createElement("p");
+        name.className = "cart-row-name";
+        name.textContent = dish ? dish.name : item.dishId;
+        info.append(name);
+
+        if (item.extraIds.length > 0) {
+          const labels = item.extraIds
+            .map((id) => extras.find((e) => e.id === id)?.label)
+            .filter(Boolean);
+          if (labels.length > 0) {
+            const exEl = document.createElement("p");
+            exEl.className = "cart-row-detail";
+            exEl.textContent = `Extras: ${labels.join(", ")}`;
+            info.append(exEl);
+          }
+        }
+
+        if (item.note) {
+          const noteEl = document.createElement("p");
+          noteEl.className = "cart-row-detail";
+          noteEl.textContent = `Nota: ${item.note}`;
+          info.append(noteEl);
+        }
+
+        const price = document.createElement("span");
+        price.className = "cart-row-price mono";
+        price.textContent = formatEUR(unitCents * item.qty);
+        top.append(info, price);
+
+        const actions = document.createElement("div");
+        actions.className = "cart-row-actions";
+
+        const links = document.createElement("div");
+        links.className = "cart-row-links";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn-link";
+        editBtn.dataset.editKey = item.key;
+        editBtn.textContent = "Editar";
+
+        const rmBtn = document.createElement("button");
+        rmBtn.type = "button";
+        rmBtn.className = "btn-link";
+        rmBtn.dataset.removeKey = item.key;
+        rmBtn.textContent = "Remover";
+        links.append(editBtn, rmBtn);
+
+        const qtyWrap = document.createElement("div");
+        qtyWrap.className = "qty-control";
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "qty-btn";
+        minusBtn.dataset.qtyDelta = "-1";
+        minusBtn.dataset.itemKey = item.key;
+        minusBtn.setAttribute("aria-label", `Reduzir ${dish?.name || "item"}`);
+        minusBtn.textContent = "-";
+
+        const qtyText = document.createElement("span");
+        qtyText.className = "qty-val mono";
+        qtyText.textContent = String(item.qty);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "qty-btn";
+        plusBtn.dataset.qtyDelta = "1";
+        plusBtn.dataset.itemKey = item.key;
+        plusBtn.setAttribute("aria-label", `Aumentar ${dish?.name || "item"}`);
+        plusBtn.textContent = "+";
+
+        qtyWrap.append(minusBtn, qtyText, plusBtn);
+        actions.append(links, qtyWrap);
+        li.append(top, actions);
+        return li;
+      })
+    );
+  }
+
+  document.getElementById("order-subtotal").textContent = formatEUR(totals.subtotalCents);
+  document.getElementById("order-fee-row").hidden = state.orderMode !== "delivery" || totals.count === 0;
+  document.getElementById("order-fee").textContent = formatEUR(totals.feeCents);
+  document.getElementById("order-total").textContent = formatEUR(totals.totalCents);
+
+  const minNote = document.getElementById("order-min-note");
+  if (totals.belowMin) {
+    const diff = totals.zone.minOrderCents - totals.subtotalCents;
+    minNote.textContent = `Pedido mínimo para ${totals.zone.label}: ${formatEUR(totals.zone.minOrderCents)} (faltam ${formatEUR(diff)}).`;
     minNote.hidden = false;
   } else {
     minNote.hidden = true;
     minNote.textContent = "";
   }
 
-  // Barra fixa em telemóvel
-  const mobileBar = document.getElementById("mobile-bar");
-  const showBar = order.itemCount > 0;
-  mobileBar.hidden = !showBar;
+  const bar = document.getElementById("mobile-bar");
+  const showBar = totals.count > 0;
+  bar.hidden = !showBar;
   document.body.classList.toggle("has-mobile-bar", showBar);
-  document.getElementById("mobile-bar-count").textContent =
-    order.itemCount === 1 ? "1 artigo" : `${order.itemCount} artigos`;
-  document.getElementById("mobile-bar-total").textContent = formatEUR(order.totalCents);
+  document.getElementById("mobile-bar-meta").textContent = totals.count === 1 ? "1 item" : `${totals.count} itens`;
+  document.getElementById("mobile-bar-total").textContent = formatEUR(totals.totalCents);
 }
 
-function syncFormVisibility() {
-  const isDelivery = state.fulfillment === "entrega";
-  document.getElementById("delivery-zone-wrap").hidden = !isDelivery;
-  document.getElementById("address-fields").hidden = !isDelivery;
-  document.getElementById("payment-card-label").textContent = isDelivery
-    ? "Multibanco na entrega"
-    : "Multibanco no balcão";
+/* Gaveta lateral e separadores */
+function switchDrawerTab(tabName) {
+  state.activeDrawerTab = tabName;
+  const isOrder = tabName === "order";
 
-  document.getElementById("customer-address").required = isDelivery;
-  document.getElementById("customer-postal").required = isDelivery;
+  document.getElementById("drawer-tab-order").classList.toggle("is-active", isOrder);
+  document.getElementById("drawer-tab-order").setAttribute("aria-selected", String(isOrder));
+  document.getElementById("drawer-panel-order").hidden = !isOrder;
 
-  document.getElementById("change-wrap").hidden = state.payment !== "Dinheiro";
+  document.getElementById("drawer-tab-reserve").classList.toggle("is-active", !isOrder);
+  document.getElementById("drawer-tab-reserve").setAttribute("aria-selected", String(!isOrder));
+  document.getElementById("drawer-panel-reserve").hidden = isOrder;
 }
 
-function updatePreviewIfOpen() {
-  const panel = document.getElementById("preview-panel");
-  if (!panel.hidden) {
-    document.getElementById("preview-text").textContent = buildWhatsAppMessage(calculateOrder());
+function openDrawer(tabName, opener) {
+  state.lastFocused = opener || document.activeElement;
+  switchDrawerTab(tabName);
+  document.getElementById("action-backdrop").classList.add("is-open");
+  document.getElementById("action-drawer").classList.add("is-open");
+  document.getElementById("action-backdrop").setAttribute("aria-hidden", "false");
+  document.getElementById("action-drawer").setAttribute("aria-hidden", "false");
+  document.body.classList.add("overlay-open");
+  document.getElementById("drawer-close").focus();
+}
+
+function closeDrawer() {
+  document.getElementById("action-backdrop").classList.remove("is-open");
+  document.getElementById("action-drawer").classList.remove("is-open");
+  document.getElementById("action-backdrop").setAttribute("aria-hidden", "true");
+  document.getElementById("action-drawer").setAttribute("aria-hidden", "true");
+  if (!document.getElementById("dish-modal").classList.contains("is-open")) {
+    document.body.classList.remove("overlay-open");
+  }
+  if (state.lastFocused && typeof state.lastFocused.focus === "function") {
+    state.lastFocused.focus();
   }
 }
 
-function buildWhatsAppMessage(order) {
-  const name = document.getElementById("customer-name").value.trim() || "(por preencher)";
-  const phone = document.getElementById("customer-phone").value.trim() || "(por preencher)";
-  const address = document.getElementById("customer-address").value.trim();
-  const postal = document.getElementById("customer-postal").value.trim();
-  const complement = document.getElementById("customer-complement").value.trim();
-  const notes = document.getElementById("order-notes").value.trim();
-  const cashChange = document.getElementById("cash-change").value.trim();
+/* Zonas de entrega, datas e horários */
+function initDeliveryZones() {
+  const select = document.getElementById("delivery-zone");
+  select.replaceChildren(
+    ...CONFIG.deliveryZones.map((zone) => {
+      const opt = document.createElement("option");
+      opt.value = zone.id;
+      opt.textContent = `${zone.label} — ${formatEUR(zone.feeCents)} (mín. ${formatEUR(zone.minOrderCents)})`;
+      return opt;
+    })
+  );
+  updateDeliveryZoneHint();
+}
 
-  const paymentLabel =
-    state.payment === "Multibanco"
-      ? order.isDelivery
-        ? "Multibanco na entrega"
-        : "Multibanco no balcão"
-      : state.payment;
+function updateDeliveryZoneHint() {
+  const zone = getZone(state.deliveryZoneId);
+  document.getElementById("delivery-zone-hint").textContent = `Tempo estimado: ${zone.estimate} após confirmação.`;
+}
 
-  const lines = [
-    `Pedido — ${CONFIG.brandName}`,
-    "",
-    `Modo: ${order.isDelivery ? `Entrega ao domicílio (${order.zoneLabel})` : "Levantamento ao balcão"}`,
-    `Tempo estimado: ${order.eta}`,
-    "",
-    "Artigos:"
-  ];
+function renderOrderSlots() {
+  const grid = document.getElementById("order-slot-grid");
+  const isClosed = Boolean(parseISODate(state.orderDate) && CONFIG.closedDays.includes(parseISODate(state.orderDate).getDay()));
 
-  if (order.lines.length === 0) {
-    lines.push("- (nenhum artigo selecionado)");
+  grid.replaceChildren(
+    ...CONFIG.orderSlots.map((slot) => {
+      const label = document.createElement("label");
+      label.className = "slot-option";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "orderSlot";
+      radio.value = slot;
+      radio.disabled = isClosed;
+      radio.checked = !isClosed && state.orderSlot === slot;
+      const span = document.createElement("span");
+      span.className = "mono";
+      span.textContent = slot;
+      label.append(radio, span);
+      return label;
+    })
+  );
+}
+
+function renderReservationSlots() {
+  const grid = document.getElementById("res-slot-grid");
+  const list = CONFIG.reservationSlots[state.resShift];
+  if (!list.includes(state.resSlot)) state.resSlot = list[0];
+  const isClosed = Boolean(parseISODate(state.resDate) && CONFIG.closedDays.includes(parseISODate(state.resDate).getDay()));
+
+  grid.replaceChildren(
+    ...list.map((slot) => {
+      const label = document.createElement("label");
+      label.className = "slot-option";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "resSlot";
+      radio.value = slot;
+      radio.disabled = isClosed;
+      radio.checked = !isClosed && state.resSlot === slot;
+      const span = document.createElement("span");
+      span.className = "mono";
+      span.textContent = slot;
+      label.append(radio, span);
+      return label;
+    })
+  );
+}
+
+function updateDateField(inputId, hintId, wrapId, errId, value, onSlotsRefresh) {
+  const input = document.getElementById(inputId);
+  const hint = document.getElementById(hintId);
+  const wrap = document.getElementById(wrapId);
+  const err = document.getElementById(errId);
+  const message = getDateValidationError(value);
+
+  if (message) {
+    err.textContent = message;
+    wrap.hidden = false;
+    hint.hidden = true;
+    input.setAttribute("aria-invalid", "true");
   } else {
-    order.lines.forEach((line) => {
-      lines.push(`- ${line.qty}x ${line.name}: ${formatEUR(line.lineCents)}`);
+    err.textContent = "";
+    wrap.hidden = true;
+    const readable = formatDatePt(value);
+    hint.textContent = readable ? `${readable.charAt(0).toUpperCase()}${readable.slice(1)}.` : "Encerrado à segunda-feira.";
+    hint.hidden = false;
+    input.removeAttribute("aria-invalid");
+  }
+  onSlotsRefresh();
+}
+
+function initDates() {
+  const today = getTodayLisbon();
+  const minIso = toISODate(today);
+  const initialIso = toISODate(findNextOpenDate(today));
+
+  const orderInput = document.getElementById("order-date");
+  const resInput = document.getElementById("res-date");
+  orderInput.min = minIso;
+  resInput.min = minIso;
+  orderInput.value = initialIso;
+  resInput.value = initialIso;
+  state.orderDate = initialIso;
+  state.resDate = initialIso;
+
+  updateDateField("order-date", "order-date-hint", "err-order-date-wrap", "err-order-date", state.orderDate, renderOrderSlots);
+  updateDateField("res-date", "res-date-hint", "err-res-date-wrap", "err-res-date", state.resDate, renderReservationSlots);
+}
+
+/* Mensagens WhatsApp */
+function buildOrderMessage() {
+  const totals = getCartTotals();
+  const name = document.getElementById("order-name").value.trim() || "(por preencher)";
+  const phone = document.getElementById("order-phone").value.trim() || "(por preencher)";
+  const addr = document.getElementById("delivery-address").value.trim();
+  const addrNotes = document.getElementById("delivery-notes-addr").value.trim();
+  const notes = document.getElementById("order-notes").value.trim();
+  const reminder = document.getElementById("order-reminder").checked;
+
+  const lines = [`Pedido — ${CONFIG.brandName}`, "", "ITENS"];
+  if (state.cart.length === 0) {
+    lines.push("- (sem itens selecionados)");
+  } else {
+    state.cart.forEach((item) => {
+      const dish = getDish(item.dishId);
+      const extras = getExtrasForDish(dish);
+      const unitCents = getItemUnitCents(item);
+      lines.push(`- ${item.qty}x ${dish?.name || item.dishId} — ${formatEUR(unitCents * item.qty)}`);
+      if (item.extraIds.length > 0) {
+        const labels = item.extraIds.map((id) => extras.find((e) => e.id === id)?.label).filter(Boolean);
+        if (labels.length > 0) lines.push(`  Extras: ${labels.join(", ")}`);
+      }
+      if (item.note) lines.push(`  Obs.: ${item.note}`);
     });
   }
 
-  lines.push("");
-  lines.push(`Subtotal: ${formatEUR(order.subtotalCents)}`);
+  lines.push("", `Subtotal: ${formatEUR(totals.subtotalCents)}`);
+  if (state.orderMode === "delivery") {
+    lines.push(`Entrega (${totals.zone.label}): ${formatEUR(totals.feeCents)}`);
+  }
+  lines.push(`Total estimado: ${formatEUR(totals.totalCents)}`, "");
+
   lines.push(
-    order.isDelivery
-      ? `Taxa de entrega: ${formatEUR(order.feeCents)}`
-      : "Taxa de entrega: 0,00 €"
+    `Modalidade: ${state.orderMode === "delivery" ? "Entrega ao domicílio" : "Levantamento ao balcão"}`,
+    `Data: ${formatDatePt(state.orderDate)} (${state.orderDate})`,
+    `Hora pretendida: ${state.orderSlot} (sujeita a confirmação)`
   );
-  lines.push(`Total: ${formatEUR(order.totalCents)}`);
-  lines.push("");
-  lines.push(`Nome: ${name}`);
-  lines.push(`Telemóvel: ${phone}`);
 
-  if (order.isDelivery) {
-    const fullAddress = [address, complement, postal].filter(Boolean).join(", ");
-    lines.push(`Morada: ${fullAddress || "(por preencher)"}`);
+  if (state.orderMode === "delivery") {
+    lines.push(`Morada: ${addr || "(por preencher)"}`);
+    if (addrNotes) lines.push(`Indicações: ${addrNotes}`);
   }
 
-  lines.push(`Pagamento: ${paymentLabel}`);
-  if (state.payment === "Dinheiro" && cashChange) {
-    lines.push(`Troco para: ${cashChange}`);
-  }
-  if (notes) {
-    lines.push(`Observações: ${notes}`);
-  }
-
+  lines.push(
+    `Confirmação por WhatsApp: ${reminder ? "Sim" : "Não"}`,
+    "",
+    `Nome: ${name}`,
+    `Telemóvel: ${phone}`
+  );
+  if (notes) lines.push(`Observações gerais: ${notes}`);
+  lines.push("", "(Pagamento no restaurante ou na entrega: Multibanco, MB WAY ou numerário.)");
   return lines.join("\n");
 }
 
-/* Validação do formulário */
-function clearValidationErrors() {
-  ["name", "phone", "address", "postal"].forEach((key) => {
-    const err = document.getElementById(`err-${key}`);
-    err.hidden = true;
-    err.textContent = "";
-  });
+function buildReserveMessage() {
+  const name = document.getElementById("res-name").value.trim() || "(por preencher)";
+  const phone = document.getElementById("res-phone").value.trim() || "(por preencher)";
+  const guests = document.getElementById("res-guests").value;
+  const zone = document.getElementById("res-zone").value;
+  const notes = document.getElementById("res-notes").value.trim();
+  const reminder = document.getElementById("res-reminder").checked;
+  const shiftLabel = state.resShift === "lunch" ? "Almoço" : "Jantar";
 
-  [
-    "customer-name",
-    "customer-phone",
-    "customer-address",
-    "customer-postal"
-  ].forEach((id) => {
-    document.getElementById(id).removeAttribute("aria-invalid");
-  });
-
-  const alert = document.getElementById("form-alert");
-  alert.hidden = true;
-  alert.textContent = "";
+  const lines = [
+    `Pedido de reserva — ${CONFIG.brandName}`,
+    "",
+    `Data: ${formatDatePt(state.resDate)} (${state.resDate})`,
+    `Turno e hora: ${shiftLabel} — ${state.resSlot}`,
+    `Pessoas: ${guests}`,
+    `Preferência de mesa: ${zone}`,
+    `Lembrete por WhatsApp no próprio dia: ${reminder ? "Sim" : "Não"}`,
+    "",
+    `Nome: ${name}`,
+    `Telemóvel: ${phone}`
+  ];
+  if (notes) lines.push(`Observações: ${notes}`);
+  lines.push("", "(A reserva fica confirmada após resposta escrita da equipa.)");
+  return lines.join("\n");
 }
 
-function setFieldError(inputId, errorId, message) {
-  const input = document.getElementById(inputId);
-  const err = document.getElementById(errorId);
-  input.setAttribute("aria-invalid", "true");
-  err.textContent = message;
-  err.hidden = false;
-  return input;
+function updateOrderPreviewIfOpen() {
+  const panel = document.getElementById("order-preview-panel");
+  if (!panel.hidden) document.getElementById("order-preview-text").textContent = buildOrderMessage();
 }
 
-function validateOrder(order) {
-  clearValidationErrors();
-  const alertEl = document.getElementById("form-alert");
+function updateReservePreviewIfOpen() {
+  const panel = document.getElementById("res-preview-panel");
+  if (!panel.hidden) document.getElementById("res-preview-text").textContent = buildReserveMessage();
+}
+
+/* Validação */
+function isValidPhonePt(raw) {
+  const clean = raw.replace(/[\s-]/g, "").replace(/^\+351/, "");
+  return /^\d{9}$/.test(clean);
+}
+
+function setFieldErr(inputId, errId, msg) {
+  const errEl = document.getElementById(errId);
+  errEl.textContent = msg;
+  errEl.hidden = !msg;
+  if (inputId) {
+    const input = document.getElementById(inputId);
+    if (msg) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+}
+
+function validateOrderForm() {
+  const totals = getCartTotals();
+  setFieldErr("delivery-address", "err-delivery-address", "");
+  setFieldErr(null, "err-order-slot", "");
+  setFieldErr("order-name", "err-order-name", "");
+  setFieldErr("order-phone", "err-order-phone", "");
+  const alertEl = document.getElementById("order-alert");
+  alertEl.hidden = true;
+
+  if (totals.count === 0) {
+    alertEl.textContent = "Adicione pelo menos um prato da ementa antes de enviar o pedido.";
+    alertEl.hidden = false;
+    return false;
+  }
+
+  if (totals.belowMin) {
+    alertEl.textContent = `Para entrega em ${totals.zone.label}, o pedido mínimo é ${formatEUR(totals.zone.minOrderCents)}.`;
+    alertEl.hidden = false;
+    return false;
+  }
+
   let firstInvalid = null;
 
-  if (order.itemCount === 0) {
-    alertEl.textContent = "Adicione pelo menos um artigo da ementa antes de concluir o pedido.";
-    alertEl.hidden = false;
-    document.getElementById("ementa").scrollIntoView({ behavior: "smooth" });
-    return false;
+  if (getDateValidationError(state.orderDate)) {
+    updateDateField("order-date", "order-date-hint", "err-order-date-wrap", "err-order-date", state.orderDate, renderOrderSlots);
+    firstInvalid = document.getElementById("order-date");
   }
 
-  if (order.isDelivery && order.missingMinCents > 0) {
-    alertEl.textContent = `O pedido mínimo para entrega ao domicílio é ${formatEUR(CONFIG.minDeliveryCents)}. Faltam ${formatEUR(order.missingMinCents)}.`;
-    alertEl.hidden = false;
-    return false;
+  if (state.orderMode === "delivery") {
+    const addr = document.getElementById("delivery-address").value.trim();
+    if (addr.length < 6) {
+      setFieldErr("delivery-address", "err-delivery-address", "Indique a morada completa para entrega.");
+      if (!firstInvalid) firstInvalid = document.getElementById("delivery-address");
+    }
   }
 
-  const name = document.getElementById("customer-name").value.trim();
+  if (!CONFIG.orderSlots.includes(state.orderSlot)) {
+    setFieldErr(null, "err-order-slot", "Selecione uma hora pretendida.");
+    if (!firstInvalid) firstInvalid = document.querySelector('input[name="orderSlot"]');
+  }
+
+  const name = document.getElementById("order-name").value.trim();
   if (name.length < 2) {
-    firstInvalid = setFieldError("customer-name", "err-name", "Indique o seu nome.");
+    setFieldErr("order-name", "err-order-name", "Indique o seu nome.");
+    if (!firstInvalid) firstInvalid = document.getElementById("order-name");
   }
 
-  const rawPhone = document.getElementById("customer-phone").value.replace(/\s|-/g, "");
-  const cleanPhone = rawPhone.replace(/^\+351/, "");
-  if (!/^\d{9}$/.test(cleanPhone)) {
-    const el = setFieldError(
-      "customer-phone",
-      "err-phone",
-      "Indique um número de telemóvel válido com 9 dígitos."
-    );
-    if (!firstInvalid) firstInvalid = el;
-  }
-
-  if (order.isDelivery) {
-    const address = document.getElementById("customer-address").value.trim();
-    if (address.length < 5) {
-      const el = setFieldError(
-        "customer-address",
-        "err-address",
-        "Indique a rua e número da morada de entrega."
-      );
-      if (!firstInvalid) firstInvalid = el;
-    }
-
-    const postal = document.getElementById("customer-postal").value.trim();
-    if (!/^\d{4}-\d{3}$/.test(postal)) {
-      const el = setFieldError(
-        "customer-postal",
-        "err-postal",
-        "Utilize o formato 0000-000."
-      );
-      if (!firstInvalid) firstInvalid = el;
-    }
+  const phone = document.getElementById("order-phone").value.trim();
+  if (!isValidPhonePt(phone)) {
+    setFieldErr("order-phone", "err-order-phone", "Indique um telemóvel válido com 9 dígitos.");
+    if (!firstInvalid) firstInvalid = document.getElementById("order-phone");
   }
 
   if (firstInvalid) {
-    alertEl.textContent = "Verifique os campos assinalados acima antes de enviar.";
+    alertEl.textContent = "Verifique os campos assinalados antes de enviar.";
     alertEl.hidden = false;
     firstInvalid.focus();
     return false;
   }
-
   return true;
 }
 
-/* Atualização da quantidade */
-function changeItemQty(itemId, delta) {
-  if (!getItemById(itemId)) return;
-  const current = state.cart[itemId] || 0;
-  const next = Math.max(0, Math.min(30, current + delta));
-  if (next === 0) {
-    delete state.cart[itemId];
-  } else {
-    state.cart[itemId] = next;
+function validateReserveForm() {
+  setFieldErr(null, "err-res-slot", "");
+  setFieldErr("res-name", "err-res-name", "");
+  setFieldErr("res-phone", "err-res-phone", "");
+  const alertEl = document.getElementById("res-alert");
+  alertEl.hidden = true;
+
+  let firstInvalid = null;
+
+  if (getDateValidationError(state.resDate)) {
+    updateDateField("res-date", "res-date-hint", "err-res-date-wrap", "err-res-date", state.resDate, renderReservationSlots);
+    firstInvalid = document.getElementById("res-date");
   }
-  renderMenu();
-  renderCartSummary();
-  updatePreviewIfOpen();
+
+  if (!CONFIG.reservationSlots[state.resShift].includes(state.resSlot)) {
+    setFieldErr(null, "err-res-slot", "Selecione uma hora para a reserva.");
+    if (!firstInvalid) firstInvalid = document.querySelector('input[name="resSlot"]');
+  }
+
+  const name = document.getElementById("res-name").value.trim();
+  if (name.length < 2) {
+    setFieldErr("res-name", "err-res-name", "Indique o seu nome.");
+    if (!firstInvalid) firstInvalid = document.getElementById("res-name");
+  }
+
+  const phone = document.getElementById("res-phone").value.trim();
+  if (!isValidPhonePt(phone)) {
+    setFieldErr("res-phone", "err-res-phone", "Indique um telemóvel válido com 9 dígitos.");
+    if (!firstInvalid) firstInvalid = document.getElementById("res-phone");
+  }
+
+  if (firstInvalid) {
+    alertEl.textContent = "Verifique os campos assinalados antes de enviar.";
+    alertEl.hidden = false;
+    firstInvalid.focus();
+    return false;
+  }
+  return true;
+}
+
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.append(temp);
+    temp.select();
+    document.execCommand("copy");
+    temp.remove();
+  }
+  btn.textContent = "Texto copiado";
+  setTimeout(() => { btn.textContent = "Copiar texto"; }, 1800);
 }
 
 /* Eventos */
 function bindEvents() {
-  // Menu móvel
-  const menuToggle = document.getElementById("menu-toggle");
-  const siteNav = document.getElementById("site-nav");
-  menuToggle.addEventListener("click", () => {
-    const open = siteNav.classList.toggle("is-open");
-    menuToggle.setAttribute("aria-expanded", String(open));
-  });
-
-  siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      siteNav.classList.remove("is-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
-      siteNav.classList.remove("is-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  // Separadores de categoria
-  document.getElementById("category-tabs").addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-category]");
+  document.getElementById("category-tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-category]");
     if (!btn) return;
     state.activeCategory = btn.dataset.category;
     renderCategoryTabs();
     renderMenu();
   });
 
-  // Botões adicionar / quantidade (na ementa e no resumo)
-  document.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-action][data-item-id]");
-    if (!btn) return;
-    const delta = btn.dataset.action === "inc" ? 1 : -1;
-    changeItemQty(btn.dataset.itemId, delta);
+  document.getElementById("menu-list").addEventListener("click", (e) => {
+    const addBtn = e.target.closest("[data-quick-add]");
+    if (addBtn) {
+      quickAddDish(addBtn.dataset.quickAdd);
+      return;
+    }
+    const custBtn = e.target.closest("[data-customize-dish]");
+    if (custBtn) {
+      openDishModal(custBtn.dataset.customizeDish);
+    }
   });
 
-  // Limpar pedido
-  document.getElementById("clear-cart").addEventListener("click", () => {
-    state.cart = {};
+  /* Abertura da gaveta */
+  document.getElementById("header-order-btn").addEventListener("click", (e) => openDrawer("order", e.currentTarget));
+  document.getElementById("mobile-bar-open").addEventListener("click", (e) => openDrawer("order", e.currentTarget));
+  document.getElementById("header-reserve-btn").addEventListener("click", (e) => openDrawer("reserve", e.currentTarget));
+  document.getElementById("hero-reserve-btn").addEventListener("click", (e) => openDrawer("reserve", e.currentTarget));
+  document.getElementById("reserve-inline-btn").addEventListener("click", (e) => openDrawer("reserve", e.currentTarget));
+
+  document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+  document.getElementById("action-backdrop").addEventListener("click", closeDrawer);
+
+  document.getElementById("drawer-tab-order").addEventListener("click", () => switchDrawerTab("order"));
+  document.getElementById("drawer-tab-reserve").addEventListener("click", () => switchDrawerTab("reserve"));
+
+  /* Modal de personalização */
+  document.getElementById("dish-modal-close").addEventListener("click", closeDishModal);
+  document.getElementById("dish-modal-backdrop").addEventListener("click", closeDishModal);
+  document.getElementById("dish-extras-list").addEventListener("change", updateModalButtonLabel);
+
+  document.getElementById("dish-qty-minus").addEventListener("click", () => {
+    state.modalQty = Math.max(1, state.modalQty - 1);
+    document.getElementById("dish-qty-value").textContent = String(state.modalQty);
+    updateModalButtonLabel();
+  });
+  document.getElementById("dish-qty-plus").addEventListener("click", () => {
+    state.modalQty = Math.min(20, state.modalQty + 1);
+    document.getElementById("dish-qty-value").textContent = String(state.modalQty);
+    updateModalButtonLabel();
+  });
+  document.getElementById("dish-modal-submit").addEventListener("click", saveModalItem);
+
+  /* Carrinho dentro da gaveta */
+  document.getElementById("cart-items-list").addEventListener("click", (e) => {
+    const qtyBtn = e.target.closest("[data-qty-delta]");
+    if (qtyBtn) {
+      updateCartItemQty(qtyBtn.dataset.itemKey, Number(qtyBtn.dataset.qtyDelta));
+      return;
+    }
+    const editBtn = e.target.closest("[data-edit-key]");
+    if (editBtn) {
+      const item = state.cart.find((i) => i.key === editBtn.dataset.editKey);
+      if (item) openDishModal(item.dishId, item.key);
+      return;
+    }
+    const rmBtn = e.target.closest("[data-remove-key]");
+    if (rmBtn) removeCartItem(rmBtn.dataset.removeKey);
+  });
+
+  document.getElementById("cart-clear-btn").addEventListener("click", () => {
+    state.cart = [];
     renderMenu();
-    renderCartSummary();
-    updatePreviewIfOpen();
-    document.getElementById("order-success").hidden = true;
+    renderCart();
+    updateOrderPreviewIfOpen();
+    document.getElementById("order-fallback-box").hidden = true;
   });
 
-  // Modo de receção
-  document.querySelectorAll('input[name="fulfillment"]').forEach((radio) => {
-    radio.addEventListener("change", (event) => {
-      state.fulfillment = event.target.value;
-      clearValidationErrors();
-      syncFormVisibility();
-      renderCartSummary();
-      updatePreviewIfOpen();
+  /* Campos de encomenda */
+  document.querySelectorAll('input[name="orderMode"]').forEach((radio) => {
+    radio.addEventListener("change", (e) => {
+      state.orderMode = e.target.value;
+      document.getElementById("delivery-fields").hidden = state.orderMode !== "delivery";
+      renderCart();
+      updateOrderPreviewIfOpen();
     });
   });
 
-  // Zona de entrega
-  document.getElementById("delivery-zone").addEventListener("change", (event) => {
-    state.deliveryZone = event.target.value;
-    renderCartSummary();
-    updatePreviewIfOpen();
+  document.getElementById("delivery-zone").addEventListener("change", (e) => {
+    state.deliveryZoneId = e.target.value;
+    updateDeliveryZoneHint();
+    renderCart();
+    updateOrderPreviewIfOpen();
   });
 
-  // Método de pagamento
-  document.querySelectorAll('input[name="payment"]').forEach((radio) => {
-    radio.addEventListener("change", (event) => {
-      state.payment = event.target.value;
-      syncFormVisibility();
-      updatePreviewIfOpen();
-    });
+  document.getElementById("order-date").addEventListener("change", (e) => {
+    state.orderDate = e.target.value;
+    updateDateField("order-date", "order-date-hint", "err-order-date-wrap", "err-order-date", state.orderDate, renderOrderSlots);
+    updateOrderPreviewIfOpen();
   });
 
-  // Formatação automática do código postal (0000-000)
-  document.getElementById("customer-postal").addEventListener("input", (event) => {
-    const digits = event.target.value.replace(/\D/g, "").slice(0, 7);
-    event.target.value = digits.length > 4 ? `${digits.slice(0, 4)}-${digits.slice(4)}` : digits;
-    updatePreviewIfOpen();
+  document.getElementById("order-next-open-btn").addEventListener("click", () => {
+    const base = parseISODate(state.orderDate) || getTodayLisbon();
+    state.orderDate = toISODate(findNextOpenDate(base < getTodayLisbon() ? getTodayLisbon() : base));
+    document.getElementById("order-date").value = state.orderDate;
+    updateDateField("order-date", "order-date-hint", "err-order-date-wrap", "err-order-date", state.orderDate, renderOrderSlots);
+    updateOrderPreviewIfOpen();
   });
 
-  // Atualiza pré-visualização quando o utilizador escreve no formulário
-  document.getElementById("order-form").addEventListener("input", () => {
-    updatePreviewIfOpen();
-  });
-
-  // Pré-visualizar mensagem
-  const previewToggle = document.getElementById("preview-toggle");
-  const previewPanel = document.getElementById("preview-panel");
-  previewToggle.addEventListener("click", () => {
-    const willOpen = previewPanel.hidden;
-    previewPanel.hidden = !willOpen;
-    previewToggle.setAttribute("aria-expanded", String(willOpen));
-    previewToggle.textContent = willOpen ? "Ocultar mensagem" : "Pré-visualizar mensagem";
-    if (willOpen) {
-      document.getElementById("preview-text").textContent = buildWhatsAppMessage(calculateOrder());
+  document.getElementById("order-slot-grid").addEventListener("change", (e) => {
+    if (e.target.name === "orderSlot") {
+      state.orderSlot = e.target.value;
+      updateOrderPreviewIfOpen();
     }
   });
 
-  // Copiar texto
-  const copyBtn = document.getElementById("copy-preview");
-  copyBtn.addEventListener("click", async () => {
-    const text = document.getElementById("preview-text").textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.append(temp);
-      temp.select();
-      document.execCommand("copy");
-      temp.remove();
-    }
-    copyBtn.textContent = "Texto copiado";
-    setTimeout(() => {
-      copyBtn.textContent = "Copiar texto";
-    }, 1800);
+  document.getElementById("order-form").addEventListener("input", updateOrderPreviewIfOpen);
+
+  document.getElementById("order-preview-toggle").addEventListener("click", (e) => {
+    const panel = document.getElementById("order-preview-panel");
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    e.currentTarget.setAttribute("aria-expanded", String(willOpen));
+    e.currentTarget.textContent = willOpen ? "Ocultar mensagem" : "Pré-visualizar mensagem";
+    if (willOpen) document.getElementById("order-preview-text").textContent = buildOrderMessage();
   });
 
-  // Submissão do pedido para WhatsApp
-  document.getElementById("order-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const order = calculateOrder();
-    if (!validateOrder(order)) return;
+  document.getElementById("order-copy-btn").addEventListener("click", (e) => {
+    copyText(document.getElementById("order-preview-text").textContent, e.currentTarget);
+  });
 
-    const message = buildWhatsAppMessage(order);
-    const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  document.getElementById("order-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validateOrderForm()) return;
 
-    const fallbackLink = document.getElementById("fallback-wa-link");
-    fallbackLink.href = waUrl;
-    document.getElementById("order-success").hidden = false;
+    const msg = buildOrderMessage();
+    const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    document.getElementById("order-preview-text").textContent = msg;
+    document.getElementById("order-fallback-link").href = waUrl;
+    document.getElementById("order-fallback-box").hidden = false;
 
-    const previewText = document.getElementById("preview-text");
-    previewText.textContent = message;
-
+    await registarNoWebhook({ type: "order", submittedAt: new Date().toISOString(), text: msg });
     window.location.href = waUrl;
+  });
+
+  /* Campos de reserva de mesa */
+  document.getElementById("res-date").addEventListener("change", (e) => {
+    state.resDate = e.target.value;
+    updateDateField("res-date", "res-date-hint", "err-res-date-wrap", "err-res-date", state.resDate, renderReservationSlots);
+    updateReservePreviewIfOpen();
+  });
+
+  document.getElementById("res-next-open-btn").addEventListener("click", () => {
+    const base = parseISODate(state.resDate) || getTodayLisbon();
+    state.resDate = toISODate(findNextOpenDate(base < getTodayLisbon() ? getTodayLisbon() : base));
+    document.getElementById("res-date").value = state.resDate;
+    updateDateField("res-date", "res-date-hint", "err-res-date-wrap", "err-res-date", state.resDate, renderReservationSlots);
+    updateReservePreviewIfOpen();
+  });
+
+  document.querySelectorAll('input[name="resShift"]').forEach((radio) => {
+    radio.addEventListener("change", (e) => {
+      state.resShift = e.target.value;
+      renderReservationSlots();
+      updateReservePreviewIfOpen();
+    });
+  });
+
+  document.getElementById("res-slot-grid").addEventListener("change", (e) => {
+    if (e.target.name === "resSlot") {
+      state.resSlot = e.target.value;
+      updateReservePreviewIfOpen();
+    }
+  });
+
+  document.getElementById("reserve-form").addEventListener("input", updateReservePreviewIfOpen);
+
+  document.getElementById("res-preview-toggle").addEventListener("click", (e) => {
+    const panel = document.getElementById("res-preview-panel");
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    e.currentTarget.setAttribute("aria-expanded", String(willOpen));
+    e.currentTarget.textContent = willOpen ? "Ocultar mensagem" : "Pré-visualizar mensagem";
+    if (willOpen) document.getElementById("res-preview-text").textContent = buildReserveMessage();
+  });
+
+  document.getElementById("res-copy-btn").addEventListener("click", (e) => {
+    copyText(document.getElementById("res-preview-text").textContent, e.currentTarget);
+  });
+
+  document.getElementById("reserve-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validateReserveForm()) return;
+
+    const msg = buildReserveMessage();
+    const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    document.getElementById("res-preview-text").textContent = msg;
+    document.getElementById("res-fallback-link").href = waUrl;
+    document.getElementById("res-fallback-box").hidden = false;
+
+    await registarNoWebhook({ type: "reservation", submittedAt: new Date().toISOString(), text: msg });
+    window.location.href = waUrl;
+  });
+
+  /* Escape fecha primeiro o modal de prato, depois a gaveta */
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (document.getElementById("dish-modal").classList.contains("is-open")) {
+      closeDishModal();
+    } else if (document.getElementById("action-drawer").classList.contains("is-open")) {
+      closeDrawer();
+    }
   });
 }
 
-/* Arranque */
 document.addEventListener("DOMContentLoaded", () => {
-  applyUrlBrandOverride();
-  initContacts();
+  initLinks();
+  initImageFallbacks();
   updateLiveStatus();
+  initDeliveryZones();
+  initDates();
   renderCategoryTabs();
   renderMenu();
-  syncFormVisibility();
-  renderCartSummary();
+  renderCart();
   bindEvents();
   setInterval(updateLiveStatus, 60000);
 });
