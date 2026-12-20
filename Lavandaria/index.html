@@ -1,2975 +1,379 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lavandaria Factor 5 — Simulador de Orçamento Online</title>
-  <meta name="description" content="Conceito demonstrativo da Factor 5: lavandaria local com simulador de preços interativo para restauração e particulares e pedido rápido por WhatsApp." />
-
-  <!-- Tipografia Google Fonts: Outfit (títulos e números) + Inter (texto e controlos) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ==========================================================================
-       VARIÁVEIS CSS (:root) — Opção B (Escura / Dourada Premium + Creme Claro)
-       Altere aqui as cores principais para adaptar a outro cliente em segundos.
-       ========================================================================== */
-    :root {
-      --bg-primary: #111214;
-      --bg-secondary: #141414;
-      --surface: #1B1C20;
-      --surface-elevated: #242529;
-      --surface-hover: #2C2E33;
-
-      --accent: #C9A64B;
-      --accent-hover: #D8B85F;
-      --accent-soft: rgba(201, 166, 75, 0.14);
-      --border-gold: rgba(201, 166, 75, 0.25);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-
-      --text-light: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-on-gold: #111214;
-
-      /* Secção alternada de Preçário de Referência */
-      --cream-bg: #F5F3EE;
-      --cream-surface: #FFFFFF;
-      --cream-text: #18181B;
-      --cream-muted: #52525B;
-      --cream-border: rgba(24, 24, 27, 0.1);
-
-      --success: #22C55E;
-      --warning: #F59E0B;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --radius-pill: 999px;
-
-      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
-      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-
-      --header-h: 72px;
-      --container-max: 1180px;
-      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
-      --transition: 0.22s ease;
-    }
-
-    /* Reset & Base Mobile-First */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-h) + 16px);
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-primary);
-      color: var(--text-light);
-      line-height: 1.55;
-      overflow-x: hidden;
-      padding-bottom: 84px; /* Espaço para barra fixa em mobile */
-    }
-
-    @media (min-width: 768px) {
-      body {
-        padding-bottom: 0;
-      }
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    svg {
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-      font-family: var(--font-display);
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        padding-inline: 24px;
-      }
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-    }
-
-    /* ==========================================================================
-       1. CABEÇALHO FIXO E COMPACTO
-       ========================================================================== */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--header-h);
-      z-index: 100;
-      background: rgba(17, 18, 20, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .header-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.05;
-    }
-
-    .brand-text strong {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-
-    .brand-text span {
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      letter-spacing: 0.14em;
-      color: var(--text-light);
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .desktop-nav a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color var(--transition);
-      position: relative;
-      padding-block: 4px;
-    }
-
-    .desktop-nav a:hover,
-    .desktop-nav a:focus-visible {
-      color: var(--text-light);
-    }
-
-    .desktop-nav a.active {
-      color: var(--accent);
-    }
-
-    .desktop-nav a.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 2px;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    .header-cta {
-      display: none;
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: var(--text-on-gold);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 12px 22px;
-      border-radius: var(--radius-sm);
-      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-      min-height: 46px;
-    }
-
-    .btn-gold:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(201, 166, 75, 0.25);
-    }
-
-    .btn-gold:active {
-      transform: translateY(0);
-    }
-
-    .btn-gold:focus-visible,
-    .btn-outline:focus-visible {
-      outline: 2px solid var(--accent-hover);
-      outline-offset: 2px;
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--text-light);
-      border: 1px solid var(--border-gold);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      transition: background var(--transition), border-color var(--transition);
-      min-height: 44px;
-    }
-
-    .btn-outline:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    /* Botão hamburger mobile */
-    .menu-toggle {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-light);
-    }
-
-    .mobile-menu {
-      position: fixed;
-      top: var(--header-h);
-      left: 0;
-      right: 0;
-      background: #141518;
-      border-bottom: 1px solid var(--border-gold);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 99;
-      transform: translateY(-110%);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.25s ease, opacity 0.2s ease;
-    }
-
-    .mobile-menu.open {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .mobile-menu a {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-weight: 500;
-      color: var(--text-light);
-      border: 1px solid transparent;
-    }
-
-    .mobile-menu a:hover {
-      background: var(--surface);
-      border-color: var(--border-gold);
-      color: var(--accent);
-    }
-
-    @media (min-width: 960px) {
-      .desktop-nav {
-        display: flex;
-      }
-      .header-cta {
-        display: inline-flex;
-      }
-      .menu-toggle,
-      .mobile-menu {
-        display: none;
-      }
-    }
-
-    /* ==========================================================================
-       2. HERO + FUNDO ATMOSFÉRICO DE TAMBORES INDUSTRIAIS (SVG/CSS)
-       ========================================================================== */
-    .hero-section {
-      position: relative;
-      padding-top: calc(var(--header-h) + 28px);
-      padding-bottom: 56px;
-      background: var(--bg-secondary);
-      overflow: hidden;
-    }
-
-    .hero-backdrop {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.42;
-      overflow: hidden;
-    }
-
-    .hero-backdrop svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(17, 18, 20, 0.35) 0%, rgba(17, 18, 20, 0.92) 72%, #111214 100%),
-        linear-gradient(180deg, rgba(17, 18, 20, 0.72) 0%, rgba(17, 18, 20, 0.48) 45%, #111214 100%);
-      z-index: 1;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(201, 166, 75, 0.12);
-      border: 1px solid var(--border-gold);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    .hero-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(201, 166, 75, 0.18);
-    }
-
-    /* ==========================================================================
-       SIMULADOR INTERATIVO DE PREÇOS
-       ========================================================================== */
-    .simulator-card {
-      width: 100%;
-      max-width: 1020px;
-      background: rgba(27, 28, 32, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-lg);
-      padding: 20px 16px;
-      box-shadow: var(--shadow-card);
-    }
-
-    @media (min-width: 640px) {
-      .simulator-card {
-        padding: 30px 28px;
-      }
-    }
-
-    .sim-header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .sim-header h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 4vw, 2.45rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-      margin-bottom: 6px;
-    }
-
-    .sim-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 580px;
-      margin-inline: auto;
-    }
-
-    .sim-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (min-width: 900px) {
-      .sim-grid {
-        grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.95fr);
-        gap: 22px;
-      }
-    }
-
-    .sim-controls-panel {
-      background: rgba(20, 21, 24, 0.72);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .sim-controls-panel {
-        padding: 20px;
-      }
-    }
-
-    /* Separadores (Tabs) */
-    .sim-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #0F1012;
-      padding: 5px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 16px;
-    }
-
-    .sim-tab {
-      min-height: 44px;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all var(--transition);
-      padding: 8px 10px;
-      line-height: 1.2;
-    }
-
-    @media (min-width: 480px) {
-      .sim-tab {
-        font-size: 0.92rem;
-      }
-    }
-
-    .sim-tab:hover {
-      color: var(--text-light);
-    }
-
-    .sim-tab.active {
-      background: var(--accent);
-      color: var(--text-on-gold);
-      box-shadow: 0 4px 14px rgba(201, 166, 75, 0.25);
-    }
-
-    /* Toggles de serviço (Lavar / Secar / Engomar) */
-    .service-label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .control-caption {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .service-toggles {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .service-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 46px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: all var(--transition);
-    }
-
-    @media (min-width: 480px) {
-      .service-btn {
-        font-size: 0.92rem;
-      }
-    }
-
-    .service-btn:hover {
-      border-color: var(--border-gold);
-      color: var(--text-light);
-    }
-
-    .service-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--text-light);
-    }
-
-    .service-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      border: 1.5px solid var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all var(--transition);
-    }
-
-    .service-btn.active .service-check {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--text-on-gold);
-    }
-
-    .inline-warning {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      color: #FCD34D;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      margin-bottom: 14px;
-    }
-
-    .inline-warning.show {
-      display: flex;
-    }
-
-    /* Atalhos rápidos (presets) */
-    .presets-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .preset-chip {
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      transition: all var(--transition);
-      min-height: 36px;
-    }
-
-    .preset-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .preset-chip.clear {
-      margin-left: auto;
-      border-color: rgba(255, 255, 255, 0.12);
-      color: #D4D4D8;
-    }
-
-    /* Grelha de artigos (Restauração) */
-    .items-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 580px) {
-      .items-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .item-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color var(--transition);
-    }
-
-    .item-card.has-qty {
-      border-color: var(--border-gold);
-    }
-
-    .item-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .item-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(201, 166, 75, 0.1);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .item-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .item-name {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-light);
-      line-height: 1.2;
-    }
-
-    .item-price {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #131417;
-      border-radius: var(--radius-pill);
-      padding: 4px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .stepper-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-gold);
-      color: var(--accent);
-      font-size: 1.25rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all var(--transition);
-      flex-shrink: 0;
-    }
-
-    .stepper-btn:hover {
-      background: var(--accent);
-      color: var(--text-on-gold);
-    }
-
-    .stepper-btn:active {
-      transform: scale(0.95);
-    }
-
-    .stepper-input {
-      width: 100%;
-      min-width: 48px;
-      text-align: center;
-      background: transparent;
-      border: none;
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text-light);
-      font-variant-numeric: tabular-nums;
-      -moz-appearance: textfield;
-    }
-
-    .stepper-input::-webkit-outer-spin-button,
-    .stepper-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .stepper-input:focus {
-      outline: none;
-      color: var(--accent);
-    }
-
-    /* Separador Por Peso (kg) */
-    .weight-box {
-      background: var(--surface);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .weight-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .weight-header h3 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      color: var(--text-light);
-    }
-
-    .weight-hint {
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .weight-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 520px) {
-      .weight-controls {
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-
-    .weight-slider-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    input[type="range"].gold-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: #2C2E33;
-      outline: none;
-    }
-
-    input[type="range"].gold-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #111214;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    }
-
-    input[type="range"].gold-slider::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #111214;
-      cursor: pointer;
-    }
-
-    .slider-scale {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .subsection-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-light);
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .subsection-title span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    /* Toggle transversal de recolha e entrega */
-    .delivery-toggle {
-      margin-top: 16px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      text-align: left;
-      transition: all var(--transition);
-    }
-
-    .delivery-toggle.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .delivery-info strong {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-light);
-    }
-
-    .delivery-info small {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .delivery-toggle.free .delivery-info small {
-      color: #86EFAC;
-      font-weight: 600;
-    }
-
-    .switch-pill {
-      width: 46px;
-      height: 26px;
-      border-radius: var(--radius-pill);
-      background: #2F3136;
-      position: relative;
-      flex-shrink: 0;
-      transition: background var(--transition);
-    }
-
-    .switch-pill::after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #D4D4D8;
-      transition: transform var(--transition), background var(--transition);
-    }
-
-    .delivery-toggle.active .switch-pill {
-      background: var(--accent);
-    }
-
-    .delivery-toggle.active .switch-pill::after {
-      transform: translateX(20px);
-      background: var(--text-on-gold);
-    }
-
-    /* Painel de Resumo à direita */
-    .sim-summary {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 22px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-
-    @media (min-width: 900px) {
-      .sim-summary {
-        position: sticky;
-        top: calc(var(--header-h) + 20px);
-        padding: 26px 22px;
-      }
-    }
-
-    .summary-label {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .summary-total {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 3.1rem);
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .summary-details {
-      width: 100%;
-      background: rgba(17, 18, 20, 0.55);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.84rem;
-      text-align: left;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--text-muted);
-    }
-
-    .summary-row strong {
-      color: var(--text-light);
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .summary-note {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .summary-actions {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-whatsapp-full {
-      width: 100%;
-      padding: 14px 18px;
-      font-size: 0.96rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-preview-link {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      padding: 6px 10px;
-      min-height: 36px;
-    }
-
-    .btn-preview-link:hover {
-      color: var(--accent-hover);
-    }
-
-    /* Painéis de tab */
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==========================================================================
-       3. SECÇÕES GERAIS (Escuras)
-       ========================================================================== */
-    .section-dark {
-      padding-block: 68px;
-      background: var(--bg-primary);
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .section-dark.alt {
-      background: var(--bg-secondary);
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 40px;
-    }
-
-    .section-eyebrow {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .section-heading h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-
-    .section-heading p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    /* Como funciona */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 768px) {
-      .steps-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 26px 22px;
-      transition: border-color var(--transition), transform var(--transition);
-    }
-
-    .step-card:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-2px);
-    }
-
-    .step-num {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 14px;
-    }
-
-    .step-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: #FFFFFF;
-    }
-
-    .step-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* Restauração e Empresas (B2B) */
-    .b2b-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (min-width: 900px) {
-      .b2b-grid {
-        grid-template-columns: 1fr 1.15fr;
-        gap: 40px;
-      }
-    }
-
-    .b2b-intro h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .b2b-intro p {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      font-size: 0.96rem;
-    }
-
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 560px) {
-      .benefits-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .benefit-card {
-      background: var(--surface);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .benefit-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .benefit-card h3 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      color: #FFFFFF;
-    }
-
-    .benefit-card p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       4. PREÇÁRIO DE REFERÊNCIA — FUNDO CREME CLARO (#F5F3EE)
-       ========================================================================== */
-    .section-cream {
-      padding-block: 72px;
-      background: var(--cream-bg);
-      color: var(--cream-text);
-    }
-
-    .section-cream .section-eyebrow {
-      color: #8A6D23;
-    }
-
-    .section-cream .section-heading h2 {
-      color: var(--cream-text);
-    }
-
-    .section-cream .section-heading p {
-      color: var(--cream-muted);
-    }
-
-    .price-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-
-    .price-tab-btn {
-      padding: 11px 20px;
-      border-radius: var(--radius-pill);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--cream-muted);
-      background: #E8E4DA;
-      border: 1px solid transparent;
-      transition: all var(--transition);
-      min-height: 44px;
-    }
-
-    .price-tab-btn.active {
-      background: var(--cream-text);
-      color: var(--accent);
-      border-color: var(--cream-text);
-    }
-
-    .cream-card {
-      background: var(--cream-surface);
-      border: 1px solid var(--cream-border);
-      border-radius: var(--radius-md);
-      box-shadow: 0 12px 32px rgba(24, 24, 27, 0.06);
-      overflow: hidden;
-      max-width: 960px;
-      margin-inline: auto;
-    }
-
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .price-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 560px;
-      text-align: left;
-    }
-
-    .price-table th,
-    .price-table td {
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--cream-border);
-      font-size: 0.92rem;
-    }
-
-    .price-table th {
-      background: #FAF9F6;
-      color: var(--cream-text);
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .price-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .price-table td.num {
-      font-family: var(--font-display);
-      font-variant-numeric: tabular-nums;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .price-table th.num {
-      text-align: center;
-    }
-
-    .price-table td.highlight-col {
-      color: #7A5F1A;
-      background: rgba(201, 166, 75, 0.08);
-      font-weight: 700;
-    }
-
-    .price-foot-note {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--cream-muted);
-      margin-top: 18px;
-    }
-
-    /* ==========================================================================
-       5. FAQ (ACORDEÃO) + CONTACTOS & MAPA SVG
-       ========================================================================== */
-    .faq-list {
-      max-width: 820px;
-      margin-inline: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      transition: border-color var(--transition);
-    }
-
-    .faq-item.open {
-      border-color: var(--border-gold);
-    }
-
-    .faq-trigger {
-      width: 100%;
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-      font-weight: 600;
-      font-size: 0.96rem;
-      color: #FFFFFF;
-      min-height: 54px;
-    }
-
-    .faq-chevron {
-      color: var(--accent);
-      transition: transform 0.25s ease;
-    }
-
-    .faq-item.open .faq-chevron {
-      transform: rotate(180deg);
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.28s ease;
-    }
-
-    .faq-answer-inner {
-      padding: 0 20px 18px;
-      color: var(--text-muted);
-      font-size: 0.91rem;
-      line-height: 1.6;
-    }
-
-    /* Contactos */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    @media (min-width: 860px) {
-      .contact-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-      }
-    }
-
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .contact-row {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .contact-row strong {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
-    }
-
-    .contact-row span,
-    .contact-row a {
-      font-size: 0.94rem;
-      color: var(--text-light);
-    }
-
-    .contact-row a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
-
-    .map-card {
-      background: var(--surface);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      min-height: 280px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .map-svg {
-      width: 100%;
-      height: 100%;
-      flex: 1;
-      display: block;
-    }
-
-    .map-badge {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      background: rgba(17, 18, 20, 0.9);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    .map-badge strong {
-      color: var(--accent);
-    }
-
-    /* ==========================================================================
-       6. RODAPÉ
-       ========================================================================== */
-    .site-footer {
-      background: #0C0D0F;
-      border-top: 1px solid var(--border-subtle);
-      padding-block: 36px 28px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      align-items: center;
-      text-align: center;
-    }
-
-    @media (min-width: 768px) {
-      .footer-inner {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-      }
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    .footer-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .demo-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-gold);
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    /* ==========================================================================
-       7. BARRA FIXA INFERIOR MOBILE (< 768px)
-       ========================================================================== */
-    .mobile-sticky-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 95;
-      background: rgba(20, 21, 24, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--accent);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    @media (min-width: 768px) {
-      .mobile-sticky-bar {
-        display: none;
-      }
-    }
-
-    .sticky-total-box {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .sticky-total-box span {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .sticky-total-box strong {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sticky-cta {
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      min-height: 44px;
-      white-space: nowrap;
-    }
-
-    /* ==========================================================================
-       8. MODAL DE PRÉ-VISUALIZAÇÃO & TOAST
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 500px;
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-header h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      color: #FFFFFF;
-    }
-
-    .modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--surface-elevated);
-      color: var(--text-light);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-close:hover {
-      background: var(--accent);
-      color: var(--text-on-gold);
-    }
-
-    .message-preview-box {
-      background: #0F1012;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      font-family: var(--font-body);
-      font-size: 0.86rem;
-      color: #E4E4E7;
-      white-space: pre-wrap;
-      line-height: 1.5;
-      max-height: 300px;
-      overflow-y: auto;
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .toast {
-      position: fixed;
-      top: calc(var(--header-h) + 14px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: var(--accent);
-      color: var(--text-on-gold);
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-      z-index: 250;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+  <meta name="description" content="Conceito demonstrativo de lavandaria com simulador de preços para restauração, alojamento local e particulares. Portefólio Factor 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- ===================== 1. CABEÇALHO FIXO ===================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="Lavandaria Factor 5 — Início">
-        <!-- Logótipo SVG circular minimalista ("F5" + traço ondulado) -->
-        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="24" r="22" stroke="#C9A64B" stroke-width="1.8" fill="#1B1C20" />
-          <circle cx="24" cy="24" r="18.5" stroke="rgba(245,243,238,0.18)" stroke-width="1" />
-          <text x="24" y="25" text-anchor="middle" fill="#F5F3EE" font-family="Outfit, sans-serif" font-weight="700" font-size="16" letter-spacing="0.5">F5</text>
-          <path d="M12 31.5C15.5 28.5 19.5 34.5 24 31.5C28.5 28.5 32.5 34.5 36 31.5" stroke="#C9A64B" stroke-width="1.8" stroke-linecap="round" />
-        </svg>
-        <div class="brand-text">
-          <strong>Lavandaria</strong>
-          <span>Factor 5</span>
-        </div>
+      <a href="#inicio" class="brand" aria-label="Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+            <circle cx="12" cy="13" r="4.5"></circle>
+            <circle cx="8" cy="6.5" r="0.8" fill="currentColor"></circle>
+            <circle cx="11" cy="6.5" r="0.8" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">Lavandaria</span>
+          <span class="brand-name js-brand-name">Factor 5</span>
+        </span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="#inicio" class="active">Início</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
         <a href="#simulador">Simulador</a>
         <a href="#restauracao">Restauração</a>
         <a href="#precario">Preçário</a>
         <a href="#contactos">Contactos</a>
+        <a href="#simulador" class="nav-cta">Pedir Orçamento</a>
       </nav>
-
-      <a href="#simulador" class="btn-gold header-cta">Pedir Orçamento</a>
-
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
     </div>
   </header>
 
-  <!-- Menu mobile colapsável -->
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu móvel">
-    <a href="#inicio">Início</a>
-    <a href="#simulador">Simulador</a>
-    <a href="#restauracao">Restauração</a>
-    <a href="#precario">Preçário</a>
-    <a href="#contactos">Contactos</a>
-  </nav>
-
   <main>
-    <!-- ===================== 2. INÍCIO (HERO) + SIMULADOR ===================== -->
-    <section id="inicio" class="hero-section">
-      <!-- Fundo atmosférico inspirado em tambores de máquinas industriais -->
-      <div class="hero-backdrop" aria-hidden="true">
-        <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none">
-          <g opacity="0.55">
-            <rect x="-40" y="130" width="320" height="460" rx="22" fill="#18191D" stroke="#2D2F36" stroke-width="3" />
-            <circle cx="120" cy="370" r="118" fill="#101114" stroke="#52525B" stroke-width="14" />
-            <circle cx="120" cy="370" r="88" stroke="#27272A" stroke-width="4" stroke-dasharray="10 10" />
-            <rect x="295" y="130" width="320" height="460" rx="22" fill="#18191D" stroke="#2D2F36" stroke-width="3" />
-            <circle cx="455" cy="370" r="118" fill="#101114" stroke="#3F3F46" stroke-width="14" />
-            <circle cx="455" cy="370" r="88" stroke="#27272A" stroke-width="4" stroke-dasharray="10 10" />
-            <rect x="825" y="130" width="320" height="460" rx="22" fill="#18191D" stroke="#2D2F36" stroke-width="3" />
-            <circle cx="985" cy="370" r="118" fill="#101114" stroke="#3F3F46" stroke-width="14" />
-            <circle cx="985" cy="370" r="88" stroke="#27272A" stroke-width="4" stroke-dasharray="10 10" />
-            <rect x="1160" y="130" width="320" height="460" rx="22" fill="#18191D" stroke="#2D2F36" stroke-width="3" />
-            <circle cx="1320" cy="370" r="118" fill="#101114" stroke="#52525B" stroke-width="14" />
-            <circle cx="1320" cy="370" r="88" stroke="#27272A" stroke-width="4" stroke-dasharray="10 10" />
-          </g>
-        </svg>
-      </div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-
-      <div class="container hero-content">
-        <div class="hero-badge">
-          <span class="hero-badge-dot" aria-hidden="true"></span>
-          <span>Entrega em 24h–48h • Recolha disponível</span>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="hero-badge">Entrega em 24h–48h · Recolha disponível</p>
+          <h1>Roupa impecável para a sua casa ou negócio, sem perder tempo.</h1>
+          <p class="hero-subtitle">
+            Calcule o valor estimado em segundos — por quantidade para restauração e empresas, ou por peso para particulares — e envie o pedido pronto pelo WhatsApp.
+          </p>
         </div>
 
-        <!-- Cartão Principal do Simulador -->
-        <div id="simulador" class="simulator-card">
+        <div id="simulador" class="simulator-card" aria-labelledby="sim-heading">
           <div class="sim-header">
-            <h1>Simulador de Preços</h1>
-            <p>Orçamento rápido por peso ou quantidade — Ideal para Restauração e Particulares</p>
+            <h2 id="sim-heading">Simulador de Preços</h2>
+            <p>Orçamento rápido por quantidade ou peso — Ideal para restauração e particulares</p>
           </div>
 
           <div class="sim-grid">
-            <!-- Coluna de Controlos -->
-            <div class="sim-controls-panel">
-              <!-- Separadores -->
-              <div class="sim-tabs" role="tablist" aria-label="Tipo de simulação">
-                <button type="button" class="sim-tab active" role="tab" aria-selected="true" data-mode="restauracao" id="tabRestauracao">
+            <div class="sim-controls">
+              <div class="tabs" role="tablist" aria-label="Tipo de cliente">
+                <button type="button" role="tab" class="tab-btn is-active" id="tab-restauracao" data-tab="restauracao" aria-selected="true" aria-controls="panel-restauracao">
                   Restauração / Quantidade
                 </button>
-                <button type="button" class="sim-tab" role="tab" aria-selected="false" data-mode="peso" id="tabPeso">
+                <button type="button" role="tab" class="tab-btn" id="tab-particulares" data-tab="particulares" aria-selected="false" aria-controls="panel-particulares">
                   Por Peso (kg)
                 </button>
               </div>
 
-              <!-- Serviços independentes -->
-              <div class="service-label-row">
-                <span class="control-caption">Serviços pretendidos</span>
-              </div>
-              <div class="service-toggles" role="group" aria-label="Selecionar serviços">
-                <button type="button" class="service-btn active" data-service="lavar" aria-pressed="true">
-                  <span class="service-check" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  Lavar
+              <div class="service-group" aria-label="Serviços pretendidos">
+                <button type="button" class="service-btn is-active" data-service="lavar" aria-pressed="true">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>Lavar</span>
                 </button>
                 <button type="button" class="service-btn" data-service="secar" aria-pressed="false">
-                  <span class="service-check" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  Secar
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>Secar</span>
                 </button>
                 <button type="button" class="service-btn" data-service="engomar" aria-pressed="false">
-                  <span class="service-check" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  Engomar
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>Engomar</span>
                 </button>
               </div>
 
-              <div class="inline-warning" id="serviceWarning" role="alert">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                  <line x1="12" y1="9" x2="12" y2="13"></line>
-                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-                <span>Selecione pelo menos um serviço (Lavar, Secar ou Engomar) para calcular estes artigos.</span>
+              <div class="preset-row">
+                <span class="preset-label">Atalhos rápidos:</span>
+                <button type="button" class="preset-btn" id="preset-restaurante">Exemplo Restaurante</button>
+                <button type="button" class="preset-btn" id="preset-al">Exemplo AL</button>
+                <button type="button" class="preset-btn preset-clear" id="preset-clear">Limpar</button>
               </div>
 
-              <!-- Painel 1: Restauração / Quantidade -->
-              <div class="tab-panel active" id="panelRestauracao" role="tabpanel" aria-labelledby="tabRestauracao">
-                <div class="presets-row" aria-label="Atalhos rápidos">
-                  <button type="button" class="preset-chip" data-preset="cafe">Café pequeno</button>
-                  <button type="button" class="preset-chip" data-preset="restaurante">Restaurante médio</button>
-                  <button type="button" class="preset-chip" data-preset="al">Alojamento Local</button>
-                  <button type="button" class="preset-chip clear" id="btnClearRestauracao">Limpar</button>
-                </div>
-
-                <div class="items-grid" id="restauracaoGrid">
-                  <!-- Preenchido dinamicamente a partir de CONFIG.restauracaoItems -->
-                </div>
+              <div id="panel-restauracao" role="tabpanel" aria-labelledby="tab-restauracao" class="tab-panel">
+                <div id="restauracao-items" class="items-grid"></div>
               </div>
 
-              <!-- Painel 2: Por Peso (kg) -->
-              <div class="tab-panel" id="panelPeso" role="tabpanel" aria-labelledby="tabPeso">
-                <div class="weight-box">
-                  <div class="weight-header">
-                    <div>
-                      <h3>Roupa do dia a dia (ao kg)</h3>
-                      <p class="item-price" id="pesoRateSubtitle">Lavar 2,20 €/kg • +Secar 0,90 €/kg • +Engomar 1,50 €/kg</p>
-                    </div>
-                    <span class="weight-hint">Mín. recomendado: 5 kg</span>
+              <div id="panel-particulares" role="tabpanel" aria-labelledby="tab-particulares" class="tab-panel" hidden>
+                <div class="kg-card">
+                  <div class="item-meta">
+                    <span class="item-title">Roupa do dia a dia (ao kg)</span>
+                    <span class="item-unit">Mínimo recomendado: 5 kg · dobragem simples incluída ao engomar</span>
                   </div>
-
-                  <div class="weight-controls">
-                    <div class="weight-slider-wrap">
-                      <input type="range" id="weightSlider" class="gold-slider" min="0" max="40" step="1" value="5" aria-label="Peso da roupa em quilogramas" />
-                      <div class="slider-scale">
-                        <span>0 kg</span>
-                        <span>20 kg</span>
-                        <span>40 kg</span>
-                      </div>
-                    </div>
-
-                    <div class="stepper" style="min-width: 158px;">
-                      <button type="button" class="stepper-btn" id="weightMinus" aria-label="Diminuir 1 kg">−</button>
-                      <input type="number" class="stepper-input" id="weightInput" value="5" min="0" max="100" aria-label="Quilogramas de roupa" />
-                      <button type="button" class="stepper-btn" id="weightPlus" aria-label="Aumentar 1 kg">+</button>
-                    </div>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="kg-minus" aria-label="Diminuir quilos">−</button>
+                    <output class="step-value" id="kg-value" aria-live="polite">6 kg</output>
+                    <button type="button" class="step-btn" id="kg-plus" aria-label="Aumentar quilos">+</button>
                   </div>
                 </div>
 
-                <div class="subsection-title">
-                  Peças grandes
-                  <span>(preço fixo por unidade — lavagem e secagem incluídas)</span>
-                </div>
-
-                <div class="items-grid" id="largeItemsGrid">
-                  <!-- Preenchido dinamicamente a partir de CONFIG.largeItems -->
-                </div>
+                <h3 class="sub-heading">Peças grandes (preço fixo por unidade)</h3>
+                <p class="sub-note">Lavagem e secagem incluídas, independentemente dos serviços acima.</p>
+                <div id="particulares-large-items" class="items-grid"></div>
               </div>
 
-              <!-- Toggle transversal: Recolha e Entrega -->
-              <button type="button" class="delivery-toggle" id="deliveryToggle" aria-pressed="false">
-                <div class="delivery-info">
-                  <strong id="deliveryTitle">Recolha e entrega (+4,00 € — Grátis ≥ 50,00 €)</strong>
-                  <small id="deliveryHint">Faltam 50,00 € para recolha grátis</small>
-                </div>
-                <span class="switch-pill" aria-hidden="true"></span>
-              </button>
+              <label class="pickup-card" for="pickup-toggle">
+                <input type="checkbox" id="pickup-toggle">
+                <span class="pickup-copy">
+                  <strong>Recolha e entrega ao domicílio</strong>
+                  <span id="pickup-status">Opcional: +4,00 € (grátis em pedidos ≥ 50,00 €)</span>
+                </span>
+              </label>
             </div>
 
-            <!-- Coluna de Resumo -->
-            <aside class="sim-summary" aria-live="polite">
-              <div class="summary-label">Total Estimado:</div>
-              <div class="summary-total" id="summaryTotal">0,00 €</div>
+            <aside class="sim-summary" aria-label="Resumo do orçamento">
+              <p class="summary-label">Total Estimado</p>
+              <p class="summary-total" id="summary-total" aria-live="polite">62,50 €</p>
+              <p class="summary-tax">Valores indicativos com IVA incluído, sujeitos a confirmação.</p>
 
-              <div class="summary-details">
-                <div class="summary-row">
-                  <span>Serviços</span>
-                  <strong id="summaryServices">Lavar</strong>
-                </div>
-                <div class="summary-row">
-                  <span id="summaryVolumeLabel">Quantidade</span>
-                  <strong id="summaryVolume">0 peças</strong>
-                </div>
-                <div class="summary-row">
-                  <span>Recolha / entrega</span>
-                  <strong id="summaryDelivery">Não incluída</strong>
-                </div>
-              </div>
+              <p class="sim-notice" id="sim-notice" role="status" aria-live="polite" hidden></p>
 
-              <div class="summary-actions">
-                <button type="button" class="btn-gold btn-whatsapp-full" id="btnSendWhatsApp">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm5.8 14.23c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.11-1.8-.11-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.19.71-.83.9-1.12.19-.28.38-.24.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.69-.17 1.37z"/>
-                  </svg>
-                  Pedir Orçamento por WhatsApp
+              <ul class="summary-breakdown" id="summary-breakdown"></ul>
+
+              <a id="wa-btn" class="btn-primary" href="#simulador" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Pedir Orçamento por WhatsApp</span>
+              </a>
+
+              <div class="summary-secondary">
+                <button type="button" class="btn-ghost" id="preview-toggle" aria-expanded="false" aria-controls="preview-box">
+                  Pré-visualizar mensagem
                 </button>
-                <button type="button" class="btn-preview-link" id="btnPreviewMsg">Pré-visualizar mensagem</button>
               </div>
 
-              <p class="summary-note">Valores indicativos (IVA incluído). Sujeitos a confirmação.</p>
+              <div class="preview-box" id="preview-box" hidden>
+                <pre id="preview-text"></pre>
+                <button type="button" class="btn-copy" id="copy-btn">Copiar mensagem</button>
+              </div>
             </aside>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 3. COMO FUNCIONA ===================== -->
-    <section class="section-dark">
+    <section class="section section-surface">
       <div class="container">
         <div class="section-heading">
-          <span class="section-eyebrow">Simples e Rápido</span>
-          <h2>Como funciona o nosso serviço</h2>
-          <p>Do orçamento ao regresso da roupa pronta a usar em três passos sem complicações.</p>
+          <p class="eyebrow">Simples e rápido</p>
+          <h2>Como funciona</h2>
         </div>
-
         <div class="steps-grid">
           <article class="step-card">
-            <div class="step-num">01</div>
+            <span class="step-num">01</span>
             <h3>Simule e envie pelo WhatsApp</h3>
-            <p>Escolha as peças ou o peso aproximado, selecione os serviços e envie o pedido já preenchido num só clique.</p>
+            <p>Escolha as peças ou o peso, selecione os serviços e envie o resumo pré-preenchido em segundos.</p>
           </article>
-
           <article class="step-card">
-            <div class="step-num">02</div>
-            <h3>Entregue na loja ou agende recolha</h3>
-            <p>Passe pela nossa loja ou solicite recolha e entrega diretamente no seu restaurante, empresa ou residência.</p>
+            <span class="step-num">02</span>
+            <h3>Entregue ou agende recolha</h3>
+            <p>Traga a roupa à loja ou solicite recolha programada no seu domicílio, restaurante ou alojamento local.</p>
           </article>
-
           <article class="step-card">
-            <div class="step-num">03</div>
-            <h3>Receba lavado, dobrado e pronto a usar</h3>
-            <p>Controlo de qualidade em cada lote, com prazo habitual entre 24h e 48h e acabamento impecável.</p>
+            <span class="step-num">03</span>
+            <h3>Receba pronto a usar</h3>
+            <p>Devolvemos tudo lavado, higienizado, dobrado ou engomado dentro do prazo combinado.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 4. RESTAURAÇÃO E EMPRESAS (B2B) ===================== -->
-    <section id="restauracao" class="section-dark alt">
+    <section id="restauracao" class="section">
       <div class="container b2b-grid">
-        <div class="b2b-intro">
-          <span class="section-eyebrow">Soluções B2B</span>
-          <h2>Apoio dedicado a Restauração e Empresas</h2>
-          <p>
-            Trabalhamos com restaurantes, cafés, clínicas e unidades de alojamento local que precisam de
-            têxteis sempre impecáveis, prazos cumpridos e faturação organizada.
+        <div>
+          <p class="eyebrow">B2B · Restauração e Empresas</p>
+          <h2>Tratamento de têxteis pensado para quem não pode parar.</h2>
+          <p class="section-text">
+            Apoiamos restaurantes, cafés, clínicas e unidades de alojamento local com recolha periódica, prazos fiáveis e faturação mensal simplificada.
           </p>
-          <button type="button" class="btn-gold" id="btnSimulateB2B">
-            Simular pedido de empresa
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
+          <ul class="check-list">
+            <li>Recolha e entrega programadas (diária, bissemanal ou semanal)</li>
+            <li>Faturação mensal consolidada com detalhe por entrega</li>
+            <li>Remoção de nódoas difíceis e acabamento engomado</li>
+            <li>Prioridade de resposta por WhatsApp para reposições urgentes</li>
+          </ul>
+          <button type="button" class="btn-outline" id="btn-b2b-simulate">
+            Simular pedido de restauração
           </button>
         </div>
 
-        <div class="benefits-grid">
-          <div class="benefit-card">
-            <div class="benefit-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-            </div>
-            <h3>Faturação mensal simplificada</h3>
-            <p>Uma só fatura detalhada no final do mês com resumo de entregas.</p>
+        <div class="b2b-card">
+          <h3>Perfis mais frequentes</h3>
+          <div class="b2b-pill-row">
+            <span>Restaurantes e cafés</span>
+            <span>Alojamento local</span>
+            <span>Clínicas e estética</span>
+            <span>Ginásios</span>
+            <span>Eventos e catering</span>
           </div>
-
-          <div class="benefit-card">
-            <div class="benefit-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <h3>Prazos garantidos (24h–48h)</h3>
-            <p>Ritmo pensado para não lhe faltarem toalhas nem fardas no serviço.</p>
-          </div>
-
-          <div class="benefit-card">
-            <div class="benefit-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="3" width="15" height="13"></rect>
-                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                <circle cx="18.5" cy="18.5" r="2.5"></circle>
-              </svg>
-            </div>
-            <h3>Recolha periódica programada</h3>
-            <p>Rotas fixas semanais ou diárias ajustadas ao movimento da sua casa.</p>
-          </div>
-
-          <div class="benefit-card">
-            <div class="benefit-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-              </svg>
-            </div>
-            <h3>Tratamento dedicado para hotelaria</h3>
-            <p>Separação por cliente e detergentes profissionais seguros para tecidos.</p>
-          </div>
+          <p class="b2b-note">
+            Precisa de um plano recorrente com volume semanal fixo? Envie a estimativa no simulador e indique a periodicidade no WhatsApp para receber proposta dedicada.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 5. PREÇÁRIO DE REFERÊNCIA (CREME CLARO) ===================== -->
-    <section id="precario" class="section-cream">
+    <section id="precario" class="section section-cream">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-eyebrow">Transparência Total</span>
+        <div class="section-heading section-heading-dark">
+          <p class="eyebrow eyebrow-dark">Transparência total</p>
           <h2>Preçário de Referência</h2>
-          <p>Consulte os valores unitários usados pelo simulador, organizados por tipo de cliente.</p>
+          <p>Valores indicativos com IVA incluído. Preços especiais disponíveis para contratos mensais.</p>
         </div>
 
-        <div class="price-tabs" role="tablist" aria-label="Separadores de preçário">
-          <button type="button" class="price-tab-btn active" data-price-tab="empresas">Restauração / Empresas</button>
-          <button type="button" class="price-tab-btn" data-price-tab="particulares">Particulares</button>
-        </div>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>Restauração / Empresas (por unidade)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Artigo</th>
+                    <th>Lavar</th>
+                    <th>+ Secar</th>
+                    <th>+ Engomar</th>
+                    <th>Completo</th>
+                  </tr>
+                </thead>
+                <tbody id="pricing-restauracao-body"></tbody>
+              </table>
+            </div>
+          </div>
 
-        <div class="cream-card">
-          <div class="table-scroll" id="priceTableContainer">
-            <!-- Gerado dinamicamente a partir de CONFIG -->
+          <div class="pricing-stack">
+            <div class="pricing-card">
+              <h3>Particulares (ao kg)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Serviço</th>
+                      <th>Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pricing-kg-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="pricing-card">
+              <h3>Peças Grandes (preço fixo)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Peça</th>
+                      <th>Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pricing-large-body"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
-
-        <p class="price-foot-note">
-          Valores indicativos de demonstração, com IVA incluído. Facilmente editáveis para cada cliente.
-        </p>
       </div>
     </section>
 
-    <!-- ===================== 6. PERGUNTAS FREQUENTES ===================== -->
-    <section class="section-dark">
-      <div class="container">
+    <section class="section section-surface">
+      <div class="container faq-wrap">
         <div class="section-heading">
-          <span class="section-eyebrow">Dúvidas Comuns</span>
+          <p class="eyebrow">Dúvidas comuns</p>
           <h2>Perguntas Frequentes</h2>
-          <p>Respostas diretas antes de enviar o seu pedido.</p>
         </div>
 
-        <div class="faq-list" id="faqList">
-          <div class="faq-item open">
-            <button type="button" class="faq-trigger" aria-expanded="true">
-              <span>Qual é o prazo habitual de entrega?</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer" style="max-height: 160px;">
-              <div class="faq-answer-inner">
-                O prazo habitual é de 24h a 48h úteis, consoante o volume e o tipo de serviço escolhido. Para pedidos urgentes de restauração ou alojamento local, indique essa necessidade na mensagem de WhatsApp.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Como funciona a recolha e entrega ao domicílio?</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Fazemos recolha e entrega num raio indicativo de 10 km por 4,00 €. Em pedidos iguais ou superiores a 50,00 €, a recolha e entrega é totalmente gratuita.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>O valor do simulador é o preço final?</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                O simulador apresenta uma estimativa realista com IVA incluído. O valor final é sempre confirmado pela equipa após receção ou pesagem real dos artigos.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Aceitam acordos mensais para restaurantes e alojamento local?</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Sim. Dispomos de condições específicas para clientes empresariais com recolha programada e faturação mensal simplificada.
-              </div>
-            </div>
-          </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Qual é o prazo médio de entrega?</summary>
+            <p>Para roupa do dia a dia e pedidos correntes, o prazo habitual é de 24 a 48 horas úteis. Edredões e lotes de maior dimensão são confirmados no momento da recolha.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O valor calculado no simulador é definitivo?</summary>
+            <p>Não. O simulador apresenta um valor indicativo para facilitar a decisão. O montante final é confirmado após pesagem ou contagem das peças e avaliação de nódoas especiais.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como funciona a recolha grátis?</summary>
+            <p>A taxa de recolha e entrega é de 4,00 € no raio demonstrativo de 10 km e passa automaticamente a grátis em pedidos iguais ou superiores a 50,00 €.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Fazem recolhas regulares para restaurantes e AL?</summary>
+            <p>Sim. É possível definir dias fixos de recolha e entrega com faturação mensal. Basta enviar uma simulação inicial pelo WhatsApp indicando a frequência pretendida.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 7. CONTACTOS E LOCALIZAÇÃO ===================== -->
-    <section id="contactos" class="section-dark alt">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-eyebrow">Fale Connosco</span>
-          <h2>Contactos e Localização</h2>
-          <p>Visite-nos na loja ou envie-nos o seu pedido diretamente por WhatsApp.</p>
+    <section id="contactos" class="section">
+      <div class="container contacts-grid">
+        <div class="contact-card">
+          <p class="eyebrow">Contactos</p>
+          <h2>Fale connosco</h2>
+          <p class="section-text">Resposta rápida por WhatsApp para orçamentos, dúvidas e agendamento de recolhas.</p>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Morada demonstrativa</dt>
+              <dd id="contact-address">Rua do Comércio, n.º 123 — Centro da Vila (raio de recolha: 10 km)</dd>
+            </div>
+            <div>
+              <dt>Horário</dt>
+              <dd>Seg–Sex: 08h30–19h30 · Sáb: 09h00–13h00 · Dom: Encerrado</dd>
+            </div>
+            <div>
+              <dt>Telefone</dt>
+              <dd><a id="contact-phone" href="tel:+351910000000">+351 910 000 000</a></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a id="contact-email" href="mailto:geral@exemplo-factor5.pt">geral@exemplo-factor5.pt</a></dd>
+            </div>
+          </dl>
+
+          <a id="contact-wa" class="btn-primary btn-inline" href="#simulador" target="_blank" rel="noopener noreferrer">
+            Abrir WhatsApp
+          </a>
         </div>
 
-        <div class="contact-grid">
-          <div class="contact-card">
-            <div class="contact-row">
-              <div class="contact-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              </div>
-              <div>
-                <strong>Morada</strong>
-                <span id="contactMorada">Rua do Comércio, n.º 24 — 0000-000 Cidade Exemplo</span>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <div class="contact-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              </div>
-              <div>
-                <strong>Horário</strong>
-                <span id="contactHorario">Segunda a Sexta: 08h30 – 19h30 | Sábado: 09h00 – 13h00</span>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <div class="contact-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.63 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.2a2 2 0 0 1 2.11-.45c.83.3 1.7.51 2.6.63A2 2 0 0 1 22 16.92z"></path></svg>
-              </div>
-              <div>
-                <strong>Telemóvel / WhatsApp</strong>
-                <a id="contactPhone" href="tel:+351910000000">+351 910 000 000</a>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <div class="contact-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </div>
-              <div>
-                <strong>E-mail</strong>
-                <a id="contactEmail" href="mailto:ola@lavandariafactor5.pt">ola@lavandariafactor5.pt</a>
-              </div>
-            </div>
-
-            <div class="contact-actions">
-              <a class="btn-gold" id="contactWhatsappBtn" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
-              <a class="btn-outline" id="contactCallBtn" href="tel:+351910000000">Ligar agora</a>
-            </div>
-          </div>
-
-          <!-- Cartão visual estilizado de mapa/zona de recolha (SVG geométrico sem API key) -->
-          <div class="map-card" aria-label="Mapa ilustrativo da zona de recolha">
-            <svg class="map-svg" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" fill="none" role="img" aria-label="Zona de recolha num raio indicativo de 10 km">
-              <rect width="560" height="360" fill="#16171A" />
-              <!-- Grelha urbana abstrata -->
-              <g stroke="rgba(255,255,255,0.06)" stroke-width="1.5">
-                <path d="M0 70H560M0 150H560M0 230H560M0 310H560" />
-                <path d="M80 0V360M180 0V360M280 0V360M380 0V360M480 0V360" />
-                <path d="M40 360L210 0M240 360L470 0M0 260L560 95" stroke="rgba(255,255,255,0.09)" stroke-width="2.5" />
-              </g>
-              <!-- Raio de recolha 10 km -->
-              <circle cx="280" cy="170" r="118" fill="rgba(201,166,75,0.07)" stroke="rgba(201,166,75,0.45)" stroke-width="1.5" stroke-dasharray="6 6" />
-              <circle cx="280" cy="170" r="70" fill="rgba(201,166,75,0.08)" stroke="rgba(201,166,75,0.28)" stroke-width="1" />
-              <!-- Marcador central -->
-              <circle cx="280" cy="170" r="18" fill="rgba(201,166,75,0.2)" />
-              <circle cx="280" cy="170" r="9" fill="#C9A64B" stroke="#111214" stroke-width="3" />
-              <text x="280" y="138" text-anchor="middle" fill="#F5F3EE" font-family="Outfit, sans-serif" font-weight="600" font-size="13">Lavandaria Factor 5</text>
-              <text x="280" y="308" text-anchor="middle" fill="#C9A64B" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.2">RAIO INDICATIVO • 10 KM</text>
+        <div class="map-card" aria-label="Área de cobertura demonstrativa">
+          <div class="map-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
             </svg>
-            <div class="map-badge">
-              <span><strong>Zona de Recolha</strong> — Raio indicativo de 10 km</span>
-              <span style="color: var(--text-muted);">Mapa ilustrativo</span>
-            </div>
           </div>
+          <h3>Zona de cobertura local</h3>
+          <p>Espaço reservado para incorporar o mapa do Google Maps do cliente final.</p>
+          <span class="map-pill">Raio de recolha demonstrativo: 10 km</span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===================== 8. RODAPÉ ===================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <div class="brand">
-          <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <circle cx="24" cy="24" r="22" stroke="#C9A64B" stroke-width="1.8" fill="#1B1C20" />
-            <text x="24" y="25" text-anchor="middle" fill="#F5F3EE" font-family="Outfit, sans-serif" font-weight="700" font-size="16">F5</text>
-            <path d="M12 31.5C15.5 28.5 19.5 34.5 24 31.5C28.5 28.5 32.5 34.5 36 31.5" stroke="#C9A64B" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
-          <div class="brand-text">
-            <strong>Lavandaria</strong>
-            <span>Factor 5</span>
-          </div>
-        </div>
-        <div class="demo-pill">Conceito demonstrativo — Portefólio Factor 5</div>
+        <strong class="js-brand-name">Factor 5</strong> — Lavandaria
       </div>
-
-      <div class="footer-links">
-        <a href="#inicio">Início</a>
-        <a href="#simulador">Simulador</a>
-        <a href="#restauracao">Restauração</a>
-        <a href="#precario">Preçário</a>
-        <a href="#contactos">Contactos</a>
-      </div>
-
-      <div class="footer-meta">
-        © <span id="footerYear">2026</span> Lavandaria Factor 5<br />
-        Dados e contactos fictícios para demonstração.
-      </div>
+      <p class="demo-note">Conceito demonstrativo — Portefólio Factor 5</p>
+      <p class="copyright">© <span id="current-year">2026</span> · Dados, preços e contactos meramente ilustrativos.</p>
     </div>
   </footer>
 
-  <!-- ===================== BARRA FIXA INFERIOR MOBILE ===================== -->
-  <div class="mobile-sticky-bar" aria-label="Resumo rápido do orçamento">
-    <div class="sticky-total-box">
-      <span>Total Estimado</span>
-      <strong id="mobileStickyTotal">0,00 €</strong>
+  <div class="mobile-sticky-bar" aria-label="Resumo rápido">
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-label">Total estimado</span>
+      <strong id="mobile-total">62,50 €</strong>
     </div>
-    <button type="button" class="btn-gold sticky-cta" id="btnMobileWhatsApp">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm5.8 14.23c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.11-1.8-.11-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.61-.07.17-.19.71-.83.9-1.12.19-.28.38-.24.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.69-.17 1.37z"/>
-      </svg>
-      Pedir Orçamento
-    </button>
+    <a id="mobile-wa-btn" class="btn-primary btn-compact" href="#simulador" target="_blank" rel="noopener noreferrer">
+      WhatsApp
+    </a>
   </div>
-
-  <!-- ===================== MODAL DE PRÉ-VISUALIZAÇÃO ===================== -->
-  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 id="modalTitle">Pré-visualização da mensagem</h3>
-        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Fechar pré-visualização">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <div class="message-preview-box" id="messagePreviewText"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-outline" id="btnCopyMessage">Copiar texto</button>
-        <button type="button" class="btn-gold" id="btnModalWhatsApp">Abrir WhatsApp</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast de feedback -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    /* ==========================================================================
-       CONFIGURAÇÃO ÚNICA DO PROJETO
-       Altere este objeto para personalizar rapidamente para qualquer lavandaria.
-       ========================================================================== */
-    const CONFIG = {
-      brandName: 'Lavandaria Factor 5',
-      whatsappNumber: '351910000000',
-      phoneDisplay: '+351 910 000 000',
-      email: 'ola@lavandariafactor5.pt',
-      morada: 'Rua do Comércio, n.º 24 — 0000-000 Cidade Exemplo',
-      horarios: 'Segunda a Sexta: 08h30 – 19h30 | Sábado: 09h00 – 13h00',
-
-      deliveryFee: 4.00,
-      freeDeliveryThreshold: 50.00,
-
-      // Artigos do separador Restauração / Quantidade
-      restauracaoItems: [
-        {
-          id: 'panos',
-          name: 'Panos de cozinha',
-          initialQty: 40,
-          rates: { lavar: 0.45, secar: 0.15, engomar: 0.10 },
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16l-3-2-4 2-4-2-3 2V4z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`
-        },
-        {
-          id: 'toalhas',
-          name: 'Toalhas de mesa',
-          initialQty: 15,
-          rates: { lavar: 1.80, secar: 0.40, engomar: 0.90 },
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="6" rx="1"/><path d="M5 12v7M19 12v7M9 12v5M15 12v5"/></svg>`
-        },
-        {
-          id: 'guardanapos',
-          name: 'Guardanapos de tecido',
-          initialQty: 50,
-          rates: { lavar: 0.35, secar: 0.10, engomar: 0.20 },
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 9 12 15 3 9 12 3"/><polyline points="3 13 12 19 21 13"/></svg>`
-        },
-        {
-          id: 'aventais',
-          name: 'Aventais / Jalecas',
-          initialQty: 0,
-          rates: { lavar: 1.20, secar: 0.30, engomar: 0.70 },
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 6 3 2v10H5V11l3-2 1-6z"/><path d="M9 14h6"/></svg>`
-        },
-        {
-          id: 'lencois',
-          name: 'Lençóis / Capas (AL)',
-          initialQty: 0,
-          rates: { lavar: 2.20, secar: 0.50, engomar: 1.20 },
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8H3v-8z"/><path d="M3 14h18"/><path d="M7 8V6a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v2"/></svg>`
-        }
-      ],
-
-      // Valores por kg (separador Particulares)
-      pesoRates: {
-        lavar: 2.20,
-        secar: 0.90,
-        engomar: 1.50
-      },
-
-      // Peças grandes (preço fixo por unidade — lavagem e secagem incluídas)
-      largeItems: [
-        {
-          id: 'edredao_solteiro',
-          name: 'Edredão de solteiro',
-          price: 12.00,
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 11h16"/></svg>`
-        },
-        {
-          id: 'edredao_casal',
-          name: 'Edredão de casal',
-          price: 16.00,
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 11h20M12 6v5"/></svg>`
-        },
-        {
-          id: 'cobertor',
-          name: 'Cobertor / Manta',
-          price: 9.00,
-          icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M4 15c3-2 5 2 8 0s5 2 8 0"/></svg>`
-        }
-      ],
-
-      // Atalhos rápidos para o separador Restauração
-      presets: {
-        cafe: { panos: 20, toalhas: 0, guardanapos: 10, aventais: 6, lencois: 0 },
-        restaurante: { panos: 40, toalhas: 15, guardanapos: 50, aventais: 8, lencois: 0 },
-        al: { panos: 10, toalhas: 0, guardanapos: 0, aventais: 0, lencois: 16 }
-      }
-    };
-
-    /* ==========================================================================
-       ESTADO DA APLICAÇÃO
-       ========================================================================== */
-    const state = {
-      mode: 'restauracao', // 'restauracao' | 'peso'
-      services: { lavar: true, secar: false, engomar: false },
-      delivery: false,
-      restauracaoQty: {},
-      pesoKg: 5,
-      largeQty: {},
-      priceTab: 'empresas'
-    };
-
-    CONFIG.restauracaoItems.forEach((item) => {
-      state.restauracaoQty[item.id] = item.initialQty;
-    });
-    CONFIG.largeItems.forEach((item) => {
-      state.largeQty[item.id] = 0;
-    });
-
-    /* ==========================================================================
-       FUNÇÕES AUXILIARES
-       ========================================================================== */
-    const formatEUR = (value) => {
-      return value.toLocaleString('pt-PT', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      }) + ' €';
-    };
-
-    let toastTimer;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-
-    function getActiveServicesList() {
-      const list = [];
-      if (state.services.lavar) list.push('Lavar');
-      if (state.services.secar) list.push('Secar');
-      if (state.services.engomar) list.push('Engomar');
-      return list;
-    }
-
-    function getUnitRate(rates) {
-      let sum = 0;
-      if (state.services.lavar) sum += rates.lavar;
-      if (state.services.secar) sum += rates.secar;
-      if (state.services.engomar) sum += rates.engomar;
-      return sum;
-    }
-
-    /* ==========================================================================
-       RENDERIZAÇÃO DINÂMICA DOS ARTIGOS & PREÇÁRIO
-       ========================================================================== */
-    function renderRestauracaoGrid() {
-      const grid = document.getElementById('restauracaoGrid');
-      const unitHint = (item) => {
-        const rate = getUnitRate(item.rates);
-        return rate > 0 ? `${formatEUR(rate)} / unid.` : 'Selecione um serviço';
-      };
-
-      grid.innerHTML = CONFIG.restauracaoItems.map((item) => {
-        const qty = state.restauracaoQty[item.id] || 0;
-        return `
-          <div class="item-card ${qty > 0 ? 'has-qty' : ''}" data-item-card="${item.id}">
-            <div class="item-top">
-              <div class="item-icon" aria-hidden="true">${item.icon}</div>
-              <div class="item-meta">
-                <div class="item-name">${item.name}</div>
-                <div class="item-price" id="price-${item.id}">${unitHint(item)}</div>
-              </div>
-            </div>
-            <div class="stepper">
-              <button type="button" class="stepper-btn" data-action="minus" data-group="restauracao" data-id="${item.id}" aria-label="Diminuir ${item.name}">−</button>
-              <input type="number" class="stepper-input" min="0" max="999" value="${qty}" data-input-group="restauracao" data-id="${item.id}" aria-label="Quantidade de ${item.name}" />
-              <button type="button" class="stepper-btn" data-action="plus" data-group="restauracao" data-id="${item.id}" aria-label="Aumentar ${item.name}">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderLargeItemsGrid() {
-      const grid = document.getElementById('largeItemsGrid');
-      grid.innerHTML = CONFIG.largeItems.map((item) => {
-        const qty = state.largeQty[item.id] || 0;
-        return `
-          <div class="item-card ${qty > 0 ? 'has-qty' : ''}" data-large-card="${item.id}">
-            <div class="item-top">
-              <div class="item-icon" aria-hidden="true">${item.icon}</div>
-              <div class="item-meta">
-                <div class="item-name">${item.name}</div>
-                <div class="item-price">${formatEUR(item.price)} / unid.</div>
-              </div>
-            </div>
-            <div class="stepper">
-              <button type="button" class="stepper-btn" data-action="minus" data-group="large" data-id="${item.id}" aria-label="Diminuir ${item.name}">−</button>
-              <input type="number" class="stepper-input" min="0" max="99" value="${qty}" data-input-group="large" data-id="${item.id}" aria-label="Quantidade de ${item.name}" />
-              <button type="button" class="stepper-btn" data-action="plus" data-group="large" data-id="${item.id}" aria-label="Aumentar ${item.name}">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderPriceTable() {
-      const container = document.getElementById('priceTableContainer');
-      if (state.priceTab === 'empresas') {
-        const rows = CONFIG.restauracaoItems.map((item) => {
-          const total = item.rates.lavar + item.rates.secar + item.rates.engomar;
-          return `
-            <tr>
-              <td><strong>${item.name}</strong></td>
-              <td class="num">${formatEUR(item.rates.lavar)}</td>
-              <td class="num">+${formatEUR(item.rates.secar)}</td>
-              <td class="num">+${formatEUR(item.rates.engomar)}</td>
-              <td class="num highlight-col">${formatEUR(total)}</td>
-            </tr>
-          `;
-        }).join('');
-
-        container.innerHTML = `
-          <table class="price-table">
-            <thead>
-              <tr>
-                <th>Artigo (por unidade)</th>
-                <th class="num">Lavar</th>
-                <th class="num">+ Secar</th>
-                <th class="num">+ Engomar</th>
-                <th class="num">Completo</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        `;
-      } else {
-        const totalKg = CONFIG.pesoRates.lavar + CONFIG.pesoRates.secar + CONFIG.pesoRates.engomar;
-        const largeRows = CONFIG.largeItems.map((item) => `
-          <tr>
-            <td><strong>${item.name}</strong> (preço fixo)</td>
-            <td class="num" colspan="3">Lavagem e secagem incluídas</td>
-            <td class="num highlight-col">${formatEUR(item.price)}</td>
-          </tr>
-        `).join('');
-
-        container.innerHTML = `
-          <table class="price-table">
-            <thead>
-              <tr>
-                <th>Serviço / Artigo</th>
-                <th class="num">Lavar</th>
-                <th class="num">+ Secar</th>
-                <th class="num">+ Engomar</th>
-                <th class="num">Referência</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Roupa do dia a dia</strong> (ao kg — mín. rec. 5 kg)</td>
-                <td class="num">${formatEUR(CONFIG.pesoRates.lavar)}</td>
-                <td class="num">+${formatEUR(CONFIG.pesoRates.secar)}</td>
-                <td class="num">+${formatEUR(CONFIG.pesoRates.engomar)}</td>
-                <td class="num highlight-col">${formatEUR(totalKg)}/kg</td>
-              </tr>
-              ${largeRows}
-            </tbody>
-          </table>
-        `;
-      }
-    }
-
-    /* ==========================================================================
-       CÁLCULO E ATUALIZAÇÃO DA INTERFACE
-       ========================================================================== */
-    function calculateTotals() {
-      let subtotal = 0;
-      let totalUnits = 0;
-      let totalLarge = 0;
-
-      if (state.mode === 'restauracao') {
-        CONFIG.restauracaoItems.forEach((item) => {
-          const qty = state.restauracaoQty[item.id] || 0;
-          totalUnits += qty;
-          subtotal += qty * getUnitRate(item.rates);
-        });
-      } else {
-        subtotal += state.pesoKg * getUnitRate(CONFIG.pesoRates);
-        CONFIG.largeItems.forEach((item) => {
-          const qty = state.largeQty[item.id] || 0;
-          totalLarge += qty;
-          subtotal += qty * item.price;
-        });
-      }
-
-      const isFreeDelivery = subtotal >= CONFIG.freeDeliveryThreshold;
-      const deliveryCost = state.delivery && !isFreeDelivery ? CONFIG.deliveryFee : 0;
-      const total = subtotal + deliveryCost;
-
-      return {
-        subtotal,
-        totalUnits,
-        totalLarge,
-        isFreeDelivery,
-        deliveryCost,
-        total
-      };
-    }
-
-    function updateUI() {
-      const calc = calculateTotals();
-      const activeServices = getActiveServicesList();
-      const needsServiceWarning = activeServices.length === 0 &&
-        (state.mode === 'restauracao' ? calc.totalUnits > 0 : state.pesoKg > 0);
-
-      document.getElementById('serviceWarning').classList.toggle('show', needsServiceWarning);
-
-      // Atualizar preços unitários no separador Restauração
-      CONFIG.restauracaoItems.forEach((item) => {
-        const priceEl = document.getElementById(`price-${item.id}`);
-        if (priceEl) {
-          const rate = getUnitRate(item.rates);
-          priceEl.textContent = rate > 0 ? `${formatEUR(rate)} / unid.` : 'Selecione um serviço';
-        }
-        const card = document.querySelector(`[data-item-card="${item.id}"]`);
-        if (card) card.classList.toggle('has-qty', (state.restauracaoQty[item.id] || 0) > 0);
-      });
-
-      CONFIG.largeItems.forEach((item) => {
-        const card = document.querySelector(`[data-large-card="${item.id}"]`);
-        if (card) card.classList.toggle('has-qty', (state.largeQty[item.id] || 0) > 0);
-      });
-
-      // Atualizar estado de Recolha e Entrega
-      const deliveryToggle = document.getElementById('deliveryToggle');
-      const deliveryHint = document.getElementById('deliveryHint');
-      deliveryToggle.classList.toggle('active', state.delivery);
-      deliveryToggle.classList.toggle('free', calc.isFreeDelivery);
-      deliveryToggle.setAttribute('aria-pressed', String(state.delivery));
-
-      if (calc.isFreeDelivery) {
-        deliveryHint.textContent = 'Recolha grátis incluída!';
-      } else {
-        const remaining = Math.max(0, CONFIG.freeDeliveryThreshold - calc.subtotal);
-        deliveryHint.textContent = `Faltam ${formatEUR(remaining)} para recolha grátis`;
-      }
-
-      // Atualizar resumo principal e barra fixa mobile
-      document.getElementById('summaryTotal').textContent = formatEUR(calc.total);
-      document.getElementById('mobileStickyTotal').textContent = formatEUR(calc.total);
-      document.getElementById('summaryServices').textContent = activeServices.length > 0 ? activeServices.join(' + ') : 'Nenhum';
-
-      const volLabel = document.getElementById('summaryVolumeLabel');
-      const volValue = document.getElementById('summaryVolume');
-      if (state.mode === 'restauracao') {
-        volLabel.textContent = 'Quantidade';
-        volValue.textContent = `${calc.totalUnits} ${calc.totalUnits === 1 ? 'peça' : 'peças'}`;
-      } else {
-        volLabel.textContent = 'Volume';
-        const parts = [];
-        if (state.pesoKg > 0) parts.push(`${state.pesoKg} kg`);
-        if (calc.totalLarge > 0) parts.push(`${calc.totalLarge} ${calc.totalLarge === 1 ? 'peça grande' : 'peças grandes'}`);
-        volValue.textContent = parts.length > 0 ? parts.join(' + ') : '0 kg';
-      }
-
-      const delSummary = document.getElementById('summaryDelivery');
-      if (!state.delivery) {
-        delSummary.textContent = 'Não incluída';
-      } else if (calc.isFreeDelivery) {
-        delSummary.textContent = 'Grátis';
-      } else {
-        delSummary.textContent = `+${formatEUR(CONFIG.deliveryFee)}`;
-      }
-    }
-
-    /* ==========================================================================
-       GERAÇÃO DA MENSAGEM DE WHATSAPP
-       ========================================================================== */
-    function buildWhatsAppMessage() {
-      const calc = calculateTotals();
-      const activeServices = getActiveServicesList();
-      const tipoCliente = state.mode === 'restauracao' ? 'Restauração / Quantidade' : 'Particulares / Por Peso (kg)';
-      const lines = [];
-
-      lines.push(`Olá, ${CONFIG.brandName}!`);
-      lines.push(`Gostaria de confirmar o seguinte pedido estimado no site:`);
-      lines.push('');
-      lines.push(`• Tipo: ${tipoCliente}`);
-      lines.push(`• Serviços: ${activeServices.length > 0 ? activeServices.join(', ') : 'Apenas peças grandes / a confirmar'}`);
-      lines.push('');
-      lines.push('Resumo dos artigos:');
-
-      if (state.mode === 'restauracao') {
-        const selected = CONFIG.restauracaoItems.filter((i) => (state.restauracaoQty[i.id] || 0) > 0);
-        if (selected.length === 0) {
-          lines.push('- Sem artigos indicados');
-        } else {
-          selected.forEach((item) => {
-            const qty = state.restauracaoQty[item.id];
-            const lineTotal = qty * getUnitRate(item.rates);
-            lines.push(`- ${qty}x ${item.name} (${formatEUR(lineTotal)})`);
-          });
-        }
-      } else {
-        if (state.pesoKg > 0) {
-          const pesoTotal = state.pesoKg * getUnitRate(CONFIG.pesoRates);
-          lines.push(`- ${state.pesoKg} kg de roupa do dia a dia (${formatEUR(pesoTotal)})`);
-        }
-        CONFIG.largeItems.forEach((item) => {
-          const qty = state.largeQty[item.id] || 0;
-          if (qty > 0) {
-            lines.push(`- ${qty}x ${item.name} (${formatEUR(qty * item.price)})`);
-          }
-        });
-        if (state.pesoKg === 0 && calc.totalLarge === 0) {
-          lines.push('- Sem artigos indicados');
-        }
-      }
-
-      lines.push('');
-      if (state.delivery) {
-        lines.push(`• Recolha e entrega: Sim (${calc.isFreeDelivery ? 'Grátis' : formatEUR(CONFIG.deliveryFee)})`);
-      } else {
-        lines.push('• Recolha e entrega: Não (entrega em loja)');
-      }
-
-      lines.push(`• Total estimado: ${formatEUR(calc.total)}`);
-      lines.push('');
-      lines.push('Valor indicativo sujeito a confirmação. Obrigado!');
-
-      return lines.join('\n');
-    }
-
-    function openWhatsApp() {
-      const msg = buildWhatsAppMessage();
-      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      showToast('A abrir o WhatsApp com o seu pedido...');
-    }
-
-    /* ==========================================================================
-       INICIALIZAÇÃO & EVENT LISTENERS
-       ========================================================================== */
-    function setMode(mode) {
-      state.mode = mode;
-      document.querySelectorAll('.sim-tab').forEach((btn) => {
-        const active = btn.dataset.mode === mode;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-selected', String(active));
-      });
-      document.getElementById('panelRestauracao').classList.toggle('active', mode === 'restauracao');
-      document.getElementById('panelPeso').classList.toggle('active', mode === 'peso');
-      updateUI();
-    }
-
-    function applyPreset(presetKey) {
-      const preset = CONFIG.presets[presetKey];
-      if (!preset) return;
-      CONFIG.restauracaoItems.forEach((item) => {
-        const val = preset[item.id] || 0;
-        state.restauracaoQty[item.id] = val;
-        const input = document.querySelector(`input[data-input-group="restauracao"][data-id="${item.id}"]`);
-        if (input) input.value = val;
-      });
-      updateUI();
-    }
-
-    function bindEvents() {
-      // Menu mobile
-      const menuToggle = document.getElementById('menuToggle');
-      const mobileMenu = document.getElementById('mobileMenu');
-      menuToggle.addEventListener('click', () => {
-        const isOpen = mobileMenu.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-      mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      // Separadores do simulador
-      document.querySelectorAll('.sim-tab').forEach((tab) => {
-        tab.addEventListener('click', () => setMode(tab.dataset.mode));
-      });
-
-      // Toggles de serviços
-      document.querySelectorAll('.service-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const svc = btn.dataset.service;
-          state.services[svc] = !state.services[svc];
-          btn.classList.toggle('active', state.services[svc]);
-          btn.setAttribute('aria-pressed', String(state.services[svc]));
-          updateUI();
-        });
-      });
-
-      // Presets e Limpar
-      document.querySelectorAll('.preset-chip[data-preset]').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          applyPreset(chip.dataset.preset);
-          showToast(`Atalho "${chip.textContent}" aplicado.`);
-        });
-      });
-
-      document.getElementById('btnClearRestauracao').addEventListener('click', () => {
-        CONFIG.restauracaoItems.forEach((item) => {
-          state.restauracaoQty[item.id] = 0;
-          const input = document.querySelector(`input[data-input-group="restauracao"][data-id="${item.id}"]`);
-          if (input) input.value = 0;
-        });
-        updateUI();
-        showToast('Quantidades limpas.');
-      });
-
-      // Steppers (+ / -) delegados
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.stepper-btn[data-action]');
-        if (!btn) return;
-        const { action, group, id } = btn.dataset;
-        const delta = action === 'plus' ? 1 : -1;
-
-        if (group === 'restauracao') {
-          const next = Math.max(0, Math.min(999, (state.restauracaoQty[id] || 0) + delta));
-          state.restauracaoQty[id] = next;
-          const input = document.querySelector(`input[data-input-group="restauracao"][data-id="${id}"]`);
-          if (input) input.value = next;
-        } else if (group === 'large') {
-          const next = Math.max(0, Math.min(99, (state.largeQty[id] || 0) + delta));
-          state.largeQty[id] = next;
-          const input = document.querySelector(`input[data-input-group="large"][data-id="${id}"]`);
-          if (input) input.value = next;
-        }
-        updateUI();
-      });
-
-      // Inputs numéricos editáveis
-      document.addEventListener('input', (e) => {
-        const input = e.target.closest('input[data-input-group]');
-        if (!input) return;
-        const { inputGroup, id } = input.dataset;
-        const val = Math.max(0, parseInt(input.value, 10) || 0);
-        if (inputGroup === 'restauracao') {
-          state.restauracaoQty[id] = Math.min(999, val);
-        } else if (inputGroup === 'large') {
-          state.largeQty[id] = Math.min(99, val);
-        }
-        updateUI();
-      });
-
-      // Peso (slider + botões + input)
-      const weightSlider = document.getElementById('weightSlider');
-      const weightInput = document.getElementById('weightInput');
-      const setWeight = (kg) => {
-        const clamped = Math.max(0, Math.min(100, kg));
-        state.pesoKg = clamped;
-        weightInput.value = clamped;
-        weightSlider.value = Math.min(40, clamped);
-        updateUI();
-      };
-
-      weightSlider.addEventListener('input', (e) => setWeight(parseInt(e.target.value, 10) || 0));
-      weightInput.addEventListener('input', (e) => setWeight(parseInt(e.target.value, 10) || 0));
-      document.getElementById('weightMinus').addEventListener('click', () => setWeight(state.pesoKg - 1));
-      document.getElementById('weightPlus').addEventListener('click', () => setWeight(state.pesoKg + 1));
-
-      // Toggle recolha e entrega
-      document.getElementById('deliveryToggle').addEventListener('click', () => {
-        state.delivery = !state.delivery;
-        updateUI();
-      });
-
-      // Botões WhatsApp
-      document.getElementById('btnSendWhatsApp').addEventListener('click', openWhatsApp);
-      document.getElementById('btnMobileWhatsApp').addEventListener('click', openWhatsApp);
-
-      // Modal pré-visualização
-      const modal = document.getElementById('previewModal');
-      document.getElementById('btnPreviewMsg').addEventListener('click', () => {
-        document.getElementById('messagePreviewText').textContent = buildWhatsAppMessage();
-        modal.classList.add('open');
-      });
-      document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('open');
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) modal.classList.remove('open');
-      });
-      document.getElementById('btnModalWhatsApp').addEventListener('click', () => {
-        modal.classList.remove('open');
-        openWhatsApp();
-      });
-      document.getElementById('btnCopyMessage').addEventListener('click', async () => {
-        const text = buildWhatsAppMessage();
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          showToast('Mensagem copiada para a área de transferência!');
-        } catch {
-          showToast('Não foi possível copiar automaticamente.');
-        }
-      });
-
-      // CTA B2B -> scroll suave + preset Restaurante médio
-      document.getElementById('btnSimulateB2B').addEventListener('click', () => {
-        setMode('restauracao');
-        applyPreset('restaurante');
-        document.getElementById('simulador').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast('Preset "Restaurante médio" carregado.');
-      });
-
-      // Separadores do Preçário (secção creme)
-      document.querySelectorAll('.price-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.priceTab = btn.dataset.priceTab;
-          document.querySelectorAll('.price-tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          renderPriceTable();
-        });
-      });
-
-      // FAQ Acordeão
-      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const item = trigger.closest('.faq-item');
-          const answer = item.querySelector('.faq-answer');
-          const isOpen = item.classList.contains('open');
-
-          document.querySelectorAll('.faq-item').forEach((other) => {
-            other.classList.remove('open');
-            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-            other.querySelector('.faq-answer').style.maxHeight = null;
-          });
-
-          if (!isOpen) {
-            item.classList.add('open');
-            trigger.setAttribute('aria-expanded', 'true');
-            answer.style.maxHeight = answer.scrollHeight + 'px';
-          }
-        });
-      });
-    }
-
-    function hydrateContacts() {
-      document.getElementById('contactMorada').textContent = CONFIG.morada;
-      document.getElementById('contactHorario').textContent = CONFIG.horarios;
-      document.getElementById('contactPhone').textContent = CONFIG.phoneDisplay;
-      document.getElementById('contactPhone').href = `tel:+${CONFIG.whatsappNumber}`;
-      document.getElementById('contactCallBtn').href = `tel:+${CONFIG.whatsappNumber}`;
-      document.getElementById('contactWhatsappBtn').href = `https://wa.me/${CONFIG.whatsappNumber}`;
-      document.getElementById('contactEmail').textContent = CONFIG.email;
-      document.getElementById('contactEmail').href = `mailto:${CONFIG.email}`;
-      document.getElementById('deliveryTitle').textContent =
-        `Recolha e entrega (+${formatEUR(CONFIG.deliveryFee)} — Grátis ≥ ${formatEUR(CONFIG.freeDeliveryThreshold)})`;
-      document.getElementById('pesoRateSubtitle').textContent =
-        `Lavar ${formatEUR(CONFIG.pesoRates.lavar)}/kg • +Secar ${formatEUR(CONFIG.pesoRates.secar)}/kg • +Engomar ${formatEUR(CONFIG.pesoRates.engomar)}/kg`;
-      document.getElementById('footerYear').textContent = new Date().getFullYear();
-    }
-
-    // Arranque
-    hydrateContacts();
-    renderRestauracaoGrid();
-    renderLargeItemsGrid();
-    renderPriceTable();
-    bindEvents();
-    updateUI();
-  </script>
 </body>
 </html>
