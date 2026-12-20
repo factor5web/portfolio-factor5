@@ -3,365 +3,293 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auto Correia — Oficina Automóvel</title>
-  <meta name="description" content="Serviços, tempos médios e pedido de marcação ou orçamento por WhatsApp da oficina automóvel Auto Correia. Conceito demonstrativo — Portefólio Factor 5.">
+  <title>Auto Nogueira — Oficina Automóvel</title>
+  <meta name="description" content="Oficina automóvel multimarca em Santarém. Revisões, pneus, travões, diagnóstico e pré-IPO por marcação. Conceito demonstrativo — Portefólio Factor 5.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Bloco 1: Cabeçalho e abertura limpa -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#topo" class="brand" aria-label="Início">
-        <span class="brand-name js-brand-name">Auto Correia</span>
-        <span class="brand-sub">Oficina automóvel</span>
-      </a>
+  <!-- Bloco 1: Cabeçalho e abertura -->
+  <header class="site-header" id="topo">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <a href="#topo" class="brand">
+          <span class="brand-name">Auto Nogueira</span>
+          <span class="brand-sub">Oficina Automóvel</span>
+        </a>
 
-      <div class="header-status" id="header-status" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="mono js-status-short">A verificar horário</span>
+        <nav class="topnav" aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#marcacao">Marcação <span class="nav-count mono" id="selected-badge">0</span></a>
+          <a href="#funcionamento">Funcionamento</a>
+          <a href="#contactos">Contactos</a>
+        </nav>
+
+        <a href="#marcacao" class="btn btn-primary btn-sm">Pedir marcação</a>
+      </div>
+    </div>
+
+    <div class="container hero">
+      <div class="hero-content">
+        <div class="status-line">
+          <span class="status-square" id="status-indicator" aria-hidden="true"></span>
+          <span class="mono" id="status-text">A verificar horário...</span>
+        </div>
+
+        <h1>Manutenção e reparação automóvel por marcação.</h1>
+
+        <p class="hero-lead">
+          Consulte a tabela indicativa de serviços, selecione as intervenções pretendidas e envie os dados da viatura por WhatsApp para confirmação de horário e validação de peças pela matrícula.
+        </p>
+
+        <p class="notice-strip">
+          Atendimento sujeito a marcação prévia. A oficina <strong>não dispõe de serviço de reboque</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#servicos" class="btn btn-primary">Selecionar serviços</a>
+          <a id="header-wa" href="#contactos" class="btn btn-outline">WhatsApp direto</a>
+        </div>
+
+        <dl class="hero-facts">
+          <div>
+            <dt>Horário</dt>
+            <dd class="mono">Seg–Sex: 08h30–12h30 · 14h00–18h30<br>Sáb: 08h30–12h30 · Dom: Encerrado</dd>
+          </div>
+          <div>
+            <dt>Morada</dt>
+            <dd id="header-address">Rua da Ferraria, n.º 24, Pavilhão B<br>2005-000 Santarém, Portugal</dd>
+          </div>
+          <div>
+            <dt>Telefone direto</dt>
+            <dd><a id="header-phone" class="mono text-link" href="tel:+351243000000">+351 243 000 000</a></dd>
+          </div>
+        </dl>
       </div>
 
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir navegação">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-        <a href="#servicos">Serviços</a>
-        <a href="#funcionamento">Funcionamento</a>
-        <a href="#contactos">Contactos</a>
-        <a href="#marcacao" class="nav-cta">
-          Marcação (<span class="mono js-selected-count">0</span>)
-        </a>
-      </nav>
+      <figure class="photo-slot slot-oficina">
+        <img id="oficina-img" src="oficina.jpg" alt="Interior da Auto Nogueira com elevadores e zona de receção de viaturas">
+        <figcaption class="photo-placeholder" id="oficina-fallback" hidden>
+          <span class="mono placeholder-file">oficina.jpg</span>
+          <span class="placeholder-desc">Proporção 4:3 — Enquadramento sugerido: frente da oficina com portões abertos ou baia de trabalho limpa com elevador.</span>
+        </figcaption>
+      </figure>
     </div>
   </header>
 
-  <main id="topo">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-status" id="hero-status" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="mono" id="status-detail">A verificar horário de funcionamento...</span>
-          </p>
-
-          <h1 id="hero-heading">Mecânica geral, manutenção e pré-IPO por marcação.</h1>
-
-          <p class="hero-lead">
-            Trabalhamos com orçamento validado pela matrícula e prazo combinado antes de iniciar a intervenção. Consulte os serviços e peça marcação ou orçamento por WhatsApp.
-          </p>
-
-          <p class="hero-notice">
-            Atendimento exclusivamente por marcação. A oficina não dispõe de serviço de reboque.
-          </p>
-
-          <dl class="hero-meta">
-            <div>
-              <dt>Horário</dt>
-              <dd class="mono">Seg–Sex: 08h30–13h00 · 14h00–18h30<br>Sáb: 08h30–12h30 · Dom: Encerrado</dd>
-            </div>
-            <div>
-              <dt>Morada</dt>
-              <dd id="hero-address">Rua da Indústria, n.º 14 — Zona Industrial, Centro</dd>
-            </div>
-            <div>
-              <dt>Telefone / WhatsApp</dt>
-              <dd class="mono">
-                <a id="hero-phone" href="tel:+351910000000">+351 910 000 000</a>
-                <span class="inline-sep" aria-hidden="true">/</span>
-                <a id="hero-wa" href="#contactos">WhatsApp direto</a>
-              </dd>
-            </div>
-          </dl>
-
-          <div class="hero-actions">
-            <a href="#servicos" class="btn-primary">Ver serviços e marcar</a>
-            <a href="#marcacao" class="btn-outline">Pedir orçamento direto</a>
-          </div>
-        </div>
-
-        <!-- Para usar fotografia real: guarde oficina.jpg nesta pasta e substitua .photo-placeholder por <img src="oficina.jpg" alt="Interior da oficina Auto Correia"> -->
-        <figure class="photo-frame photo-4x3" aria-label="Espaço reservado para fotografia da oficina">
-          <div class="photo-placeholder">
-            <span class="photo-label mono">oficina.jpg · 4:3</span>
-            <p>Interior limpo da oficina com elevadores alinhados, luz natural do portão aberto e viatura em revisão.</p>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Bloco 2: Tabela de serviços selecionáveis (folha de obra) -->
-    <section id="servicos" class="services-section" aria-labelledby="servicos-heading">
+  <main>
+    <!-- Bloco 2: Tabela de serviços selecionáveis -->
+    <section id="servicos" class="section" aria-labelledby="servicos-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="kicker">Folha de obra indicativa</p>
-            <h2 id="servicos-heading">Serviços e referências</h2>
+            <p class="section-code mono">01 / Folha de serviços</p>
+            <h2 id="servicos-title">Serviços e valores indicativos</h2>
           </div>
           <p class="section-note">
-            Selecione um ou mais serviços diretamente na tabela para preencher o pedido de marcação. O valor final das peças é confirmado após consulta da matrícula.
+            Selecione um ou mais serviços diretamente na tabela para preencher o pedido de marcação ou orçamento abaixo. Valores indicativos com IVA incluído; o custo final de peças depende da matrícula.
           </p>
         </div>
 
         <div class="category-tabs" role="tablist" aria-label="Filtrar serviços por categoria" id="category-tabs"></div>
 
-        <div id="services-container" class="services-container" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table class="services-table" aria-describedby="table-help">
+            <caption id="table-help" class="sr-only">Tabela de serviços da Auto Nogueira com caixas de seleção, código, descrição, tempo médio e preço indicativo.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-check">Sel.</th>
+                <th scope="col" class="col-code">Cód.</th>
+                <th scope="col" class="col-service">Serviço e descrição</th>
+                <th scope="col" class="col-time">Tempo médio</th>
+                <th scope="col" class="col-price">Preço indicativo</th>
+              </tr>
+            </thead>
+            <tbody id="services-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <p class="mono" id="table-selection-summary">0 serviços selecionados</p>
+          <a href="#marcacao" class="btn btn-primary btn-sm">Continuar para o pedido</a>
+        </div>
       </div>
     </section>
 
-    <!-- Bloco 3: Formulário de pedido / orçamento -->
-    <section id="marcacao" class="booking-section" aria-labelledby="marcacao-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="kicker">Marcação ou orçamento</p>
-            <h2 id="marcacao-heading">Pedido de intervenção</h2>
-          </div>
+    <!-- Bloco 3: Formulário de pedido de marcação / orçamento -->
+    <section id="marcacao" class="section section-alt" aria-labelledby="marcacao-title">
+      <div class="container booking-layout">
+        <div class="section-head section-head-compact">
+          <p class="section-code mono">02 / Pedido de marcação ou orçamento</p>
+          <h2 id="marcacao-title">Dados da viatura e entrega</h2>
           <p class="section-note">
-            O envio gera uma mensagem estruturada no WhatsApp. Nenhuma reparação é iniciada sem confirmação de disponibilidade e valor final.
+            Preencha os campos obrigatórios (*). Ao submeter, o WhatsApp abre com o resumo estruturado pronto a enviar para confirmação de horário.
           </p>
         </div>
 
-        <div class="booking-grid">
-          <form id="booking-form" class="booking-form" novalidate>
-            <fieldset class="form-block">
-              <legend>1. Serviços pretendidos *</legend>
-              <p class="field-hint">Os serviços marcados aqui estão sincronizados com a tabela acima.</p>
-              <p class="field-error" id="err-services" hidden></p>
+        <div class="booking-summary-box" aria-live="polite">
+          <div class="summary-head">
+            <h3>Serviços selecionados</h3>
+            <button type="button" class="btn-link" id="clear-services-btn" hidden>Limpar seleção</button>
+          </div>
+          <ul id="selected-services-list" class="selected-list"></ul>
+          <div class="summary-meta">
+            <span class="mono" id="selected-estimate">Nenhum serviço selecionado.</span>
+            <a href="#servicos" class="text-link">Alterar na tabela</a>
+          </div>
+          <p class="field-error" id="err-services" hidden></p>
+        </div>
 
-              <details class="service-picker" id="service-picker">
-                <summary>
-                  <span>Selecionar ou alterar serviços por caixa de seleção</span>
-                  <span class="mono" id="picker-count">0 selecionados</span>
-                </summary>
-                <div class="picker-groups" id="picker-groups"></div>
-              </details>
-            </fieldset>
+        <form id="booking-form" class="booking-form" novalidate>
+          <fieldset class="form-group">
+            <legend>Identificação da viatura</legend>
 
-            <fieldset class="form-block">
-              <legend>2. Dados da viatura</legend>
-
-              <div class="field-grid">
-                <div class="field">
-                  <label for="vehicle-plate" class="field-label">Matrícula *</label>
-                  <input
-                    type="text"
-                    id="vehicle-plate"
-                    name="vehiclePlate"
-                    class="mono plate-input"
-                    maxlength="8"
-                    placeholder="AA-00-AA"
-                    autocomplete="off"
-                    required
-                  >
-                  <p class="field-hint">Usada para identificar as referências corretas das peças.</p>
-                  <p class="field-error" id="err-plate" hidden></p>
-                </div>
-
-                <div class="field">
-                  <label for="vehicle-model" class="field-label">Marca e modelo *</label>
-                  <input
-                    type="text"
-                    id="vehicle-model"
-                    name="vehicleModel"
-                    placeholder="Ex.: Renault Clio 1.5 dCi"
-                    required
-                  >
-                  <p class="field-error" id="err-model" hidden></p>
-                </div>
+            <div class="field-grid field-grid-vehicle">
+              <div class="field">
+                <label for="plate">Matrícula *</label>
+                <input type="text" id="plate" name="plate" class="mono input-plate" maxlength="8" autocomplete="off" placeholder="AA-00-AA" required>
+                <p class="field-hint">Ex.: AA-00-AA, 00-AA-00 ou 00-00-AA.</p>
+                <p class="field-error" id="err-plate" hidden></p>
               </div>
 
-              <div class="field-grid field-grid-3">
-                <div class="field">
-                  <label for="vehicle-year" class="field-label">Ano *</label>
-                  <input
-                    type="number"
-                    id="vehicle-year"
-                    name="vehicleYear"
-                    class="mono"
-                    inputmode="numeric"
-                    min="1950"
-                    max="2027"
-                    placeholder="2018"
-                    required
-                  >
-                  <p class="field-error" id="err-year" hidden></p>
-                </div>
-
-                <div class="field">
-                  <label for="vehicle-fuel" class="field-label">Combustível *</label>
-                  <select id="vehicle-fuel" name="vehicleFuel" required>
-                    <option value="">Selecionar...</option>
-                    <option value="Gasóleo">Gasóleo</option>
-                    <option value="Gasolina">Gasolina</option>
-                    <option value="Híbrido">Híbrido</option>
-                    <option value="Elétrico">Elétrico</option>
-                  </select>
-                  <p class="field-error" id="err-fuel" hidden></p>
-                </div>
-
-                <div class="field">
-                  <label for="vehicle-km" class="field-label">Quilometragem (opcional)</label>
-                  <input
-                    type="text"
-                    id="vehicle-km"
-                    name="vehicleKm"
-                    class="mono"
-                    inputmode="numeric"
-                    placeholder="Ex.: 145 000 km"
-                  >
-                </div>
+              <div class="field field-span-2">
+                <label for="vehicle-make">Marca e modelo *</label>
+                <input type="text" id="vehicle-make" name="vehicleMake" placeholder="Ex.: Renault Mégane IV 1.5 dCi" required>
+                <p class="field-error" id="err-make" hidden></p>
               </div>
-            </fieldset>
 
-            <fieldset class="form-block">
-              <legend>3. Data preferida e janela de entrega</legend>
+              <div class="field">
+                <label for="vehicle-year">Ano *</label>
+                <input type="number" id="vehicle-year" name="vehicleYear" class="mono" inputmode="numeric" min="1950" max="2027" placeholder="Ex.: 2019" required>
+                <p class="field-error" id="err-year" hidden></p>
+              </div>
 
-              <div class="field-grid">
-                <div class="field">
-                  <label for="booking-date" class="field-label">Data preferida *</label>
-                  <input type="date" id="booking-date" name="bookingDate" class="mono" required>
-                  <p class="field-hint" id="date-hint">Sábados apenas de manhã. Encerrado aos domingos.</p>
-                  <div class="field-error-wrap" id="err-date-wrap" hidden>
-                    <p class="field-error" id="err-date"></p>
-                    <button type="button" class="btn-inline-link" id="btn-next-open-day">Usar próximo dia disponível</button>
-                  </div>
-                </div>
+              <div class="field">
+                <label for="vehicle-fuel">Combustível *</label>
+                <select id="vehicle-fuel" name="vehicleFuel" required>
+                  <option value="">Selecionar...</option>
+                  <option value="Gasóleo">Gasóleo</option>
+                  <option value="Gasolina">Gasolina</option>
+                  <option value="Híbrido">Híbrido</option>
+                  <option value="Elétrico">Elétrico</option>
+                </select>
+                <p class="field-error" id="err-fuel" hidden></p>
+              </div>
 
-                <div class="field">
-                  <span class="field-label" id="window-label">Janela de entrega da viatura *</span>
-                  <div class="window-grid" role="radiogroup" aria-labelledby="window-label" id="window-grid"></div>
-                  <p class="field-hint" id="window-hint">Sujeito a confirmação de disponibilidade da oficina.</p>
-                  <p class="field-error" id="err-window" hidden></p>
+              <div class="field">
+                <label for="vehicle-mileage">Quilometragem aproximada (opcional)</label>
+                <input type="number" id="vehicle-mileage" name="vehicleMileage" class="mono" inputmode="numeric" min="0" step="100" placeholder="Ex.: 145000">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Data e janela de entrega</legend>
+
+            <div class="field-grid field-grid-schedule">
+              <div class="field">
+                <label for="booking-date">Data preferida *</label>
+                <input type="date" id="booking-date" name="bookingDate" class="mono" required>
+                <p class="field-hint" id="date-hint">Sábados apenas de manhã. Encerrado ao domingo.</p>
+                <div class="error-inline" id="err-date-wrap" hidden>
+                  <p class="field-error" id="err-date"></p>
+                  <button type="button" class="btn-link" id="next-open-day-btn">Usar próximo dia disponível</button>
                 </div>
               </div>
 
               <div class="field">
-                <label for="booking-notes" class="field-label">Observações (opcional)</label>
-                <textarea
-                  id="booking-notes"
-                  name="bookingNotes"
-                  rows="3"
-                  placeholder="Ex.: medida dos pneus 205/55 R16, luz avisadora no painel ou ruído ao travar em piso irregular"
-                ></textarea>
+                <span class="label-text" id="window-label">Janela de entrega da viatura *</span>
+                <div class="window-grid" id="window-grid" role="radiogroup" aria-labelledby="window-label"></div>
+                <p class="field-hint" id="window-hint">Janela sujeita a confirmação de disponibilidade da oficina.</p>
+                <p class="field-error" id="err-window" hidden></p>
               </div>
-            </fieldset>
-
-            <fieldset class="form-block">
-              <legend>4. Contacto do cliente</legend>
-
-              <div class="field-grid">
-                <div class="field">
-                  <label for="customer-name" class="field-label">Nome *</label>
-                  <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ex.: Tiago Almeida" required>
-                  <p class="field-error" id="err-name" hidden></p>
-                </div>
-
-                <div class="field">
-                  <label for="customer-phone" class="field-label">Telemóvel *</label>
-                  <input type="tel" id="customer-phone" name="customerPhone" class="mono" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
-                  <p class="field-error" id="err-phone" hidden></p>
-                </div>
-              </div>
-
-              <label class="check-row" for="reminder-toggle">
-                <input type="checkbox" id="reminder-toggle" name="whatsappReminder" checked>
-                <span class="check-copy">
-                  <strong>Receber confirmação e lembrete por WhatsApp na véspera</strong>
-                  <span>Enviamos confirmação da janela de entrega no dia anterior.</span>
-                </span>
-              </label>
-            </fieldset>
-
-            <div class="form-alert" id="form-alert" role="alert" hidden></div>
-
-            <div class="submit-row">
-              <button type="submit" class="btn-primary btn-submit" id="submit-booking">
-                Enviar pedido por WhatsApp
-              </button>
-              <button type="button" class="btn-outline" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">
-                Pré-visualizar mensagem
-              </button>
             </div>
 
-            <div class="fallback-box" id="fallback-box" role="status" hidden>
-              <p>O resumo foi preparado para envio. Se o WhatsApp não abriu automaticamente, utilize a ligação abaixo:</p>
-              <a id="fallback-wa-link" class="text-link" href="#marcacao">Abrir WhatsApp</a>
+            <div class="field">
+              <label for="booking-notes">Observações (opcional)</label>
+              <textarea id="booking-notes" name="bookingNotes" rows="3" placeholder="Ex.: medida dos pneus 205/55 R16, luz avisadora no painel, ruído específico ao travar ou código de falha já conhecido"></textarea>
             </div>
 
-            <div class="preview-panel" id="preview-panel" hidden>
-              <pre id="preview-text" class="mono"></pre>
-              <button type="button" class="btn-small" id="copy-preview">Copiar resumo</button>
-            </div>
-          </form>
+            <label class="checkbox-row" for="reminder-toggle">
+              <input type="checkbox" id="reminder-toggle" name="whatsappReminder" checked>
+              <span>Receber confirmação e lembrete por WhatsApp na véspera</span>
+            </label>
+          </fieldset>
 
-          <aside class="work-order-summary" aria-label="Resumo do pedido">
-            <div class="summary-head">
-              <h3>Resumo da obra</h3>
-              <button type="button" class="btn-clear" id="clear-services" hidden>Limpar</button>
-            </div>
+          <fieldset class="form-group">
+            <legend>Contacto do cliente</legend>
 
-            <div id="selected-list" class="selected-list"></div>
-
-            <dl class="summary-totals">
-              <div>
-                <dt>Serviços</dt>
-                <dd class="mono" id="summary-count">0</dd>
+            <div class="field-grid field-grid-contact">
+              <div class="field">
+                <label for="customer-name">Nome *</label>
+                <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ex.: Manuel Carvalho" required>
+                <p class="field-error" id="err-name" hidden></p>
               </div>
-              <div class="summary-estimate-row">
-                <dt>Estimativa indicativa</dt>
-                <dd class="mono" id="summary-estimate">—</dd>
-              </div>
-            </dl>
 
-            <p class="summary-footnote">
-              Os valores apresentados são referências de entrada. O orçamento definitivo é validado pela matrícula antes de qualquer trabalho.
-            </p>
-          </aside>
-        </div>
+              <div class="field">
+                <label for="customer-phone">Telemóvel *</label>
+                <input type="tel" id="customer-phone" name="customerPhone" class="mono" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
+                <p class="field-error" id="err-phone" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-booking-btn">Abrir WhatsApp com pedido</button>
+            <button type="button" class="btn-link" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">Pré-visualizar resumo</button>
+          </div>
+
+          <div class="preview-panel" id="preview-panel" hidden>
+            <pre id="preview-text" class="mono"></pre>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-preview-btn">Copiar texto</button>
+          </div>
+
+          <div class="fallback-box" id="fallback-box" role="status" hidden>
+            <p>Resumo preparado. Caso o WhatsApp não abra automaticamente, utilize a ligação direta:</p>
+            <a id="fallback-wa-link" class="text-link mono" href="#contactos">Abrir WhatsApp agora</a>
+          </div>
+        </form>
       </div>
     </section>
 
     <!-- Bloco 4: Funcionamento prático -->
-    <section id="funcionamento" class="rules-section" aria-labelledby="funcionamento-heading">
-      <div class="container rules-grid">
+    <section id="funcionamento" class="section" aria-labelledby="funcionamento-title">
+      <div class="container rules-layout">
         <div>
-          <p class="kicker">Condições de trabalho</p>
-          <h2 id="funcionamento-heading">Funcionamento prático</h2>
+          <p class="section-code mono">03 / Condições práticas</p>
+          <h2 id="funcionamento-title">Funcionamento na oficina</h2>
 
-          <ul class="rules-list">
+          <ol class="rules-list">
             <li>
-              <strong>Validação de peças pela matrícula:</strong>
-              <span>Todos os orçamentos finais são confirmados com os códigos específicos do fabricante para evitar enganos na encomenda de material.</span>
+              <strong class="mono">01</strong>
+              <p><strong>Validação de peças pela matrícula:</strong> o preço exato de peças (filtros, travões, distribuição ou bateria) é confirmado pela matrícula ou número de quadro antes da execução.</p>
             </li>
             <li>
-              <strong>Aprovação prévia obrigatória:</strong>
-              <span>Nenhuma reparação extra ou substituição adicional é executada sem contacto e aprovação prévia do cliente.</span>
+              <strong class="mono">02</strong>
+              <p><strong>Sem trabalhos extra sem aprovação:</strong> caso seja detetada uma anomalia adicional durante a inspeção, ligamos com o valor revisto e só avançamos após confirmação.</p>
             </li>
             <li>
-              <strong>Meios de pagamento aceites:</strong>
-              <span>Multibanco, MB WAY e Dinheiro no levantamento da viatura. Emitimos fatura com NIF a pedido.</span>
+              <strong class="mono">03</strong>
+              <p><strong>Meios de pagamento:</strong> Multibanco, MB WAY e Dinheiro, liquidados no levantamento da viatura.</p>
             </li>
-          </ul>
+          </ol>
 
-          <div class="status-link-box">
-            <p>Já tem viatura na oficina ou precisa de reagendar a entrega?</p>
-            <a id="status-wa-link" class="btn-outline" href="#funcionamento">Alterar marcação / Saber estado da viatura</a>
+          <div class="quick-status-action">
+            <a id="reschedule-wa-link" href="#contactos" class="btn btn-outline">Alterar marcação / Saber estado da viatura</a>
           </div>
         </div>
 
-        <!-- Para usar fotografia real: guarde bancada.jpg nesta pasta e substitua .photo-placeholder por <img src="bancada.jpg" alt="Bancada técnica e ferramentas organizadas"> -->
-        <figure class="photo-frame photo-4x3" aria-label="Espaço reservado para fotografia da bancada">
-          <div class="photo-placeholder">
-            <span class="photo-label mono">bancada.jpg · 4:3</span>
-            <p>Bancada de trabalho organizada com chave dinamométrica, equipamento de diagnóstico e luz neutra de oficina.</p>
-          </div>
+        <figure class="photo-slot slot-bancada">
+          <img id="bancada-img" src="bancada.jpg" alt="Bancada técnica e ferramentas de precisão na Auto Nogueira">
+          <figcaption class="photo-placeholder" id="bancada-fallback" hidden>
+            <span class="mono placeholder-file">bancada.jpg</span>
+            <span class="placeholder-desc">Proporção 3:2 — Enquadramento sugerido: bancada de ferramentas, torquímetro ou máquina de diagnóstico junto a uma viatura.</span>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -371,31 +299,30 @@
   <footer id="contactos" class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="footer-brand js-brand-name">Auto Correia</p>
-        <p class="footer-line" id="footer-address">Rua da Indústria, n.º 14 — Zona Industrial, 2000-000 Centro, Portugal</p>
-        <p class="footer-line mono">Seg–Sex: 08h30–13h00 · 14h00–18h30 | Sáb: 08h30–12h30 | Dom: Encerrado</p>
-        <p class="footer-line footer-note">Atendimento por marcação · Sem serviço de reboque</p>
+        <p class="footer-brand">Auto Nogueira</p>
+        <p id="footer-address">Rua da Ferraria, n.º 24, Pavilhão B — 2005-000 Santarém, Portugal</p>
+        <p class="mono footer-hours">Seg–Sex: 08h30–12h30 · 14h00–18h30 | Sáb: 08h30–12h30 | Dom: Encerrado</p>
+        <p class="footer-note-muted">Atendimento por marcação. Sem serviço de reboque.</p>
       </div>
 
       <div class="footer-contacts">
-        <p class="footer-line">Telefone: <a id="footer-phone" class="mono" href="tel:+351910000000">+351 910 000 000</a></p>
-        <p class="footer-line">E-mail: <a id="footer-email" href="mailto:oficina@exemplo-factor5.pt">oficina@exemplo-factor5.pt</a></p>
-        <p class="footer-line"><a id="footer-wa" href="#contactos">Enviar mensagem por WhatsApp</a></p>
+        <p>Telefone: <a id="footer-phone" class="mono text-link" href="tel:+351243000000">+351 243 000 000</a></p>
+        <p>Telemóvel / WhatsApp: <a id="footer-mobile" class="mono text-link" href="tel:+351910000000">+351 910 000 000</a></p>
+        <p>E-mail: <a id="footer-email" class="text-link" href="mailto:oficina@exemplo-factor5.pt">oficina@exemplo-factor5.pt</a></p>
+        <p><a id="footer-wa-link" class="text-link" href="#contactos">Enviar mensagem por WhatsApp</a></p>
       </div>
     </div>
 
-    <div class="container footer-bottom">
+    <div class="container footer-legal">
       <p>Conceito demonstrativo — Portefólio Factor 5</p>
-      <p>Morada, contactos e valores meramente indicativos.</p>
+      <p>Morada, contactos e valores indicativos fictícios.</p>
     </div>
   </footer>
 
+  <!-- Barra compacta fixa em telemóvel quando há serviços selecionados -->
   <div class="mobile-bar" id="mobile-bar" hidden>
-    <div class="mobile-bar-meta">
-      <span id="mobile-bar-count">0 serviços</span>
-      <strong class="mono" id="mobile-bar-estimate">—</strong>
-    </div>
-    <a href="#marcacao" class="btn-primary btn-bar">Pedir marcação</a>
+    <span class="mono" id="mobile-bar-text">0 serviços</span>
+    <a href="#marcacao" id="mobile-bar-link" class="btn btn-primary btn-sm">Concluir pedido</a>
   </div>
 </body>
 </html>
