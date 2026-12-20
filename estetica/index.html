@@ -3,229 +3,295 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gabinete Tília — Centro de Estética</title>
+  <title>Gabinete Tília — Estúdio de Estética</title>
   <meta name="description" content="Preçário e pedido de marcação por WhatsApp do Gabinete Tília. Unhas, pestanas, sobrancelhas, depilação e cuidados de rosto. Conceito demonstrativo — Portefólio Factor 5.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=2" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
-  <!-- Cabeçalho compacto apenas para telemóvel e tablet -->
-  <header class="mobile-header">
-    <a href="#topo" class="brand brand-compact" aria-label="Início">
-      <span class="brand-name js-brand-name">Gabinete Tília</span>
-      <span class="brand-sub">Estética</span>
-    </a>
+  <!-- Cabeçalho leve com cor -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand" aria-label="Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <path d="M14 3c3 6 9 7 11 11-4 3-7 6-11 11-4-5-7-8-11-11 2-4 8-5 11-11Z" fill="currentColor"/>
+            <circle cx="14" cy="14" r="3" fill="#FFF8F1"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="js-brand-name">Gabinete Tília</strong>
+          <small>Estúdio de Estética</small>
+        </span>
+      </a>
 
-    <button type="button" class="btn-header-booking" id="open-drawer-header" aria-haspopup="dialog" aria-controls="booking-drawer">
-      Marcação (<span class="num js-selected-count">0</span>)
-    </button>
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="#precario">Serviços</a>
+        <a href="#regras">Como funciona</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+
+      <button type="button" class="btn-coral btn-sm" id="open-drawer-header" aria-haspopup="dialog" aria-controls="booking-drawer">
+        <span>Marcação</span>
+        <span class="pill-count num js-selected-count">0</span>
+      </button>
+    </div>
   </header>
 
-  <div class="split-layout" id="topo">
-    <!-- Painel lateral fixo (desktop) / Abertura (mobile) -->
-    <aside class="sidebar" aria-label="Apresentação e contactos do gabinete">
-      <div class="sidebar-inner">
-        <div class="sidebar-top">
-          <a href="#topo" class="brand sidebar-brand" aria-label="Início">
-            <span class="brand-name js-brand-name">Gabinete Tília</span>
-            <span class="brand-sub">Estética</span>
-          </a>
+  <main id="topo">
+    <!-- Bloco 1: Hero colorido com arco e elementos gráficos -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
 
-          <p class="live-status" id="live-status" aria-live="polite">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill" id="live-status" aria-live="polite">
             <span class="status-dot" aria-hidden="true"></span>
             <span id="status-text">A verificar horário...</span>
           </p>
-        </div>
 
-        <div class="sidebar-intro">
-          <h1>Cuidados de estética com horário organizado e tempo respeitado.</h1>
-          <p class="sidebar-lead">
-            Unhas, pestanas, sobrancelhas, depilação e rosto. Escolha os serviços ao lado para estimar duração e valor antes de enviar o pedido por WhatsApp.
+          <h1 id="hero-title">
+            O seu momento de <span class="highlight-word">cuidado</span> com cor, calma e hora certa.
+          </h1>
+
+          <p class="hero-lead">
+            Unhas, pestanas, sobrancelhas, depilação e cuidados de rosto. Escolha os serviços favoritos para ver o tempo e o valor total antes de enviar o pedido por WhatsApp.
           </p>
-        </div>
 
-        <!-- Para usar foto real: guarde espaco.jpg em estetica/ e substitua .photo-placeholder por <img src="espaco.jpg" alt="Receção do Gabinete Tília"> -->
-        <figure class="photo-frame photo-dark photo-4x3" aria-label="Espaço reservado para fotografia do gabinete">
-          <div class="photo-placeholder">
-            <span class="photo-label">espaco.jpg · 4:3</span>
-            <p>Receção luminosa em tons neutros, paredes claras, madeira natural e luz suave de janela.</p>
-          </div>
-        </figure>
-
-        <dl class="sidebar-meta">
-          <div>
-            <dt>Horário</dt>
-            <dd class="num">Ter–Sex: 09h30–13h00 · 14h30–19h00<br>Sáb: 09h30–13h00 · Dom e Seg: Encerrado</dd>
-          </div>
-          <div>
-            <dt>Localização</dt>
-            <dd id="sidebar-address">Rua de Santo António, n.º 42, r/c Esq.<br>2000-000 Centro, Portugal</dd>
-          </div>
-          <div>
-            <dt>Contacto direto</dt>
-            <dd class="num">
-              <a id="sidebar-phone" href="tel:+351910000000">+351 910 000 000</a>
-            </dd>
-          </div>
-        </dl>
-
-        <div class="sidebar-actions">
-          <button type="button" class="btn-taupe" id="open-drawer-sidebar" aria-haspopup="dialog" aria-controls="booking-drawer">
-            Concluir marcação (<span class="num js-selected-count">0</span>)
-          </button>
-          <a id="sidebar-reschedule" class="sidebar-link" href="#regras">Precisa de remarcar?</a>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Área principal branca com scroll -->
-    <div class="content-pane">
-      <nav class="pane-nav" aria-label="Navegação da página">
-        <div class="pane-nav-links">
-          <a href="#precario">Preçário</a>
-          <a href="#regras">Regras práticas</a>
-          <a href="#contactos">Contactos</a>
-        </div>
-
-        <button type="button" class="btn-nav-drawer" id="open-drawer-nav" aria-haspopup="dialog" aria-controls="booking-drawer">
-          <span>Pedido de marcação</span>
-          <span class="nav-pill num js-selected-count">0</span>
-        </button>
-      </nav>
-
-      <main class="pane-main">
-        <!-- Preçário em acordeões verticais -->
-        <section id="precario" class="pane-section" aria-labelledby="precario-heading">
-          <div class="section-head">
-            <div>
-              <p class="kicker">Serviços e durações</p>
-              <h2 id="precario-heading">Preçário</h2>
-            </div>
-
-            <button type="button" class="btn-text-toggle" id="toggle-all-accordions">
-              Expandir todas
+          <div class="hero-actions">
+            <a href="#precario" class="btn-coral">Escolher serviços</a>
+            <button type="button" class="btn-soft" id="open-drawer-hero" aria-haspopup="dialog" aria-controls="booking-drawer">
+              Marcar visita (<span class="num js-selected-count">0</span>)
             </button>
           </div>
 
-          <p class="section-note">
-            Valores indicativos com IVA incluído. Pode combinar serviços de categorias diferentes — o tempo e o valor total atualizam automaticamente.
-          </p>
+          <ul class="hero-chips" aria-label="Informações rápidas">
+            <li>
+              <span class="chip-dot chip-sage" aria-hidden="true"></span>
+              <span>Ter–Sex: 09h30–19h00 · Sáb: manhã</span>
+            </li>
+            <li>
+              <span class="chip-dot chip-saffron" aria-hidden="true"></span>
+              <span>Sem pagamento online</span>
+            </li>
+            <li>
+              <span class="chip-dot chip-lavender" aria-hidden="true"></span>
+              <span>Lembrete na véspera</span>
+            </li>
+          </ul>
+        </div>
 
-          <div id="accordions-container" class="accordions-list"></div>
-        </section>
+        <div class="hero-visual">
+          <div class="arch-backdrop" aria-hidden="true"></div>
 
-        <!-- Regras práticas -->
-        <section id="regras" class="pane-section pane-section-soft" aria-labelledby="regras-heading">
-          <div class="section-head">
-            <div>
-              <p class="kicker">Informação útil</p>
-              <h2 id="regras-heading">Regras práticas</h2>
-            </div>
-          </div>
+          <svg class="deco-star deco-star-top" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <path d="M24 2l4.5 17.5L46 24l-17.5 4.5L24 46l-4.5-17.5L2 24l17.5-4.5L24 2Z" fill="#E9B44C"/>
+          </svg>
 
-          <dl class="rules-list">
-            <div>
-              <dt>Desmarcação e remarcação</dt>
-              <dd>Agradece-se aviso com pelo menos 24 horas de antecedência, para permitir atribuir o horário a outra cliente.</dd>
-            </div>
-            <div>
-              <dt>Tolerância de atraso</dt>
-              <dd>Tolerância máxima de 10 minutos. Após esse período, poderá ser necessário encurtar o serviço ou remarcar a visita.</dd>
-            </div>
-            <div>
-              <dt>Estacionamento próximo</dt>
-              <dd>Estacionamento público tarifado na rua adjacente e parque descoberto gratuito a cerca de 3 minutos a pé.</dd>
-            </div>
-            <div>
-              <dt>Confirmação da marcação</dt>
-              <dd>O pedido enviado por WhatsApp é respondido dentro do horário de funcionamento e fica ativo após confirmação escrita.</dd>
-            </div>
-          </dl>
+          <svg class="deco-leaf deco-leaf-bottom" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+            <path d="M10 54C10 28 28 10 54 10c0 26-18 44-44 44Z" fill="#5E8B72"/>
+            <path d="M12 52L46 18" stroke="#FFF8F1" stroke-width="2" stroke-linecap="round"/>
+          </svg>
 
-          <div class="reschedule-strip">
-            <p>Já tem uma marcação e precisa de alterar o dia ou a hora?</p>
-            <a id="reschedule-wa" class="btn-outline" href="#regras">Precisa de remarcar?</a>
-          </div>
-
-          <!-- Para usar foto real: guarde detalhe.jpg em estetica/ e substitua .photo-placeholder por <img src="detalhe.jpg" alt="Bancada de estética organizada"> -->
-          <figure class="photo-frame photo-light photo-16x9 rules-photo" aria-label="Espaço reservado para fotografia de detalhe">
-            <div class="photo-placeholder">
-              <span class="photo-label">detalhe.jpg · 16:9</span>
-              <p>Bancada de estética organizada com toalhas de algodão dobradas, utensílios limpos e luz natural suave.</p>
+          <figure class="arch-frame">
+            <img src="espaco.jpg" alt="Canto luminoso do Gabinete Tília com arco terracota e eucalipto" class="arch-photo" data-fallback-box="hero-photo-fallback">
+            <div class="photo-fallback" id="hero-photo-fallback" hidden>
+              <span class="fallback-tag">espaco.jpg</span>
+              <p>Guarde a imagem vertical gerada com o nome <strong>espaco.jpg</strong> dentro da pasta <code>estetica/</code>.</p>
             </div>
           </figure>
-        </section>
-      </main>
+        </div>
+      </div>
 
-      <!-- Rodapé claro minimalista -->
-      <footer id="contactos" class="pane-footer">
-        <div class="footer-cols">
+      <!-- Divisória ondulada -->
+      <div class="wave-divider wave-to-white" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0 32C240 74 480 0 720 34C960 68 1200 10 1440 42V72H0V32Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Bloco 2: Preçário colorido com filtros em pastilhas e cartões -->
+    <section id="precario" class="services-section" aria-labelledby="precario-title">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <p class="footer-brand js-brand-name">Gabinete Tília</p>
-            <p class="footer-line" id="footer-address">Rua de Santo António, n.º 42, r/c Esq. — 2000-000 Centro, Portugal</p>
-            <p class="footer-line num">Ter–Sex: 09h30–13h00 e 14h30–19h00 · Sáb: 09h30–13h00</p>
+            <p class="eyebrow">Preçário interativo</p>
+            <h2 id="precario-title">Escolha os seus serviços</h2>
           </div>
-
-          <div class="footer-contacts">
-            <p class="footer-line">Telemóvel: <a id="footer-phone" class="num" href="tel:+351910000000">+351 910 000 000</a></p>
-            <p class="footer-line">E-mail: <a id="footer-email" href="mailto:marcacoes@exemplo-factor5.pt">marcacoes@exemplo-factor5.pt</a></p>
-            <p class="footer-line"><a id="footer-wa" href="#contactos">Enviar mensagem por WhatsApp</a></p>
-          </div>
+          <p class="section-note">
+            Valores indicativos com IVA incluído. Misture categorias à vontade — calculamos a duração e a estimativa em tempo real.
+          </p>
         </div>
 
-        <div class="footer-meta">
-          <p>Conceito demonstrativo — Portefólio Factor 5</p>
-          <p>Morada, contactos e preçário fictícios.</p>
+        <div class="category-pills" role="tablist" aria-label="Filtrar por categoria" id="category-pills"></div>
+
+        <div class="services-grid" id="services-grid" aria-live="polite"></div>
+
+        <div class="services-cta-bar" id="services-cta-bar">
+          <div>
+            <strong class="num" id="cta-bar-summary">Nenhum serviço selecionado</strong>
+            <span id="cta-bar-hint">Toque em + Adicionar nos serviços pretendidos.</span>
+          </div>
+          <button type="button" class="btn-coral" id="open-drawer-inline" aria-haspopup="dialog" aria-controls="booking-drawer">
+            Concluir marcação
+          </button>
         </div>
-      </footer>
+      </div>
+    </section>
+
+    <!-- Bloco 3: Ambiente & Regras práticas -->
+    <section id="regras" class="rules-section" aria-labelledby="regras-title">
+      <div class="wave-divider wave-top" aria-hidden="true">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+          <path d="M0 24C360 62 720 0 1080 34C1260 50 1380 32 1440 20V60H0V24Z" fill="#FDECE4"/>
+        </svg>
+      </div>
+
+      <div class="rules-bg">
+        <div class="container rules-grid">
+          <div class="rules-media">
+            <div class="offset-card-accent" aria-hidden="true"></div>
+            <figure class="detail-frame">
+              <img src="detalhe.jpg" alt="Toalha verde-salva, frascos de verniz coral e ocre e ramo de oliveira" class="detail-photo" data-fallback-box="detail-photo-fallback">
+              <div class="photo-fallback photo-fallback-light" id="detail-photo-fallback" hidden>
+                <span class="fallback-tag">detalhe.jpg</span>
+                <p>Guarde a imagem horizontal gerada com o nome <strong>detalhe.jpg</strong> dentro da pasta <code>estetica/</code>.</p>
+              </div>
+            </figure>
+            <div class="floating-note">
+              <span class="floating-note-dot" aria-hidden="true"></span>
+              <span>Produtos cuidados &amp; materiais esterilizados</span>
+            </div>
+          </div>
+
+          <div class="rules-content">
+            <p class="eyebrow eyebrow-coral">Simples e sem surpresas</p>
+            <h2 id="regras-title">Como funciona a sua visita</h2>
+
+            <div class="rules-cards">
+              <article class="rule-card rule-coral">
+                <span class="rule-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <rect x="3" y="5" width="18" height="16" rx="3"/>
+                    <path d="M8 3v4M16 3v4M3 10h18"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Desmarcação com 24h</h3>
+                  <p>Avisando até à véspera, liberta o horário para outra cliente e remarcamos sem custo.</p>
+                </div>
+              </article>
+
+              <article class="rule-card rule-sage">
+                <span class="rule-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Tolerância de 10 minutos</h3>
+                  <p>Após 10 min de atraso, poderá ser necessário encurtar o serviço ou reagendar.</p>
+                </div>
+              </article>
+
+              <article class="rule-card rule-saffron">
+                <span class="rule-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Estacionamento próximo</h3>
+                  <p>Rua adjacente com lugar tarifado e parque descoberto gratuito a 3 minutos a pé.</p>
+                </div>
+              </article>
+
+              <article class="rule-card rule-lavender">
+                <span class="rule-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 12a8 8 0 1 1 2.4 5.7L4 19l.9-3.1A7.9 7.9 0 0 1 4 12Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Confirmação por WhatsApp</h3>
+                  <p>Respondemos no horário de funcionamento. A marcação fica ativa após confirmação escrita.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="reschedule-box">
+              <p>Já tem marcação e precisa de alterar o dia?</p>
+              <a id="reschedule-wa" class="btn-outline-dark" href="#contactos">Precisa de remarcar?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bloco 4: Rodapé colorido suave -->
+  <footer id="contactos" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand js-brand-name">Gabinete Tília</p>
+        <p id="footer-address">Rua de Santo António, n.º 42, r/c Esq. — 2000-000 Centro, Portugal</p>
+        <p class="num">Ter–Sex: 09h30–13h00 · 14h30–19h00 &nbsp;|&nbsp; Sáb: 09h30–13h00</p>
+        <p class="footer-closed">Encerrado ao domingo e à segunda-feira</p>
+      </div>
+
+      <div class="footer-links">
+        <p>Telemóvel: <a id="footer-phone" class="num" href="tel:+351910000000">+351 910 000 000</a></p>
+        <p>E-mail: <a id="footer-email" href="mailto:marcacoes@exemplo-factor5.pt">marcacoes@exemplo-factor5.pt</a></p>
+        <p><a id="footer-wa" class="footer-wa-link" href="#contactos">Falar connosco no WhatsApp</a></p>
+      </div>
     </div>
-  </div>
 
-  <!-- Barra fixa inferior em telemóvel quando há serviços selecionados -->
-  <div class="mobile-sticky-bar" id="mobile-bar" hidden>
+    <div class="container footer-bottom">
+      <p>Conceito demonstrativo — Portefólio Factor 5</p>
+      <p>Morada, contactos e preçário fictícios.</p>
+    </div>
+  </footer>
+
+  <!-- Barra fixa em telemóvel quando há serviços selecionados -->
+  <div class="mobile-bar" id="mobile-bar" hidden>
     <div class="mobile-bar-meta">
       <span class="num" id="mobile-bar-info">0 serviços · 0 min</span>
       <strong class="num" id="mobile-bar-total">0,00 €</strong>
     </div>
-    <button type="button" class="btn-taupe btn-bar" id="open-drawer-mobile" aria-haspopup="dialog" aria-controls="booking-drawer">
-      Concluir marcação
+    <button type="button" class="btn-coral btn-sm" id="open-drawer-mobile" aria-haspopup="dialog" aria-controls="booking-drawer">
+      Concluir
     </button>
   </div>
 
-  <!-- Fundo escurecido e Gaveta Lateral de Marcação -->
+  <!-- Gaveta lateral de marcação -->
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
 
-  <aside
-    class="drawer"
-    id="booking-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="drawer-title"
-    aria-hidden="true"
-  >
+  <aside class="drawer" id="booking-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
     <div class="drawer-header">
       <div>
-        <p class="drawer-kicker">Pedido sujeito a confirmação</p>
+        <p class="drawer-eyebrow">Sem pagamento online</p>
         <h2 id="drawer-title">Pedido de marcação</h2>
       </div>
-      <button type="button" class="btn-close-drawer" id="close-drawer" aria-label="Fechar pedido de marcação">
-        Fechar
-      </button>
+      <button type="button" class="btn-close-drawer" id="close-drawer" aria-label="Fechar pedido de marcação">Fechar</button>
     </div>
 
     <div class="drawer-body">
       <section class="drawer-summary" aria-label="Serviços selecionados">
         <div class="drawer-summary-head">
           <h3>Serviços escolhidos</h3>
-          <button type="button" class="btn-link-muted" id="clear-services" hidden>Limpar</button>
+          <button type="button" class="btn-link" id="clear-services" hidden>Limpar</button>
         </div>
 
         <div id="drawer-selected-list" class="selected-list"></div>
 
-        <button type="button" class="btn-outline btn-full" id="btn-pick-services" hidden>
+        <button type="button" class="btn-soft btn-full" id="btn-pick-services" hidden>
           Escolher serviços no preçário
         </button>
       </section>
@@ -245,7 +311,7 @@
           <p class="field-hint" id="date-hint">Encerrado ao domingo e à segunda-feira.</p>
           <div class="field-error-wrap" id="err-date-wrap" hidden>
             <p class="field-error" id="err-date"></p>
-            <button type="button" class="btn-link-muted" id="btn-next-open-day">Usar próximo dia disponível</button>
+            <button type="button" class="btn-link" id="btn-next-open-day">Usar próximo dia disponível</button>
           </div>
         </div>
 
@@ -258,7 +324,7 @@
 
         <div class="field">
           <label for="booking-notes" class="field-label">Nota rápida (opcional)</label>
-          <textarea id="booking-notes" name="bookingNotes" rows="3" placeholder="Ex.: 1.ª vez, alergias, preferência de técnica ou tom desejado"></textarea>
+          <textarea id="booking-notes" name="bookingNotes" rows="3" placeholder="Ex.: 1.ª vez, alergias, preferência de técnica ou cor desejada"></textarea>
         </div>
 
         <label class="check-row" for="reminder-toggle">
@@ -286,10 +352,9 @@
         <div class="form-alert" id="form-alert" role="alert" hidden></div>
 
         <div class="preview-block">
-          <button type="button" class="btn-link-muted" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">
+          <button type="button" class="btn-link" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">
             Pré-visualizar mensagem do WhatsApp
           </button>
-
           <div class="preview-panel" id="preview-panel" hidden>
             <pre id="preview-text"></pre>
             <button type="button" class="btn-small" id="copy-preview">Copiar texto</button>
@@ -297,8 +362,8 @@
         </div>
 
         <div class="fallback-box" id="fallback-box" role="status" hidden>
-          <p>O resumo foi preparado. Se o WhatsApp não abriu automaticamente, utilize a ligação abaixo:</p>
-          <a id="fallback-wa-link" class="inline-text-link" href="#precario">Abrir WhatsApp</a>
+          <p>O resumo foi preparado. Se o WhatsApp não abriu automaticamente, toque na ligação:</p>
+          <a id="fallback-wa-link" class="inline-wa-link" href="#precario">Abrir WhatsApp</a>
         </div>
       </form>
     </div>
@@ -315,11 +380,10 @@
         </div>
       </dl>
 
-      <button type="submit" form="booking-form" class="btn-primary btn-full" id="submit-booking">
+      <button type="submit" form="booking-form" class="btn-coral btn-full" id="submit-booking">
         Enviar pedido por WhatsApp
       </button>
-
-      <p class="payment-note">Sem pagamento online. O pagamento é efetuado no gabinete após o serviço.</p>
+      <p class="payment-note">O pagamento é efetuado no gabinete após o serviço.</p>
     </div>
   </aside>
 </body>
