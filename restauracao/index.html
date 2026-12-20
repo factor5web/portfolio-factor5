@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forno &amp; Chapa — Pizzas em Forno de Pedra e Hambúrgueres</title>
+  <meta name="description" content="Ementa digital, horários de entrega e pedidos por WhatsApp da Forno &amp; Chapa. Conceito demonstrativo — Portefólio Factor 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Início">
+        <span class="brand-name js-brand-name">Forno &amp; Chapa</span>
+        <span class="brand-sub">Pizzas e hambúrgueres</span>
+      </a>
+
+      <div class="header-status" id="header-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="js-status-short">A verificar horário...</span>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#horarios">Horários</a>
+        <a href="#ementa">Ementa</a>
+        <a href="#pedido" class="nav-order">
+          Pedido (<span class="js-cart-count">0</span>)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-line" id="hero-status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-detail">A verificar horário de funcionamento...</span>
+          </div>
+
+          <h1 class="js-brand-title">Pizzas em forno de pedra e hambúrgueres feitos na chapa.</h1>
+
+          <p class="hero-lead">
+            Massa aberta à mão, hambúrgueres em pão brioche e acompanhamentos feitos na hora.
+            Peça para levantar ao balcão ou receber em casa sem passar por aplicações de terceiros.
+          </p>
+
+          <div class="hero-meta">
+            <span>Rua da Fonte, n.º 18 — Centro</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span>Entregas: 25–45 min</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#ementa" class="btn-primary">Ver ementa</a>
+            <a href="#horarios" class="btn-link">Zonas e taxas de entrega</a>
+          </div>
+        </div>
+
+        <figure class="photo-frame photo-4x3" aria-label="Espaço reservado para fotografia principal">
+          <div class="photo-placeholder">
+            <span class="photo-tag">Fotografia · 4:3</span>
+            <p>Pizza acabada de sair do forno sobre tábua de madeira, com luz natural lateral e plano ligeiramente inclinado.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="horarios" class="info-strip" aria-labelledby="horarios-heading">
+      <div class="container">
+        <h2 id="horarios-heading" class="visually-hidden">Horários e entregas ao domicílio</h2>
+
+        <div class="info-grid">
+          <div class="info-col">
+            <p class="kicker">Balcão e sala</p>
+            <p class="info-main">Terça a domingo</p>
+            <p class="info-detail">12h00–15h00 e 18h30–23h00. Encerra à segunda-feira.</p>
+          </div>
+
+          <div class="info-col">
+            <p class="kicker">Entregas ao domicílio</p>
+            <p class="info-main">12h15–14h30 · 19h00–22h30</p>
+            <p class="info-detail">Pedido mínimo de 12,00 € para entrega. Sem mínimo ao balcão.</p>
+          </div>
+
+          <div class="info-col">
+            <p class="kicker">Zonas, taxas e tempos</p>
+            <ul class="zone-list">
+              <li>
+                <span>Levantamento ao balcão</span>
+                <strong>0,00 € · 15–20 min</strong>
+              </li>
+              <li>
+                <span>Zona A (até 3 km)</span>
+                <strong>2,00 € · 25–35 min</strong>
+              </li>
+              <li>
+                <span>Zona B (3 a 6 km)</span>
+                <strong>3,50 € · 35–45 min</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ementa" class="menu-section" aria-labelledby="ementa-heading">
+      <div class="container">
+        <div class="menu-head">
+          <div>
+            <p class="kicker">Carta do dia</p>
+            <h2 id="ementa-heading">Ementa</h2>
+          </div>
+          <p class="menu-note">Preços com IVA incluído. Indique alergias ou alterações nas observações do pedido.</p>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Filtrar ementa por categoria" id="category-tabs"></div>
+
+        <div id="menu-container" class="menu-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="pedido" class="order-section" aria-labelledby="pedido-heading">
+      <div class="container">
+        <div class="order-head">
+          <p class="kicker">Encomenda direta</p>
+          <h2 id="pedido-heading">Concluir pedido</h2>
+          <p class="order-intro">
+            Revise os artigos, preencha os dados abaixo e envie o resumo já preparado por WhatsApp. O pagamento é efetuado na entrega ou ao balcão.
+          </p>
+        </div>
+
+        <div class="order-grid">
+          <form id="order-form" class="order-form" novalidate>
+            <fieldset class="form-block">
+              <legend>1. Como prefere receber o pedido?</legend>
+              <div class="choice-row">
+                <label class="choice-option" id="label-entrega">
+                  <input type="radio" name="fulfillment" value="entrega" checked>
+                  <span class="choice-text">
+                    <strong>Entrega ao domicílio</strong>
+                    <span>Mínimo 12,00 € · 25–45 min</span>
+                  </span>
+                </label>
+                <label class="choice-option" id="label-levantamento">
+                  <input type="radio" name="fulfillment" value="levantamento">
+                  <span class="choice-text">
+                    <strong>Levantamento ao balcão</strong>
+                    <span>Sem taxa · 15–20 min</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="zone-fieldset" id="delivery-zone-wrap">
+                <label for="delivery-zone" class="field-label">Zona de entrega</label>
+                <select id="delivery-zone" name="deliveryZone">
+                  <option value="zona_a">Zona A — até 3 km (2,00 € · 25–35 min)</option>
+                  <option value="zona_b">Zona B — 3 a 6 km (3,50 € · 35–45 min)</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-block">
+              <legend>2. Os seus dados</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="customer-name" class="field-label">Nome *</label>
+                  <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ex.: Inês Mendes" required>
+                  <p class="field-error" id="err-name" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="customer-phone" class="field-label">Telemóvel *</label>
+                  <input type="tel" id="customer-phone" name="customerPhone" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
+                  <p class="field-error" id="err-phone" hidden></p>
+                </div>
+              </div>
+
+              <div id="address-fields" class="address-fields">
+                <div class="field">
+                  <label for="customer-address" class="field-label">Morada *</label>
+                  <input type="text" id="customer-address" name="customerAddress" autocomplete="street-address" placeholder="Rua, número e lote">
+                  <p class="field-error" id="err-address" hidden></p>
+                </div>
+
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="customer-postal" class="field-label">Código postal *</label>
+                    <input type="text" id="customer-postal" name="customerPostal" inputmode="numeric" maxlength="8" autocomplete="postal-code" placeholder="0000-000">
+                    <p class="field-error" id="err-postal" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="customer-complement" class="field-label">Andar / campainha (opcional)</label>
+                    <input type="text" id="customer-complement" name="customerComplement" placeholder="Ex.: 2.º Esq.">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="order-notes" class="field-label">Observações (opcional)</label>
+                <textarea id="order-notes" name="orderNotes" rows="3" placeholder="Ex.: sem cebola no hambúrguer, bebida cola, pão de alho bem tostado"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-block">
+              <legend>3. Método de pagamento</legend>
+              <div class="payment-row">
+                <label class="choice-option">
+                  <input type="radio" name="payment" value="MB WAY" checked>
+                  <span class="choice-text">
+                    <strong>MB WAY</strong>
+                    <span>Indicamos o número na resposta</span>
+                  </span>
+                </label>
+
+                <label class="choice-option">
+                  <input type="radio" name="payment" value="Multibanco">
+                  <span class="choice-text">
+                    <strong id="payment-card-label">Multibanco na entrega</strong>
+                    <span>Terminal portátil</span>
+                  </span>
+                </label>
+
+                <label class="choice-option">
+                  <input type="radio" name="payment" value="Dinheiro">
+                  <span class="choice-text">
+                    <strong>Dinheiro</strong>
+                    <span>No momento da entrega ou levantamento</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="field change-field" id="change-wrap" hidden>
+                <label for="cash-change" class="field-label">Precisa de troco para... (opcional)</label>
+                <input type="text" id="cash-change" name="cashChange" placeholder="Ex.: 20 € ou 50 €">
+              </div>
+            </fieldset>
+
+            <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn-primary btn-submit" id="submit-order">
+                Concluir pedido por WhatsApp
+              </button>
+              <button type="button" class="btn-outline" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">
+                Pré-visualizar mensagem
+              </button>
+            </div>
+
+            <div class="order-success" id="order-success" role="status" hidden>
+              <p>O resumo foi preparado para envio no WhatsApp. Se não abriu automaticamente, utilize a ligação abaixo:</p>
+              <a id="fallback-wa-link" class="btn-link" href="#pedido">Abrir WhatsApp novamente</a>
+            </div>
+
+            <div class="preview-panel" id="preview-panel" hidden>
+              <pre id="preview-text"></pre>
+              <button type="button" class="btn-small" id="copy-preview">Copiar texto</button>
+            </div>
+          </form>
+
+          <aside class="order-summary" aria-label="Resumo do pedido">
+            <div class="summary-head">
+              <h3>O seu pedido</h3>
+              <button type="button" class="btn-text" id="clear-cart" hidden>Limpar</button>
+            </div>
+
+            <div id="cart-items" class="cart-items"></div>
+
+            <dl class="summary-totals">
+              <div>
+                <dt>Subtotal</dt>
+                <dd id="summary-subtotal">0,00 €</dd>
+              </div>
+              <div>
+                <dt id="summary-fee-label">Entrega (Zona A)</dt>
+                <dd id="summary-fee">2,00 €</dd>
+              </div>
+              <div class="summary-eta-row">
+                <dt>Tempo estimado</dt>
+                <dd id="summary-eta">25–35 min</dd>
+              </div>
+              <div class="summary-grand-row">
+                <dt>Total</dt>
+                <dd id="summary-total">0,00 €</dd>
+              </div>
+            </dl>
+
+            <p class="min-order-note" id="min-order-note" hidden></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand js-brand-name">Forno &amp; Chapa</p>
+        <p class="footer-line" id="footer-address">Rua da Fonte, n.º 18 — Centro, Portugal</p>
+        <p class="footer-line">Terça a domingo: 12h00–15h00 e 18h30–23h00 · Encerra à segunda-feira</p>
+      </div>
+
+      <div class="footer-contacts">
+        <p class="footer-line">Telemóvel: <a id="footer-phone" href="tel:+351910000000">+351 910 000 000</a></p>
+        <p class="footer-line">E-mail: <a id="footer-email" href="mailto:pedidos@exemplo-factor5.pt">pedidos@exemplo-factor5.pt</a></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Conceito demonstrativo — Portefólio Factor 5</p>
+      <p>Morada, contactos e ementa fictícios.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" id="mobile-bar" hidden>
+    <div class="mobile-bar-meta">
+      <span id="mobile-bar-count">0 artigos</span>
+      <strong id="mobile-bar-total">0,00 €</strong>
+    </div>
+    <a href="#pedido" class="btn-primary btn-bar">Ver pedido</a>
+  </div>
+</body>
+</html>
