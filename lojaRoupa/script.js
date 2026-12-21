@@ -7,16 +7,45 @@
   const CONFIG = {
     pastaImagens: "images_webp/",
     whatsappNumero: "351900000000", // formato internacional sem "+" nem espaços
-    webhookUrl: "",                 // opcional: URL do Google Apps Script Web App para registar pedidos/stock
+    webhookUrl: "",                 // opcional: URL do Google Apps Script Web App
     portesValor: 4.9,
     portesGratisAPartir: 120,
     chaveStorage: "urdume_selecao_v1",
   };
 
   /* -----------------------------------------------------------
-   * 2. CATEGORIAS (sem "Vestido" nem "Cardigã" até existirem fotos)
-   *    Para voltar a adicionar no futuro, basta incluir a categoria
-   *    nesta lista e acrescentar os artigos respetivos em CATALOGO.
+   * 2. AMBIENTE (Hero switcher) E FAMÍLIAS DE COR
+   * ----------------------------------------------------------- */
+  const HERO_SLIDES = [
+    {
+      imagem: "ambiente/loja-01.webp",
+      alt: "Charriot com peças neutras no espaço Urdume em Guimarães",
+      legenda: "Espaço Urdume · Seleção da estação",
+    },
+    {
+      imagem: "ambiente/loja-03.webp",
+      alt: "Interior luminoso e arara de seleção sazonal",
+      legenda: "Interior · Curadoria outono/inverno",
+    },
+    {
+      imagem: "ambiente/loja-04.webp",
+      alt: "Paleta de sobretudos e malhas em tons neutros",
+      legenda: "Paleta · Lã, algodão e tons sóbrios",
+    },
+  ];
+
+  const CORES_FILTRO = [
+    { id: "beringela", label: "Beringela", hex: "#47272e" },
+    { id: "oliva", label: "Oliva", hex: "#4e5347" },
+    { id: "cacau", label: "Cacau", hex: "#5a4a3f" },
+    { id: "taupe", label: "Taupe & Cinza", hex: "#8a857b" },
+    { id: "aveia", label: "Aveia & Claros", hex: "#e2d8c8" },
+  ];
+
+  const LABEL_COR = Object.fromEntries(CORES_FILTRO.map((c) => [c.id, c]));
+
+  /* -----------------------------------------------------------
+   * 3. CATEGORIAS
    * ----------------------------------------------------------- */
   const CATEGORIAS = [
     { id: "todos", label: "Todos" },
@@ -34,14 +63,12 @@
   const LABEL_CATEGORIA = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c.label]));
 
   /* -----------------------------------------------------------
-   * 3. CATÁLOGO (40 fotografias mapeadas a partir de images_webp/)
-   *    Cores e descrições baseadas nas miniaturas; ajusta preços,
-   *    composições e quantidades de stock conforme o inventário real.
+   * 4. CATÁLOGO (40 fotografias mapeadas a partir de images_webp/)
    * ----------------------------------------------------------- */
   const CATALOGO = [
-    // --- Gabardinas (sobretudo-03, 05 e 06 <- antigos 3, 5 e 8) ---
+    // --- Gabardinas ---
     {
-      id: "URD-001", nome: "Gabardina Clássica Taupe", categoria: "gabardina",
+      id: "URD-001", nome: "Gabardina Clássica Taupe", categoria: "gabardina", corGrupo: "taupe",
       imagem: "sobretudo-03.webp", cor: "#8a857b", corNome: "Taupe pedra", preco: 148,
       etiqueta: "Destaque", corte: "Corte direito com cinto ajustável",
       composicao: "65% algodão, 35% poliéster repelente à água", cuidados: "Limpeza a seco recomendada",
@@ -49,7 +76,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-002", nome: "Gabardina Longa Areia", categoria: "gabardina",
+      id: "URD-002", nome: "Gabardina Longa Areia", categoria: "gabardina", corGrupo: "aveia",
       imagem: "sobretudo-05.webp", cor: "#cfc4b0", corNome: "Bege areia", preco: 152,
       etiqueta: "", corte: "Ligeiramente ampla",
       composicao: "68% algodão orgânico, 32% poliamida", cuidados: "Limpeza a seco recomendada",
@@ -57,7 +84,7 @@
       stock: { XS: 1, S: 3, M: 2, L: 2, XL: 0 }
     },
     {
-      id: "URD-003", nome: "Gabardina Cruzada Camel", categoria: "gabardina",
+      id: "URD-003", nome: "Gabardina Cruzada Camel", categoria: "gabardina", corGrupo: "aveia",
       imagem: "sobretudo-06.webp", cor: "#c2b399", corNome: "Camel suave", preco: 156,
       etiqueta: "Novidade", corte: "Fluido com cinto na cintura",
       composicao: "70% algodão, 30% poliéster técnico", cuidados: "Limpeza a seco recomendada",
@@ -65,9 +92,9 @@
       stock: { XS: 0, S: 2, M: 3, L: 2, XL: 1 }
     },
 
-    // --- Casacos de lã / Sobretudos (sobretudo-01, 02, 04 e 07 <- antigos 1, 2, 4 e 9) ---
+    // --- Casacos de lã / Sobretudos ---
     {
-      id: "URD-004", nome: "Sobretudo de Lã Café", categoria: "casaco-la",
+      id: "URD-004", nome: "Sobretudo de Lã Café", categoria: "casaco-la", corGrupo: "beringela",
       imagem: "sobretudo-01.webp", cor: "#463336", corNome: "Café beringela", preco: 185,
       etiqueta: "", corte: "Estruturado de ombro limpo",
       composicao: "70% lã virgem, 30% poliamida", cuidados: "Limpeza a seco",
@@ -75,7 +102,7 @@
       stock: { XS: 1, S: 2, M: 2, L: 1, XL: 1 }
     },
     {
-      id: "URD-005", nome: "Sobretudo de Lã Beringela", categoria: "casaco-la",
+      id: "URD-005", nome: "Sobretudo de Lã Beringela", categoria: "casaco-la", corGrupo: "beringela",
       imagem: "sobretudo-02.webp", cor: "#47272e", corNome: "Beringela profundo", preco: 189,
       etiqueta: "Destaque", corte: "Direito de trespasse simples",
       composicao: "75% lã, 25% poliamida reciclada", cuidados: "Limpeza a seco",
@@ -83,7 +110,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-006", nome: "Sobretudo de Lã Oliva", categoria: "casaco-la",
+      id: "URD-006", nome: "Sobretudo de Lã Oliva", categoria: "casaco-la", corGrupo: "oliva",
       imagem: "sobretudo-04.webp", cor: "#42403a", corNome: "Oliva escuro", preco: 179,
       etiqueta: "", corte: "Direito",
       composicao: "65% lã, 35% poliéster", cuidados: "Limpeza a seco",
@@ -91,7 +118,7 @@
       stock: { XS: 0, S: 2, M: 2, L: 2, XL: 1 }
     },
     {
-      id: "URD-007", nome: "Sobretudo de Lã Cacau", categoria: "casaco-la",
+      id: "URD-007", nome: "Sobretudo de Lã Cacau", categoria: "casaco-la", corGrupo: "cacau",
       imagem: "sobretudo-07.webp", cor: "#5a5048", corNome: "Cacau taupe", preco: 182,
       etiqueta: "", corte: "Descontraído",
       composicao: "70% lã, 30% poliamida", cuidados: "Limpeza a seco",
@@ -99,9 +126,9 @@
       stock: { XS: 1, S: 2, M: 2, L: 1, XL: 0 }
     },
 
-    // --- Casacos curtos (casaco-01 e casaco-02) ---
+    // --- Casacos curtos ---
     {
-      id: "URD-008", nome: "Casaco Curto com Cinto", categoria: "casaco-curto",
+      id: "URD-008", nome: "Casaco Curto com Cinto", categoria: "casaco-curto", corGrupo: "oliva",
       imagem: "casaco-01.webp", cor: "#787266", corNome: "Verde-taupe", preco: 118,
       etiqueta: "Novidade", corte: "Cintura marcada",
       composicao: "62% algodão, 38% nylon", cuidados: "Lavar a frio ou limpeza a seco",
@@ -109,7 +136,7 @@
       stock: { XS: 1, S: 3, M: 2, L: 2, XL: 1 }
     },
     {
-      id: "URD-009", nome: "Casaco Estruturado Antracite", categoria: "casaco-curto",
+      id: "URD-009", nome: "Casaco Estruturado Antracite", categoria: "casaco-curto", corGrupo: "taupe",
       imagem: "casaco-02.webp", cor: "#484846", corNome: "Cinzento antracite", preco: 124,
       etiqueta: "", corte: "Boxy estruturado",
       composicao: "58% lã, 42% poliéster", cuidados: "Limpeza a seco",
@@ -117,9 +144,9 @@
       stock: { XS: 1, S: 2, M: 3, L: 1, XL: 1 }
     },
 
-    // --- Camisolas (camisola-01 a camisola-09) ---
+    // --- Camisolas ---
     {
-      id: "URD-010", nome: "Camisola Malha Fina Noite", categoria: "camisola",
+      id: "URD-010", nome: "Camisola Malha Fina Noite", categoria: "camisola", corGrupo: "azul",
       imagem: "camisola-01.webp", cor: "#25303c", corNome: "Azul-noite", preco: 64,
       etiqueta: "", corte: "Regular",
       composicao: "80% lã merino, 20% poliamida", cuidados: "Lavar à mão em água fria",
@@ -127,7 +154,7 @@
       stock: { XS: 2, S: 3, M: 4, L: 2, XL: 1 }
     },
     {
-      id: "URD-011", nome: "Camisola Expresso", categoria: "camisola",
+      id: "URD-011", nome: "Camisola Expresso", categoria: "camisola", corGrupo: "cacau",
       imagem: "camisola-02.webp", cor: "#3a2e2c", corNome: "Castanho expresso", preco: 68,
       etiqueta: "", corte: "Regular",
       composicao: "100% lã merino extrafina", cuidados: "Lavar à mão, secar na horizontal",
@@ -135,7 +162,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-012", nome: "Camisola Aveia", categoria: "camisola",
+      id: "URD-012", nome: "Camisola Aveia", categoria: "camisola", corGrupo: "aveia",
       imagem: "camisola-03.webp", cor: "#e2d8c8", corNome: "Bege aveia", preco: 66,
       etiqueta: "Destaque", corte: "Ligeiramente ampla",
       composicao: "70% algodão, 30% lã", cuidados: "Programa delicado a 30 °C",
@@ -143,7 +170,7 @@
       stock: { XS: 2, S: 3, M: 3, L: 2, XL: 0 }
     },
     {
-      id: "URD-013", nome: "Camisola Canelada Marfim", categoria: "camisola",
+      id: "URD-013", nome: "Camisola Canelada Marfim", categoria: "camisola", corGrupo: "aveia",
       imagem: "camisola-04.webp", cor: "#ede6da", corNome: "Marfim cru", preco: 69,
       etiqueta: "", corte: "Regular",
       composicao: "60% algodão orgânico, 40% lã", cuidados: "Lavar a frio",
@@ -151,7 +178,7 @@
       stock: { XS: 1, S: 3, M: 2, L: 2, XL: 1 }
     },
     {
-      id: "URD-014", nome: "Camisola Pedra", categoria: "camisola",
+      id: "URD-014", nome: "Camisola Pedra", categoria: "camisola", corGrupo: "taupe",
       imagem: "camisola-05.webp", cor: "#85756b", corNome: "Pedra taupe", preco: 65,
       etiqueta: "", corte: "Regular",
       composicao: "80% lã, 20% nylon", cuidados: "Lavar à mão",
@@ -159,7 +186,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 3, XL: 1 }
     },
     {
-      id: "URD-015", nome: "Camisola Caxemira Rosada", categoria: "camisola",
+      id: "URD-015", nome: "Camisola Caxemira Rosada", categoria: "camisola", corGrupo: "taupe",
       imagem: "camisola-06.webp", cor: "#9a817c", corNome: "Taupe rosado", preco: 78,
       etiqueta: "", corte: "Regular suave",
       composicao: "85% lã merino, 15% caxemira", cuidados: "Lavar à mão em água fria",
@@ -167,7 +194,7 @@
       stock: { XS: 1, S: 2, M: 2, L: 1, XL: 0 }
     },
     {
-      id: "URD-016", nome: "Camisola Camel Claro", categoria: "camisola",
+      id: "URD-016", nome: "Camisola Camel Claro", categoria: "camisola", corGrupo: "aveia",
       imagem: "camisola-07.webp", cor: "#c1b19e", corNome: "Camel claro", preco: 66,
       etiqueta: "", corte: "Regular",
       composicao: "75% lã merino, 25% poliamida", cuidados: "Lavar à mão",
@@ -175,7 +202,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-017", nome: "Camisola Malha Vinho", categoria: "camisola",
+      id: "URD-017", nome: "Camisola Malha Vinho", categoria: "camisola", corGrupo: "beringela",
       imagem: "camisola-08.webp", cor: "#4f2c36", corNome: "Bordô vinho", preco: 69,
       etiqueta: "", corte: "Regular",
       composicao: "80% lã, 20% poliamida", cuidados: "Lavar à mão",
@@ -183,7 +210,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-018", nome: "Camisola Beringela", categoria: "camisola",
+      id: "URD-018", nome: "Camisola Beringela", categoria: "camisola", corGrupo: "beringela",
       imagem: "camisola-09.webp", cor: "#3b242c", corNome: "Beringela escuro", preco: 72,
       etiqueta: "Novidade", corte: "Regular",
       composicao: "100% lã merino", cuidados: "Lavar à mão, secar na horizontal",
@@ -191,9 +218,9 @@
       stock: { XS: 1, S: 3, M: 3, L: 2, XL: 1 }
     },
 
-    // --- Camisas (camisa-01 a camisa-09) ---
+    // --- Camisas ---
     {
-      id: "URD-019", nome: "Camisa Popelina Antracite", categoria: "camisa",
+      id: "URD-019", nome: "Camisa Popelina Antracite", categoria: "camisa", corGrupo: "taupe",
       imagem: "camisa-01.webp", cor: "#373a3d", corNome: "Antracite", preco: 54,
       etiqueta: "", corte: "Direito",
       composicao: "100% algodão popelina", cuidados: "Lavar a 30 °C",
@@ -201,7 +228,7 @@
       stock: { XS: 2, S: 3, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-020", nome: "Camisa Algodão Cru", categoria: "camisa",
+      id: "URD-020", nome: "Camisa Algodão Cru", categoria: "camisa", corGrupo: "aveia",
       imagem: "camisa-02.webp", cor: "#e7e1d6", corNome: "Cru natural", preco: 52,
       etiqueta: "", corte: "Fluido",
       composicao: "100% algodão orgânico", cuidados: "Lavar a 30 °C",
@@ -209,7 +236,7 @@
       stock: { XS: 2, S: 3, M: 4, L: 2, XL: 1 }
     },
     {
-      id: "URD-021", nome: "Camisa Oxford Pedra Clara", categoria: "camisa",
+      id: "URD-021", nome: "Camisa Oxford Pedra Clara", categoria: "camisa", corGrupo: "aveia",
       imagem: "camisa-03.webp", cor: "#dedcd6", corNome: "Branco gelo", preco: 54,
       etiqueta: "", corte: "Regular",
       composicao: "100% algodão oxford", cuidados: "Lavar a 30 °C",
@@ -217,7 +244,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-022", nome: "Camisa Branca Essencial", categoria: "camisa",
+      id: "URD-022", nome: "Camisa Branca Essencial", categoria: "camisa", corGrupo: "aveia",
       imagem: "camisa-04.webp", cor: "#f1eee8", corNome: "Branco suave", preco: 49,
       etiqueta: "Destaque", corte: "Regular clássico",
       composicao: "100% algodão popelina", cuidados: "Lavar a 30 °C",
@@ -225,7 +252,7 @@
       stock: { XS: 2, S: 4, M: 4, L: 3, XL: 2 }
     },
     {
-      id: "URD-023", nome: "Camisa Sálvia", categoria: "camisa",
+      id: "URD-023", nome: "Camisa Sálvia", categoria: "camisa", corGrupo: "oliva",
       imagem: "camisa-05.webp", cor: "#6f7265", corNome: "Verde sálvia", preco: 56,
       etiqueta: "", corte: "Ligeiramente ampla",
       composicao: "55% algodão, 45% liocel", cuidados: "Lavar a frio",
@@ -233,7 +260,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 0 }
     },
     {
-      id: "URD-024", nome: "Camisa Ardósia", categoria: "camisa",
+      id: "URD-024", nome: "Camisa Ardósia", categoria: "camisa", corGrupo: "azul",
       imagem: "camisa-06.webp", cor: "#3a4149", corNome: "Azul ardósia", preco: 56,
       etiqueta: "", corte: "Regular",
       composicao: "100% algodão", cuidados: "Lavar a 30 °C",
@@ -241,7 +268,7 @@
       stock: { XS: 1, S: 2, M: 2, L: 2, XL: 1 }
     },
     {
-      id: "URD-025", nome: "Camisa Azul Celeste", categoria: "camisa",
+      id: "URD-025", nome: "Camisa Azul Celeste", categoria: "camisa", corGrupo: "azul",
       imagem: "camisa-07.webp", cor: "#a6bfd1", corNome: "Azul celeste", preco: 52,
       etiqueta: "", corte: "Direito",
       composicao: "100% algodão popelina", cuidados: "Lavar a 30 °C",
@@ -249,7 +276,7 @@
       stock: { XS: 1, S: 3, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-026", nome: "Camisa Taupe", categoria: "camisa",
+      id: "URD-026", nome: "Camisa Taupe", categoria: "camisa", corGrupo: "cacau",
       imagem: "camisa-08.webp", cor: "#7e6f63", corNome: "Taupe quente", preco: 56,
       etiqueta: "", corte: "Fluido",
       composicao: "60% algodão, 40% viscose", cuidados: "Lavar a frio",
@@ -257,7 +284,7 @@
       stock: { XS: 1, S: 2, M: 2, L: 2, XL: 1 }
     },
     {
-      id: "URD-027", nome: "Camisa Ameixa", categoria: "camisa",
+      id: "URD-027", nome: "Camisa Ameixa", categoria: "camisa", corGrupo: "beringela",
       imagem: "camisa-09.webp", cor: "#4b333a", corNome: "Ameixa escura", preco: 58,
       etiqueta: "Novidade", corte: "Regular",
       composicao: "100% algodão acetinado", cuidados: "Lavar a 30 °C",
@@ -265,9 +292,9 @@
       stock: { XS: 1, S: 2, M: 3, L: 1, XL: 1 }
     },
 
-    // --- Calças (calcas-01 a calcas-03) ---
+    // --- Calças ---
     {
-      id: "URD-028", nome: "Calças de Perna Reta Carvão", categoria: "calcas",
+      id: "URD-028", nome: "Calças de Perna Reta Carvão", categoria: "calcas", corGrupo: "taupe",
       imagem: "calcas-01.webp", cor: "#2f3235", corNome: "Cinzento carvão", preco: 74,
       etiqueta: "", corte: "Cintura média-alta, perna reta",
       composicao: "98% algodão sarja, 2% elastano", cuidados: "Lavar a 30 °C do avesso",
@@ -275,7 +302,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
     {
-      id: "URD-029", nome: "Calças Alfaiataria Noite", categoria: "calcas",
+      id: "URD-029", nome: "Calças Alfaiataria Noite", categoria: "calcas", corGrupo: "azul",
       imagem: "calcas-02.webp", cor: "#262930", corNome: "Azul-noite escuro", preco: 79,
       etiqueta: "", corte: "Direito de vinco leve",
       composicao: "64% poliéster reciclado, 33% viscose, 3% elastano", cuidados: "Lavar a frio",
@@ -283,7 +310,7 @@
       stock: { XS: 1, S: 2, M: 2, L: 2, XL: 1 }
     },
     {
-      id: "URD-030", nome: "Calças de Ganga Índigo", categoria: "calcas",
+      id: "URD-030", nome: "Calças de Ganga Índigo", categoria: "calcas", corGrupo: "azul",
       imagem: "calcas-03.webp", cor: "#314c6e", corNome: "Índigo médio", preco: 72,
       etiqueta: "Destaque", corte: "Perna reta clássica",
       composicao: "99% algodão, 1% elastano", cuidados: "Lavar a frio do avesso",
@@ -291,9 +318,9 @@
       stock: { XS: 1, S: 3, M: 3, L: 2, XL: 1 }
     },
 
-    // --- Saias plissadas (saia-01 a saia-03) ---
+    // --- Saias plissadas ---
     {
-      id: "URD-031", nome: "Saia Plissada Grafite", categoria: "saia",
+      id: "URD-031", nome: "Saia Plissada Grafite", categoria: "saia", corGrupo: "taupe",
       imagem: "saia-01.webp", cor: "#454346", corNome: "Grafite", preco: 68,
       etiqueta: "", corte: "Midi plissada, cintura elástica oculta",
       composicao: "65% poliéster reciclado, 35% viscose", cuidados: "Lavar a frio, não passar as pregas",
@@ -301,7 +328,7 @@
       stock: { XS: 1, S: 2, M: 3, L: 1, XL: 0 }
     },
     {
-      id: "URD-032", nome: "Saia Plissada Taupe", categoria: "saia",
+      id: "URD-032", nome: "Saia Plissada Taupe", categoria: "saia", corGrupo: "taupe",
       imagem: "saia-02.webp", cor: "#6e5d58", corNome: "Taupe castanho", preco: 68,
       etiqueta: "", corte: "Midi plissada",
       composicao: "65% poliéster reciclado, 35% viscose", cuidados: "Lavar a frio",
@@ -309,7 +336,7 @@
       stock: { XS: 1, S: 2, M: 2, L: 2, XL: 0 }
     },
     {
-      id: "URD-033", nome: "Saia Plissada Marinho", categoria: "saia",
+      id: "URD-033", nome: "Saia Plissada Marinho", categoria: "saia", corGrupo: "azul",
       imagem: "saia-03.webp", cor: "#29313d", corNome: "Azul-marinho", preco: 68,
       etiqueta: "Novidade", corte: "Midi plissada",
       composicao: "65% poliéster reciclado, 35% viscose", cuidados: "Lavar a frio",
@@ -317,9 +344,9 @@
       stock: { XS: 1, S: 2, M: 3, L: 2, XL: 1 }
     },
 
-    // --- Cachecóis (cachecol-01 a cachecol-04 <- corrigidos de cascol) ---
+    // --- Cachecóis ---
     {
-      id: "URD-034", nome: "Cachecol Ameixa", categoria: "cachecol",
+      id: "URD-034", nome: "Cachecol Ameixa", categoria: "cachecol", corGrupo: "beringela",
       imagem: "cachecol-01.webp", cor: "#4e3c42", corNome: "Ameixa escuro", preco: 38,
       etiqueta: "", corte: "35 × 190 cm com franjas",
       composicao: "80% lã, 20% poliamida", cuidados: "Lavar à mão",
@@ -327,7 +354,7 @@
       stock: { "Único": 5 }
     },
     {
-      id: "URD-035", nome: "Cachecol Malva", categoria: "cachecol",
+      id: "URD-035", nome: "Cachecol Malva", categoria: "cachecol", corGrupo: "taupe",
       imagem: "cachecol-02.webp", cor: "#8e6f72", corNome: "Malva taupe", preco: 38,
       etiqueta: "", corte: "35 × 190 cm com franjas",
       composicao: "80% lã, 20% poliamida", cuidados: "Lavar à mão",
@@ -335,7 +362,7 @@
       stock: { "Único": 4 }
     },
     {
-      id: "URD-036", nome: "Cachecol Beringela", categoria: "cachecol",
+      id: "URD-036", nome: "Cachecol Beringela", categoria: "cachecol", corGrupo: "beringela",
       imagem: "cachecol-03.webp", cor: "#4b2e37", corNome: "Beringela", preco: 42,
       etiqueta: "Destaque", corte: "40 × 200 cm",
       composicao: "100% lã cardada", cuidados: "Lavar à mão",
@@ -343,7 +370,7 @@
       stock: { "Único": 6 }
     },
     {
-      id: "URD-037", nome: "Cachecol Vinho", categoria: "cachecol",
+      id: "URD-037", nome: "Cachecol Vinho", categoria: "cachecol", corGrupo: "beringela",
       imagem: "cachecol-04.webp", cor: "#5d3039", corNome: "Vinho bordô", preco: 39,
       etiqueta: "", corte: "35 × 190 cm",
       composicao: "80% lã, 20% poliamida", cuidados: "Lavar à mão",
@@ -351,9 +378,9 @@
       stock: { "Único": 3 }
     },
 
-    // --- Cintos (cinto-01 a cinto-03) ---
+    // --- Cintos ---
     {
-      id: "URD-038", nome: "Cinto em Pele Expresso", categoria: "cinto",
+      id: "URD-038", nome: "Cinto em Pele Expresso", categoria: "cinto", corGrupo: "cacau",
       imagem: "cinto-01.webp", cor: "#3a2a24", corNome: "Castanho expresso", preco: 34,
       etiqueta: "", corte: "Largura 3 cm, fivela mate",
       composicao: "100% pele bovina", cuidados: "Limpar com pano seco",
@@ -361,7 +388,7 @@
       stock: { S: 2, M: 3, L: 2 }
     },
     {
-      id: "URD-039", nome: "Cinto em Pele Bordô", categoria: "cinto",
+      id: "URD-039", nome: "Cinto em Pele Bordô", categoria: "cinto", corGrupo: "beringela",
       imagem: "cinto-02.webp", cor: "#4f262a", corNome: "Bordô escuro", preco: 36,
       etiqueta: "", corte: "Largura 2,8 cm, fivela clássica",
       composicao: "100% pele bovina", cuidados: "Limpar com pano seco",
@@ -369,7 +396,7 @@
       stock: { S: 2, M: 2, L: 1 }
     },
     {
-      id: "URD-040", nome: "Cinto em Pele Chocolate", categoria: "cinto",
+      id: "URD-040", nome: "Cinto em Pele Chocolate", categoria: "cinto", corGrupo: "cacau",
       imagem: "cinto-03.webp", cor: "#2c2320", corNome: "Chocolate escuro", preco: 34,
       etiqueta: "", corte: "Largura 3 cm",
       composicao: "100% pele bovina", cuidados: "Limpar com pano seco",
@@ -379,12 +406,14 @@
   ];
 
   /* -----------------------------------------------------------
-   * 4. ESTADO E UTILITÁRIOS
+   * 5. ESTADO E UTILITÁRIOS
    * ----------------------------------------------------------- */
   const estado = {
     categoria: "todos",
+    cor: "todos",
     tamanho: "todos",
     ordenacao: "padrao",
+    heroSlide: 0,
     filtrados: [...CATALOGO],
     detalheIndex: -1,
     tamanhoDetalhe: "",
@@ -444,7 +473,56 @@
   }
 
   /* -----------------------------------------------------------
-   * 5. RENDERIZAÇÃO DO CATÁLOGO E FILTROS
+   * 6. HERO: SLIDES DE AMBIENTE E FILTRO RÁPIDO DE COR
+   * ----------------------------------------------------------- */
+  function trocarHeroSlide(idx) {
+    const slide = HERO_SLIDES[idx];
+    if (!slide || idx === estado.heroSlide) return;
+    estado.heroSlide = idx;
+
+    const img = $("#heroImg");
+    img.classList.add("is-switching");
+    setTimeout(() => {
+      img.src = caminhoImg(slide.imagem);
+      img.alt = slide.alt;
+      $("#heroLegenda").textContent = slide.legenda;
+      img.classList.remove("is-switching");
+    }, 120);
+
+    document.querySelectorAll("[data-hero-slide]").forEach((btn) => {
+      const ativo = Number(btn.dataset.heroSlide) === idx;
+      btn.classList.toggle("is-active", ativo);
+      btn.setAttribute("aria-pressed", String(ativo));
+    });
+  }
+
+  function renderPaletaHero() {
+    const contentor = $("#heroPalette");
+    contentor.innerHTML = CORES_FILTRO.map((cor) => {
+      const ativo = estado.cor === cor.id;
+      return `<button type="button" class="swatch-filter-btn${ativo ? " is-active" : ""}" data-cor-filtro="${esc(cor.id)}" style="background-color:${esc(cor.hex)}" title="Filtrar por ${esc(cor.label)}" aria-label="Filtrar catálogo por ${esc(cor.label)}" aria-pressed="${ativo}"></button>`;
+    }).join("");
+  }
+
+  function renderPillCorAtiva() {
+    const pill = $("#filtroCorAtivo");
+    if (estado.cor === "todos" || !LABEL_COR[estado.cor]) {
+      pill.hidden = true;
+      pill.innerHTML = "";
+      return;
+    }
+    const info = LABEL_COR[estado.cor];
+    pill.hidden = false;
+    pill.innerHTML = `<i style="background-color:${esc(info.hex)}" aria-hidden="true"></i><span>Tom: ${esc(info.label)}</span><button type="button" id="btnRemoverCor" aria-label="Remover filtro de cor">×</button>`;
+    $("#btnRemoverCor").addEventListener("click", () => {
+      estado.cor = "todos";
+      renderPaletaHero();
+      aplicarFiltros();
+    });
+  }
+
+  /* -----------------------------------------------------------
+   * 7. RENDERIZAÇÃO DO CATÁLOGO E FILTROS
    * ----------------------------------------------------------- */
   function renderFiltrosCategoria() {
     const contentor = $("#filtrosCategoria");
@@ -457,8 +535,9 @@
   function aplicarFiltros() {
     let lista = CATALOGO.filter((p) => {
       const bateCat = estado.categoria === "todos" || p.categoria === estado.categoria;
+      const bateCor = estado.cor === "todos" || p.corGrupo === estado.cor;
       const bateTam = estado.tamanho === "todos" || (p.stock[estado.tamanho] || 0) > 0;
-      return bateCat && bateTam;
+      return bateCat && bateCor && bateTam;
     });
 
     if (estado.ordenacao === "preco-asc") {
@@ -470,6 +549,7 @@
     }
 
     estado.filtrados = lista;
+    renderPillCorAtiva();
     renderCatalogo();
   }
 
@@ -515,7 +595,6 @@
         </article>`;
     }).join("");
 
-    // Trata eventuais caminhos em falta de forma limpa
     grelha.querySelectorAll("img").forEach((img) => {
       img.addEventListener("error", () => {
         img.parentElement?.classList.add("is-missing");
@@ -524,7 +603,7 @@
   }
 
   /* -----------------------------------------------------------
-   * 6. OVERLAYS, MODAL DE DETALHE E GUIA DE TAMANHOS
+   * 8. OVERLAYS, MODAL DE DETALHE E GUIA DE TAMANHOS
    * ----------------------------------------------------------- */
   function atualizarBackdrop() {
     const aberto =
@@ -611,7 +690,7 @@
   }
 
   /* -----------------------------------------------------------
-   * 7. GAVETA DE SELEÇÃO, CÁLCULO DE PORTES E WHATSAPP
+   * 9. GAVETA DE SELEÇÃO, PORTES E WHATSAPP
    * ----------------------------------------------------------- */
   function abrirGaveta() {
     $("#modalDetalhe").hidden = true;
@@ -728,7 +807,6 @@
   async function enviarWebhookSeConfigurado(payload) {
     if (!CONFIG.webhookUrl) return;
     try {
-      // text/plain evita preflight CORS no Google Apps Script Web App
       await fetch(CONFIG.webhookUrl, {
         method: "POST",
         mode: "no-cors",
@@ -820,9 +898,31 @@
   }
 
   /* -----------------------------------------------------------
-   * 8. EVENTOS E INICIALIZAÇÃO
+   * 10. EVENTOS E INICIALIZAÇÃO
    * ----------------------------------------------------------- */
   function ligarEventos() {
+    $("#heroSlideDots").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-hero-slide]");
+      if (!btn) return;
+      trocarHeroSlide(Number(btn.dataset.heroSlide));
+    });
+
+    $("#heroPalette").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cor-filtro]");
+      if (!btn) return;
+      const corId = btn.dataset.corFiltro;
+      estado.cor = estado.cor === corId ? "todos" : corId;
+      if (estado.cor !== "todos") {
+        estado.categoria = "todos";
+        renderFiltrosCategoria();
+      }
+      renderPaletaHero();
+      aplicarFiltros();
+      if (estado.cor !== "todos") {
+        $("#catalogo").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
     $("#filtrosCategoria").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-categoria]");
       if (!btn) return;
@@ -843,10 +943,12 @@
 
     const repor = () => {
       estado.categoria = "todos";
+      estado.cor = "todos";
       estado.tamanho = "todos";
       estado.ordenacao = "padrao";
       $("#filtroTamanho").value = "todos";
       $("#ordenacao").value = "padrao";
+      renderPaletaHero();
       renderFiltrosCategoria();
       aplicarFiltros();
     };
@@ -949,6 +1051,7 @@
     });
   }
 
+  renderPaletaHero();
   renderFiltrosCategoria();
   aplicarFiltros();
   atualizarContador();
