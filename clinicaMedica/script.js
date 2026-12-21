@@ -147,7 +147,8 @@ const CLINIC = {
 
 /*
  * Ligação futura a Google Sheets / Apps Script (automação Factor 5).
- * Permanece desativada (enabled: false) para não gerar pedidos de rede falhados em demonstração.
+ * Permanece desativada (enabled: false) para não gerar pedidos de rede em demonstração.
+ * Nota RGPD: o campo livre "observacoes" não é enviado para o registo em folha.
  *
  * Exemplo de recetor no Google Apps Script (Web App):
  *   function doPost(e) {
@@ -173,30 +174,20 @@ const CLINIC = {
  */
 const SHEETS_INTEGRATION = {
   enabled: false,
-  endpointUrl: "",
-  timeoutMs: 5000
+  endpointUrl: ""
 };
 
-async function enviarRegistoSheets(payload) {
-  if (!SHEETS_INTEGRATION.enabled || !SHEETS_INTEGRATION.endpointUrl) {
-    return { ok: true, ignorado: true };
-  }
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), SHEETS_INTEGRATION.timeoutMs);
-
+function enviarRegistoSheets(payload) {
+  if (!SHEETS_INTEGRATION.enabled || !SHEETS_INTEGRATION.endpointUrl) return;
   try {
-    const resposta = await fetch(SHEETS_INTEGRATION.endpointUrl, {
+    fetch(SHEETS_INTEGRATION.endpointUrl, {
       method: "POST",
+      keepalive: true,
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-    return { ok: resposta.ok, estado: resposta.status };
-  } catch (erro) {
-    return { ok: false, erro: String(erro) };
-  } finally {
-    clearTimeout(timer);
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch {
+    /* Mantém a abertura imediata do WhatsApp mesmo em falha de rede */
   }
 }
 
@@ -209,8 +200,9 @@ const state = {
 const formatarEuros = (centimos) => `${(centimos / 100).toFixed(2).replace(".", ",")} €`;
 const obterServico = (id) => CLINIC.services.find((s) => s.id === id);
 const obterEspecialidadesUnicas = () => [...new Set(CLINIC.services.map((s) => s.specialty))];
+const capitalizar = (txt) => (txt ? txt.charAt(0).toUpperCase() + txt.slice(1) : "");
 
-/* Cálculo de datas e feriados móveis em Portugal (fuso horário Europe/Lisbon) */
+/* Cálculo de datas e feriados móveis em Portugal (fuso Europe/Lisbon) */
 function paraISODate(data) {
   const ano = data.getFullYear();
   const mes = String(data.getMonth() + 1).padStart(2, "0");
@@ -305,12 +297,43 @@ function encontrarProximoDiaAberto(dataBase) {
 function formatarDataPt(iso) {
   const data = lerISODate(iso);
   if (!data) return "";
-  return new Intl.DateTimeFormat("pt-PT", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  }).format(data);
+  return capitalizar(
+    new Intl.DateTimeFormat("pt-PT", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(data)
+  );
+}
+
+/* Fallback elegante caso os ficheiros rececao.jpg / consultorio.jpg não estejam na pasta */
+function ligarFallbackImagens() {
+  document.querySelectorAll(".photo-slot").forEach((figure) => {
+    const img = figure.querySelector("img");
+    if (!img) return;
+
+    const ativarPlaceholder = () => {
+      if (figure.classList.contains("is-placeholder")) return;
+      figure.classList.add("is-placeholder");
+      img.remove();
+      const tag = document.createElement("span");
+      tag.className = "photo-tag num";
+      tag.textContent = figure.dataset.fallbackTag || "imagem.jpg";
+      const caption = figure.querySelector("figcaption");
+      if (caption) {
+        caption.classList.remove("sr-only");
+        figure.insertBefore(tag, caption);
+      } else {
+        figure.append(tag);
+      }
+    };
+
+    img.addEventListener("error", ativarPlaceholder, { once: true });
+    if (img.complete && img.naturalWidth === 0) {
+      ativarPlaceholder();
+    }
+  });
 }
 
 /* Inicialização de ligações diretas de WhatsApp */
@@ -319,6 +342,7 @@ function iniciarLigacoesDiretas() {
   const urlGeral = `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(msgGeral)}`;
   document.getElementById("top-wa-link").href = urlGeral;
   document.getElementById("footer-wa-link").href = urlGeral;
+  document.getElementById("dock-wa-link").href = urlGeral;
 
   const msgAlterar = [
     `Olá. Preciso de desmarcar ou remarcar uma consulta na ${CLINIC.name}.`,
@@ -332,15 +356,36 @@ function iniciarLigacoesDiretas() {
     `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(msgAlterar)}`;
 }
 
-/* Preenchimento dos selects, tabela e corpo clínico */
+/* Filtros (select mobile + chips desktop sincronizados) */
 function iniciarControlosEspecialidade() {
   const filtro = document.getElementById("filtro-especialidade");
-  obterEspecialidadesUnicas().forEach((especialidade) => {
+  const chipsContainer = document.getElementById("filtro-chips");
+  const especialidades = obterEspecialidadesUnicas();
+
+  especialidades.forEach((especialidade) => {
     const opt = document.createElement("option");
     opt.value = especialidade;
     opt.textContent = especialidade;
     filtro.append(opt);
   });
+
+  const opcoesChips = [{ valor: "todas", rotulo: "Todas" }].concat(
+    especialidades.map((esp) => ({ valor: esp, rotulo: esp }))
+  );
+
+  chipsContainer.replaceChildren(
+    ...opcoesChips.map(({ valor, rotulo }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn";
+      btn.dataset.filterValue = valor;
+      btn.textContent = rotulo;
+      const ativo = valor === state.filtroEspecialidade;
+      btn.classList.toggle("is-active", ativo);
+      btn.setAttribute("aria-pressed", String(ativo));
+      return btn;
+    })
+  );
 
   const selectMarcacao = document.getElementById("campo-especialidade");
   CLINIC.services.forEach((servico) => {
@@ -351,6 +396,18 @@ function iniciarControlosEspecialidade() {
   });
 }
 
+function aplicarFiltro(valor) {
+  state.filtroEspecialidade = valor;
+  document.getElementById("filtro-especialidade").value = valor;
+  document.querySelectorAll("#filtro-chips .chip-btn").forEach((btn) => {
+    const ativo = btn.dataset.filterValue === valor;
+    btn.classList.toggle("is-active", ativo);
+    btn.setAttribute("aria-pressed", String(ativo));
+  });
+  renderizarTabela();
+  renderizarCorpoClinico();
+}
+
 function renderizarTabela() {
   const tbody = document.getElementById("tabela-especialidades");
   const lista = state.filtroEspecialidade === "todas"
@@ -359,8 +416,8 @@ function renderizarTabela() {
 
   const estadoContagem = document.getElementById("contagem-resultados");
   estadoContagem.textContent = lista.length === 1
-    ? "1 consulta ou ato apresentado"
-    : `${lista.length} consultas ou atos apresentados`;
+    ? "1 consulta ou ato"
+    : `${lista.length} consultas ou atos`;
 
   tbody.replaceChildren(
     ...lista.map((servico) => {
@@ -443,17 +500,31 @@ function renderizarCorpoClinico() {
       dias.className = "doctor-schedule";
       dias.textContent = medico.days;
 
-      li.append(identidade, especialidade, dias);
+      const ctaWrap = document.createElement("div");
+      ctaWrap.className = "doctor-cta-wrap";
+      const servicoAssociado = CLINIC.services.find((s) => s.specialty === medico.specialty);
+      if (servicoAssociado) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-team";
+        btn.dataset.serviceId = servicoAssociado.id;
+        btn.dataset.doctorValue = `${medico.name} (${medico.license})`;
+        btn.textContent = "Pedir consulta";
+        btn.setAttribute("aria-label", `Pedir consulta de ${medico.specialty} com ${medico.name}`);
+        ctaWrap.append(btn);
+      }
+
+      li.append(identidade, especialidade, dias, ctaWrap);
       return li;
     })
   );
 }
 
-/* Sincronização entre especialidade selecionada, lista de médicos e banner */
-function atualizarProfissionaisPorEspecialidade(serviceId) {
+/* Sincronização entre especialidade, médicos, teleconsulta e resumo */
+function atualizarProfissionaisPorEspecialidade(serviceId, doctorValueForcado = "") {
   const selectProf = document.getElementById("campo-profissional");
   const dica = document.getElementById("dica-profissional");
-  const valorAnterior = selectProf.value;
+  const valorAnterior = doctorValueForcado || selectProf.value;
 
   const servico = obterServico(serviceId);
   const disponiveis = servico
@@ -491,11 +562,20 @@ function atualizarProfissionaisPorEspecialidade(serviceId) {
   }
 }
 
-function atualizarAvisoTeleconsulta() {
+function atualizarTeleconsultaPorEspecialidade() {
   const servico = obterServico(state.servicoSelecionadoId);
-  const tipo = obterValorRadio("tipoConsulta");
+  const eEnfermagem = Boolean(servico && servico.specialty === "Enfermagem");
+  const radioTele = document.getElementById("tipo-teleconsulta");
+  const textoTele = document.getElementById("texto-teleconsulta");
   const aviso = document.getElementById("aviso-teleconsulta");
-  aviso.hidden = !(servico && servico.specialty === "Enfermagem" && tipo === "Teleconsulta");
+
+  radioTele.disabled = eEnfermagem;
+  textoTele.textContent = eEnfermagem ? "Teleconsulta (indisponível)" : "Teleconsulta";
+  aviso.hidden = !eEnfermagem;
+
+  if (eEnfermagem && radioTele.checked) {
+    document.getElementById("tipo-primeira").checked = true;
+  }
 }
 
 function atualizarBannerSelecao() {
@@ -511,25 +591,60 @@ function atualizarBannerSelecao() {
   banner.hidden = false;
 }
 
-function selecionarServicoParaMarcacao(serviceId, fazerScroll) {
+function atualizarResumoLive() {
+  const servico = obterServico(state.servicoSelecionadoId);
+  const profissional = document.getElementById("campo-profissional").value || CLINIC.noPreferenceLabel;
+  const profCurto = profissional.includes(" (") ? profissional.split(" (")[0] : profissional;
+  const tipo = obterValorRadio("tipoConsulta");
+  const regime = obterValorRadio("regime");
+  const seguradora = document.getElementById("campo-seguradora").value.trim();
+  const periodo = obterValorRadio("periodo");
+  const nome = document.getElementById("campo-nome").value.trim();
+  const lembrete = document.getElementById("campo-lembrete").checked;
+
+  document.getElementById("sum-especialidade").textContent = servico ? servico.label : "Por selecionar";
+  document.getElementById("sum-detalhe").textContent = servico
+    ? `${servico.duration} · ${formatarEuros(servico.priceCents)} (isento de IVA)`
+    : "Escolha uma especialidade ou ato na tabela ou no formulário.";
+  document.getElementById("sum-profissional").textContent = profCurto;
+  document.getElementById("sum-tipo").textContent = tipo || "—";
+  document.getElementById("sum-regime").textContent =
+    regime === "Seguro / Subsistema de saúde" && seguradora
+      ? `${regime} (${seguradora})`
+      : regime;
+  document.getElementById("sum-data").textContent = state.data ? formatarDataPt(state.data) : "—";
+  document.getElementById("sum-periodo").textContent = periodo || "—";
+  document.getElementById("sum-utente").textContent = nome || "Por preencher";
+  document.getElementById("sum-lembrete").textContent = lembrete ? "Sim" : "Não";
+
+  const painel = document.getElementById("painel-previsualizacao");
+  if (!painel.hidden) {
+    document.getElementById("texto-previsualizacao").textContent = construirMensagemWhatsApp();
+  }
+}
+
+function selecionarServicoParaMarcacao(serviceId, fazerScroll, doctorValueForcado = "") {
   state.servicoSelecionadoId = serviceId;
   document.getElementById("campo-especialidade").value = serviceId;
   limparErro("campo-especialidade", "erro-especialidade");
-  atualizarProfissionaisPorEspecialidade(serviceId);
-  atualizarAvisoTeleconsulta();
+  atualizarProfissionaisPorEspecialidade(serviceId, doctorValueForcado);
+  atualizarTeleconsultaPorEspecialidade();
   atualizarBannerSelecao();
   renderizarTabela();
-  atualizarPrevisualizacaoSeAberta();
+  atualizarResumoLive();
 
   if (fazerScroll) {
     document.getElementById("marcacao").scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(() => {
-      document.getElementById("campo-profissional").focus({ preventScroll: true });
+      const destino = doctorValueForcado
+        ? document.getElementById("campo-data")
+        : document.getElementById("campo-profissional");
+      destino.focus({ preventScroll: true });
     }, 320);
   }
 }
 
-/* Datas e ajuste do horário de sábado */
+/* Datas e ajuste automático do horário de sábado */
 function ajustarPeriodoParaData(iso) {
   const data = lerISODate(iso);
   const eSabado = Boolean(data && data.getDay() === 6);
@@ -655,7 +770,7 @@ function validarFormulario() {
   return true;
 }
 
-/* Formatação da mensagem estruturada para WhatsApp */
+/* Mensagem estruturada para WhatsApp */
 function obterValorRadio(nome) {
   const checked = document.querySelector(`input[name="${nome}"]:checked`);
   return checked ? checked.value : "";
@@ -703,15 +818,7 @@ function construirMensagemWhatsApp() {
   return linhas.join("\n");
 }
 
-function atualizarPrevisualizacaoSeAberta() {
-  const painel = document.getElementById("painel-previsualizacao");
-  if (!painel.hidden) {
-    document.getElementById("texto-previsualizacao").textContent = construirMensagemWhatsApp();
-  }
-}
-
-async function copiarResumo(botao) {
-  const texto = document.getElementById("texto-previsualizacao").textContent;
+async function copiarTexto(texto, botao) {
   try {
     await navigator.clipboard.writeText(texto);
   } catch {
@@ -722,16 +829,61 @@ async function copiarResumo(botao) {
     document.execCommand("copy");
     area.remove();
   }
+  if (!botao) return;
+  const rotuloOriginal = botao.dataset.labelOriginal || botao.textContent;
+  botao.dataset.labelOriginal = rotuloOriginal;
   botao.textContent = "Resumo copiado";
-  setTimeout(() => { botao.textContent = "Copiar resumo"; }, 1800);
+  setTimeout(() => { botao.textContent = rotuloOriginal; }, 1800);
+}
+
+/* Observação de secção ativa no topo e ocultação inteligente da barra mobile */
+function iniciarObservadores() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const navLinks = [...document.querySelectorAll(".topnav a[href^='#']")];
+  const secoes = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if (secoes.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const alvo = `#${entry.target.id}`;
+          navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === alvo));
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    secoes.forEach((sec) => navObserver.observe(sec));
+  }
+
+  const dock = document.getElementById("mobile-dock");
+  const secaoMarcacao = document.getElementById("marcacao");
+  if (dock && secaoMarcacao) {
+    const dockObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          dock.classList.toggle("is-hidden", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    dockObserver.observe(secaoMarcacao);
+  }
 }
 
 /* Eventos */
 function ligarEventos() {
   document.getElementById("filtro-especialidade").addEventListener("change", (e) => {
-    state.filtroEspecialidade = e.target.value;
-    renderizarTabela();
-    renderizarCorpoClinico();
+    aplicarFiltro(e.target.value);
+  });
+
+  document.getElementById("filtro-chips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn[data-filter-value]");
+    if (!btn) return;
+    aplicarFiltro(btn.dataset.filterValue);
   });
 
   document.getElementById("tabela-especialidades").addEventListener("click", (e) => {
@@ -740,28 +892,27 @@ function ligarEventos() {
     selecionarServicoParaMarcacao(linha.dataset.serviceId, true);
   });
 
-  document.getElementById("campo-especialidade").addEventListener("change", (e) => {
-    selecionarServicoParaMarcacao(e.target.value, false);
+  document.getElementById("lista-medicos").addEventListener("click", (e) => {
+    const btn = e.target.closest(".btn-team[data-service-id]");
+    if (!btn) return;
+    selecionarServicoParaMarcacao(btn.dataset.serviceId, true, btn.dataset.doctorValue);
   });
 
-  document.querySelectorAll('input[name="tipoConsulta"]').forEach((radio) => {
-    radio.addEventListener("change", () => {
-      atualizarAvisoTeleconsulta();
-      atualizarPrevisualizacaoSeAberta();
-    });
+  document.getElementById("campo-especialidade").addEventListener("change", (e) => {
+    selecionarServicoParaMarcacao(e.target.value, false);
   });
 
   document.querySelectorAll('input[name="regime"]').forEach((radio) => {
     radio.addEventListener("change", (e) => {
       document.getElementById("painel-seguro").hidden = e.target.value !== "Seguro / Subsistema de saúde";
-      atualizarPrevisualizacaoSeAberta();
+      atualizarResumoLive();
     });
   });
 
   document.getElementById("campo-data").addEventListener("change", (e) => {
     state.data = e.target.value;
     validarData(state.data);
-    atualizarPrevisualizacaoSeAberta();
+    atualizarResumoLive();
   });
 
   document.getElementById("btn-proximo-dia").addEventListener("click", () => {
@@ -771,30 +922,34 @@ function ligarEventos() {
     state.data = encontrarProximoDiaAberto(base);
     document.getElementById("campo-data").value = state.data;
     validarData(state.data);
-    atualizarPrevisualizacaoSeAberta();
+    atualizarResumoLive();
   });
 
   document.getElementById("campo-nome").addEventListener("input", () => limparErro("campo-nome", "erro-nome"));
   document.getElementById("campo-telemovel").addEventListener("input", () => limparErro("campo-telemovel", "erro-telemovel"));
-  document.getElementById("form-marcacao").addEventListener("input", atualizarPrevisualizacaoSeAberta);
-  document.getElementById("form-marcacao").addEventListener("change", atualizarPrevisualizacaoSeAberta);
+  document.getElementById("form-marcacao").addEventListener("input", atualizarResumoLive);
+  document.getElementById("form-marcacao").addEventListener("change", atualizarResumoLive);
 
   document.getElementById("btn-previsualizar").addEventListener("click", (e) => {
     const painel = document.getElementById("painel-previsualizacao");
     const abrir = painel.hidden;
     painel.hidden = !abrir;
     e.currentTarget.setAttribute("aria-expanded", String(abrir));
-    e.currentTarget.textContent = abrir ? "Ocultar resumo" : "Ver resumo antes de enviar";
+    e.currentTarget.textContent = abrir ? "Ocultar mensagem" : "Ver mensagem antes de enviar";
     if (abrir) {
       document.getElementById("texto-previsualizacao").textContent = construirMensagemWhatsApp();
     }
   });
 
   document.getElementById("btn-copiar").addEventListener("click", (e) => {
-    copiarResumo(e.currentTarget);
+    copiarTexto(construirMensagemWhatsApp(), e.currentTarget);
   });
 
-  document.getElementById("form-marcacao").addEventListener("submit", async (e) => {
+  document.getElementById("btn-copiar-resumo").addEventListener("click", (e) => {
+    copiarTexto(construirMensagemWhatsApp(), e.currentTarget);
+  });
+
+  document.getElementById("form-marcacao").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validarFormulario()) return;
 
@@ -806,7 +961,7 @@ function ligarEventos() {
     document.getElementById("caixa-fallback").hidden = false;
 
     const servico = obterServico(state.servicoSelecionadoId);
-    await enviarRegistoSheets({
+    enviarRegistoSheets({
       submetidoEm: new Date().toISOString(),
       especialidade: servico ? servico.label : "",
       profissional: document.getElementById("campo-profissional").value,
@@ -825,10 +980,13 @@ function ligarEventos() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  ligarFallbackImagens();
   iniciarLigacoesDiretas();
   iniciarControlosEspecialidade();
   renderizarTabela();
   renderizarCorpoClinico();
   iniciarCampoData();
+  atualizarResumoLive();
   ligarEventos();
+  iniciarObservadores();
 });
