@@ -14,26 +14,8 @@
   };
 
   /* -----------------------------------------------------------
-   * 2. AMBIENTE (Hero switcher) E FAMÍLIAS DE COR
+   * 2. FAMÍLIAS DE COR (filtro rápido no hero)
    * ----------------------------------------------------------- */
-  const HERO_SLIDES = [
-    {
-      imagem: "ambiente/loja-01.webp",
-      alt: "Charriot com peças neutras no espaço Urdume em Guimarães",
-      legenda: "Espaço Urdume · Seleção da estação",
-    },
-    {
-      imagem: "ambiente/loja-03.webp",
-      alt: "Interior luminoso e arara de seleção sazonal",
-      legenda: "Interior · Curadoria outono/inverno",
-    },
-    {
-      imagem: "ambiente/loja-04.webp",
-      alt: "Paleta de sobretudos e malhas em tons neutros",
-      legenda: "Paleta · Lã, algodão e tons sóbrios",
-    },
-  ];
-
   const CORES_FILTRO = [
     { id: "beringela", label: "Beringela", hex: "#47272e" },
     { id: "oliva", label: "Oliva", hex: "#4e5347" },
@@ -413,7 +395,6 @@
     cor: "todos",
     tamanho: "todos",
     ordenacao: "padrao",
-    heroSlide: 0,
     filtrados: [...CATALOGO],
     detalheIndex: -1,
     tamanhoDetalhe: "",
@@ -473,29 +454,8 @@
   }
 
   /* -----------------------------------------------------------
-   * 6. HERO: SLIDES DE AMBIENTE E FILTRO RÁPIDO DE COR
+   * 6. FILTRO RÁPIDO DE COR (faixa do hero)
    * ----------------------------------------------------------- */
-  function trocarHeroSlide(idx) {
-    const slide = HERO_SLIDES[idx];
-    if (!slide || idx === estado.heroSlide) return;
-    estado.heroSlide = idx;
-
-    const img = $("#heroImg");
-    img.classList.add("is-switching");
-    setTimeout(() => {
-      img.src = caminhoImg(slide.imagem);
-      img.alt = slide.alt;
-      $("#heroLegenda").textContent = slide.legenda;
-      img.classList.remove("is-switching");
-    }, 120);
-
-    document.querySelectorAll("[data-hero-slide]").forEach((btn) => {
-      const ativo = Number(btn.dataset.heroSlide) === idx;
-      btn.classList.toggle("is-active", ativo);
-      btn.setAttribute("aria-pressed", String(ativo));
-    });
-  }
-
   function renderPaletaHero() {
     const contentor = $("#heroPalette");
     contentor.innerHTML = CORES_FILTRO.map((cor) => {
@@ -901,12 +861,6 @@
    * 10. EVENTOS E INICIALIZAÇÃO
    * ----------------------------------------------------------- */
   function ligarEventos() {
-    $("#heroSlideDots").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-hero-slide]");
-      if (!btn) return;
-      trocarHeroSlide(Number(btn.dataset.heroSlide));
-    });
-
     $("#heroPalette").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-cor-filtro]");
       if (!btn) return;
