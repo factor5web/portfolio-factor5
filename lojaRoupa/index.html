@@ -10,164 +10,121 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=3" />
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo principal</a>
 
-  <!-- Barra superior de destaque -->
-  <div class="topbar" role="region" aria-label="Informações rápidas da loja">
-    <div class="container topbar-inner">
-      <span>Guimarães · Reserva direta por WhatsApp</span>
-      <span class="topbar-sep" aria-hidden="true">◆</span>
-      <span>Levantamento gratuito em loja</span>
-      <span class="topbar-sep" aria-hidden="true">◆</span>
-      <span>Portes grátis em pedidos ≥ 120 €</span>
-    </div>
-  </div>
-
+  <!-- Cabeçalho único compacto (56px) -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#topo" aria-label="Urdume — início">
-        <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-          <rect x="2" y="2" width="28" height="28" fill="none" stroke="#5c1f36" stroke-width="1.6" />
-          <line x1="9" y1="6" x2="9" y2="26" stroke="#5c1f36" stroke-width="1.6" />
+        <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" fill="none" stroke="#5c1f36" stroke-width="1.8" />
+          <line x1="10" y1="6" x2="10" y2="26" stroke="#5c1f36" stroke-width="1.6" />
           <line x1="16" y1="6" x2="16" y2="26" stroke="#b88b5a" stroke-width="1.8" />
-          <line x1="23" y1="6" x2="23" y2="26" stroke="#5c1f36" stroke-width="1.6" />
+          <line x1="22" y1="6" x2="22" y2="26" stroke="#5c1f36" stroke-width="1.6" />
           <line x1="5" y1="12" x2="27" y2="12" stroke="#b88b5a" stroke-width="1.8" />
           <line x1="5" y1="20" x2="27" y2="20" stroke="#5c1f36" stroke-width="1.6" />
         </svg>
         <span class="brand-text">
           <span class="brand-name">URDUME</span>
-          <span class="brand-sub">Guimarães · Pronto-a-Vestir</span>
+          <span class="brand-sub">Guimarães</span>
         </span>
       </a>
 
       <nav class="site-nav" aria-label="Navegação principal">
         <a href="#catalogo">Catálogo</a>
         <a href="#loja">A Loja</a>
-        <button type="button" class="nav-link-btn" id="btnAbrirGuia">Guia de tamanhos</button>
+        <button type="button" class="nav-link-btn" id="btnAbrirGuia">Tamanhos</button>
         <a href="#politicas">Políticas</a>
       </nav>
 
-      <button type="button" class="btn-bag" id="btnAbrirSelecao" aria-controls="gavetaSelecao" aria-expanded="false">
-        <svg class="bag-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 8h12l-1 12H7L6 8Z" />
-          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-        </svg>
-        <span>Seleção</span>
-        <span class="bag-count" id="contadorSelecao" aria-live="polite">0</span>
-      </button>
+      <div class="header-right">
+        <span class="header-note">Envios grátis ≥ 120 €</span>
+        <button type="button" class="btn-bag" id="btnAbrirSelecao" aria-controls="gavetaSelecao" aria-expanded="false">
+          <svg class="bag-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>Seleção</span>
+          <span class="bag-count" id="contadorSelecao" aria-live="polite">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="conteudo">
-    <!-- Capa / Hero -->
+    <!-- Hero compacto em beringela escuro -->
     <section class="hero" id="topo" aria-labelledby="heroTitulo">
-      <div class="container hero-grid">
+      <div class="hero-main">
         <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow">
-            <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true">
-              <path d="M6 0L12 6L6 12L0 6Z" fill="currentColor" />
-            </svg>
-            Coleção outono / inverno · Guimarães
+          <p class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Outono / Inverno · Pronto-a-Vestir · Guimarães
           </p>
 
           <h1 id="heroTitulo" class="hero-title">
-            Essenciais de
-            <span class="hero-title-accent">corte limpo<svg class="title-flourish" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q 110 1 218 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></span>, pensados para durar.
+            Essenciais de <em>corte limpo</em>, pensados para durar.
           </h1>
 
           <p class="hero-lead">
-            Sobretudos em lã, gabardinas, malhas, camisas e alfaiataria em tons sóbrios. Escolhe o teu tamanho, reserva online e confirma diretamente connosco pelo WhatsApp.
+            Sobretudos em lã, gabardinas, malhas e camisas em tons sóbrios — reserva online e confirmação direta no WhatsApp.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-hero" href="#catalogo">
+            <a class="btn btn-brass" href="#catalogo">
               <span>Explorar catálogo</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
             </a>
-            <button type="button" class="btn btn-secondary btn-hero-sec" id="btnHeroGuia">Consultar tamanhos</button>
+            <button type="button" class="btn-hero-link" id="btnHeroGuia">Guia de tamanhos</button>
           </div>
-
-          <dl class="hero-meta">
-            <div>
-              <dt>Levantamento</dt>
-              <dd>Gratuito em Guimarães</dd>
-            </div>
-            <div>
-              <dt>Envios Portugal</dt>
-              <dd>Grátis a partir de 120 €</dd>
-            </div>
-            <div>
-              <dt>Stock local</dt>
-              <dd>40 peças fotografadas</dd>
-            </div>
-          </dl>
         </div>
 
-        <div class="hero-media-col">
-          <figure class="hero-stage">
-            <span class="stage-corner stage-corner--tr" aria-hidden="true"></span>
-            <span class="stage-corner stage-corner--bl" aria-hidden="true"></span>
+        <div class="hero-visual">
+          <img
+            id="heroImg"
+            src="images_webp/ambiente/loja-01.webp"
+            alt="Charriot com peças neutras no espaço Urdume em Guimarães"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero-visual-overlay" aria-hidden="true"></div>
 
-            <div class="hero-seal" aria-hidden="true">
-              <svg viewBox="0 0 120 120" width="96" height="96">
-                <defs>
-                  <path id="urdumeSealPath" d="M 60,60 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" />
-                </defs>
-                <circle cx="60" cy="60" r="56" fill="#230c16" stroke="#d4af82" stroke-width="1.4" />
-                <circle cx="60" cy="60" r="28" fill="none" stroke="#d4af82" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.75" />
-                <text fill="#f3e5d0" font-family="IBM Plex Mono, monospace" font-size="8.6" letter-spacing="1.7">
-                  <textPath href="#urdumeSealPath" startOffset="0%">• URDUME • GUIMARÃES • 40 PEÇAS </textPath>
-                </text>
-                <path d="M60 46 L68 60 L60 74 L52 60 Z" fill="none" stroke="#d4af82" stroke-width="1.3" />
-                <circle cx="60" cy="60" r="2.6" fill="#d4af82" />
-              </svg>
+          <div class="hero-visual-bar">
+            <span class="hero-caption" id="heroLegenda">Espaço Urdume · Seleção da estação</span>
+            <div class="hero-slides" id="heroSlideDots" role="group" aria-label="Alternar fotografia de ambiente">
+              <button type="button" class="slide-btn is-active" data-hero-slide="0" aria-pressed="true">01</button>
+              <button type="button" class="slide-btn" data-hero-slide="1" aria-pressed="false">02</button>
+              <button type="button" class="slide-btn" data-hero-slide="2" aria-pressed="false">03</button>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="hero-photo-wrap">
-              <img
-                src="images_webp/ambiente/loja-01.webp"
-                alt="Charriot com peças neutras no espaço Urdume em Guimarães"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
+      <!-- Faixa inferior unificada (info + filtro rápido por cor) -->
+      <div class="hero-strip">
+        <div class="container hero-strip-inner">
+          <ul class="hero-perks" aria-label="Condições da loja">
+            <li>Levantamento grátis em Guimarães</li>
+            <li>Portes grátis ≥ 120 €</li>
+            <li>40 peças em stock local</li>
+            <li>Trocas em 14 dias</li>
+          </ul>
+
+          <div class="hero-palette-wrap">
+            <span class="palette-label">Filtrar cor:</span>
+            <div class="hero-palette" id="heroPalette" role="group" aria-label="Filtrar catálogo por família de cor">
+              <!-- Preenchido via script.js -->
             </div>
-
-            <figcaption class="hero-caption-bar">
-              <span class="hero-caption-text">Espaço Urdume · Seleção outono/inverno</span>
-              <span class="hero-palette" aria-label="Paleta cromática da estação">
-                <i style="background:#47272e" title="Beringela"></i>
-                <i style="background:#42403a" title="Oliva"></i>
-                <i style="background:#5a5048" title="Cacau"></i>
-                <i style="background:#8a857b" title="Taupe"></i>
-                <i style="background:#e2d8c8" title="Aveia"></i>
-              </span>
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- Faixa de separação antes do catálogo -->
-    <div class="hero-ribbon" aria-label="Compromissos da loja">
-      <div class="container hero-ribbon-inner">
-        <span>Lã virgem &amp; merino</span>
-        <i aria-hidden="true">✦</i>
-        <span>Pequenas séries curadas</span>
-        <i aria-hidden="true">✦</i>
-        <span>Reserva 48h em Guimarães</span>
-        <i aria-hidden="true">✦</i>
-        <span>Envio registado 2–4 dias úteis</span>
-        <i aria-hidden="true">✦</i>
-        <span>Trocas em 14 dias</span>
-      </div>
-    </div>
 
     <!-- Catálogo -->
     <section class="catalog-section" id="catalogo" aria-labelledby="catalogoTitulo">
@@ -177,12 +134,15 @@
             <p class="eyebrow">Arquivo técnico</p>
             <h2 id="catalogoTitulo">Catálogo</h2>
           </div>
-          <p class="results-meta" id="contagemResultados" aria-live="polite">A carregar catálogo…</p>
+          <div class="results-wrap">
+            <span id="filtroCorAtivo" class="active-color-pill" hidden></span>
+            <p class="results-meta" id="contagemResultados" aria-live="polite">A carregar catálogo…</p>
+          </div>
         </div>
 
         <div class="filters-bar" role="region" aria-label="Filtros do catálogo">
           <div class="filter-chips" id="filtrosCategoria" role="tablist" aria-label="Filtrar por categoria">
-            <!-- Preenchido via JS -->
+            <!-- Preenchido via script.js -->
           </div>
 
           <div class="filters-controls">
