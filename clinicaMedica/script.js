@@ -1,10 +1,9 @@
-/* Clínica da Praça — Tabela clínica, corpo clínico, validação e WhatsApp */
+/* Clínica da Praça — Tabela colorida, corpo clínico com dias ativos, progresso, validação e WhatsApp */
 const CLINIC = {
   name: "Clínica da Praça",
   whatsappNumber: "351910000000",
   noPreferenceLabel: "Sem preferência / 1.ª disponibilidade",
   closedWeekdays: [0], // 0 = domingo
-  /* Feriados nacionais fixos em Portugal (MM-DD) */
   fixedHolidays: {
     "01-01": "Dia de Ano Novo",
     "04-25": "Dia da Liberdade",
@@ -17,7 +16,6 @@ const CLINIC = {
     "12-08": "Imaculada Conceição",
     "12-25": "Natal"
   },
-  /* Dias extra de encerramento (feriado municipal ou pausas definidas pela clínica: AAAA-MM-DD) */
   extraClosedDates: {
     "2026-12-24": "Encerramento na véspera de Natal (exemplo)",
     "2026-12-31": "Encerramento na véspera de Ano Novo (exemplo)",
@@ -110,68 +108,108 @@ const CLINIC = {
       name: "Dr. Rui Almeida",
       specialty: "Medicina Geral e Familiar",
       days: "Segunda, terça e quinta",
+      weekdays: [1, 2, 4],
       license: "OM 00001 — exemplo demonstrativo"
     },
     {
       name: "Dra. Catarina Lopes",
       specialty: "Medicina Geral e Familiar",
       days: "Quarta e sexta",
+      weekdays: [3, 5],
       license: "OM 00002 — exemplo demonstrativo"
     },
     {
       name: "Dra. Marta Ferreira",
       specialty: "Pediatria",
       days: "Segunda e quarta",
+      weekdays: [1, 3],
       license: "OM 00003 — exemplo demonstrativo"
     },
     {
       name: "Dr. Vasco Nogueira",
       specialty: "Cardiologia",
       days: "Terça e sexta",
+      weekdays: [2, 5],
       license: "OM 00004 — exemplo demonstrativo"
     },
     {
       name: "Dra. Ana Raquel Matos",
       specialty: "Ginecologia",
       days: "Quinta-feira",
+      weekdays: [4],
       license: "OM 00005 — exemplo demonstrativo"
     },
     {
       name: "Dra. Joana Ribeiro",
       specialty: "Psicologia",
       days: "Segunda, quarta e quinta",
+      weekdays: [1, 3, 4],
       license: "OPP 00006 — exemplo demonstrativo"
     }
   ]
 };
 
-/*
- * Ligação futura a Google Sheets / Apps Script (automação Factor 5).
- * Permanece desativada (enabled: false) para não gerar pedidos de rede em demonstração.
- * Nota RGPD: o campo livre "observacoes" não é enviado para o registo em folha.
- *
- * Exemplo de recetor no Google Apps Script (Web App):
- *   function doPost(e) {
- *     const dados = JSON.parse(e.postData.contents);
- *     const folha = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Marcacoes");
- *     folha.appendRow([
- *       new Date(),
- *       dados.especialidade,
- *       dados.profissional,
- *       dados.tipoConsulta,
- *       dados.regime,
- *       dados.seguradora,
- *       dados.data,
- *       dados.periodo,
- *       dados.nome,
- *       dados.telemovel,
- *       dados.lembrete ? "Sim" : "Não"
- *     ]);
- *     return ContentService
- *       .createTextOutput(JSON.stringify({ ok: true }))
- *       .setMimeType(ContentService.MimeType.JSON);
- *   }
- */
+const SPECIALTY_META = {
+  "Medicina Geral e Familiar": {
+    tone: "ic-pine",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`
+  },
+  "Pediatria": {
+    tone: "ic-brass",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`
+  },
+  "Cardiologia": {
+    tone: "ic-copper",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.57 12 20l-7.5-7.43A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.57Z"/><path d="M7.5 12h2l1.2-2.2 2.1 4.4 1.3-2.2h2.4"/></svg>`
+  },
+  "Ortopedia": {
+    tone: "ic-teal",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>`
+  },
+  "Ginecologia": {
+    tone: "ic-plum",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22"/><path d="M9 18.5h6"/></svg>`
+  },
+  "Otorrinolaringologia": {
+    tone: "ic-teal",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2l2.5-6 4 12 3.5-8 2 4 2.5-2H22"/></svg>`
+  },
+  "Psicologia": {
+    tone: "ic-plum",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7.5a2 2 0 0 0-3.2 1.6c0 1.4 1.6 2.6 3.2 3.9 1.6-1.3 3.2-2.5 3.2-3.9A2 2 0 0 0 12 7.5Z"/></svg>`
+  },
+  "Nutrição": {
+    tone: "ic-olive",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`
+  },
+  "Enfermagem": {
+    tone: "ic-pine",
+    icon: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`
+  }
+};
+
+const CLOCK_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+const ARROW_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+const DOCTOR_THEMES = ["banner-pine", "banner-copper", "banner-teal", "banner-brass"];
+const WEEKDAYS_SHORT = [
+  { day: 1, label: "S", title: "Segunda-feira" },
+  { day: 2, label: "T", title: "Terça-feira" },
+  { day: 3, label: "Q", title: "Quarta-feira" },
+  { day: 4, label: "Q", title: "Quinta-feira" },
+  { day: 5, label: "S", title: "Sexta-feira" }
+];
+
+function obterIniciais(nomeCompleto) {
+  const partes = nomeCompleto
+    .replace(/^(Dr\.|Dra\.|Enf\.|Prof\.)\s*/i, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (partes.length === 0) return "CP";
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return `${partes[0][0]}${partes[partes.length - 1][0]}`.toUpperCase();
+}
+
 const SHEETS_INTEGRATION = {
   enabled: false,
   endpointUrl: ""
@@ -202,7 +240,6 @@ const obterServico = (id) => CLINIC.services.find((s) => s.id === id);
 const obterEspecialidadesUnicas = () => [...new Set(CLINIC.services.map((s) => s.specialty))];
 const capitalizar = (txt) => (txt ? txt.charAt(0).toUpperCase() + txt.slice(1) : "");
 
-/* Cálculo de datas e feriados móveis em Portugal (fuso Europe/Lisbon) */
 function paraISODate(data) {
   const ano = data.getFullYear();
   const mes = String(data.getMonth() + 1).padStart(2, "0");
@@ -260,27 +297,15 @@ function obterFeriadosMoveis(ano) {
 function obterMotivoEncerramento(iso) {
   const data = lerISODate(iso);
   if (!data) return "Indique uma data válida.";
-  if (data < obterHojeLisboa()) {
-    return "Escolha uma data igual ou posterior ao dia de hoje.";
-  }
+  if (data < obterHojeLisboa()) return "Escolha uma data igual ou posterior ao dia de hoje.";
   if (CLINIC.closedWeekdays.includes(data.getDay())) {
     return "A clínica encontra-se encerrada aos domingos. Escolha outra data.";
   }
-
   const mmdd = iso.slice(5);
-  if (CLINIC.fixedHolidays[mmdd]) {
-    return `Encerrado por feriado nacional (${CLINIC.fixedHolidays[mmdd]}).`;
-  }
-
+  if (CLINIC.fixedHolidays[mmdd]) return `Encerrado por feriado nacional (${CLINIC.fixedHolidays[mmdd]}).`;
   const moveis = obterFeriadosMoveis(data.getFullYear());
-  if (moveis[iso]) {
-    return `Encerrado por feriado nacional (${moveis[iso]}).`;
-  }
-
-  if (CLINIC.extraClosedDates[iso]) {
-    return `${CLINIC.extraClosedDates[iso]}.`;
-  }
-
+  if (moveis[iso]) return `Encerrado por feriado nacional (${moveis[iso]}).`;
+  if (CLINIC.extraClosedDates[iso]) return `${CLINIC.extraClosedDates[iso]}.`;
   return "";
 }
 
@@ -307,36 +332,17 @@ function formatarDataPt(iso) {
   );
 }
 
-/* Fallback elegante caso os ficheiros rececao.jpg / consultorio.jpg não estejam na pasta */
+/* Troca automática para a ilustração editorial caso rececao.jpg / consultorio.jpg ainda não existam */
 function ligarFallbackImagens() {
   document.querySelectorAll(".photo-slot").forEach((figure) => {
     const img = figure.querySelector("img");
     if (!img) return;
-
-    const ativarPlaceholder = () => {
-      if (figure.classList.contains("is-placeholder")) return;
-      figure.classList.add("is-placeholder");
-      img.remove();
-      const tag = document.createElement("span");
-      tag.className = "photo-tag num";
-      tag.textContent = figure.dataset.fallbackTag || "imagem.jpg";
-      const caption = figure.querySelector("figcaption");
-      if (caption) {
-        caption.classList.remove("sr-only");
-        figure.insertBefore(tag, caption);
-      } else {
-        figure.append(tag);
-      }
-    };
-
-    img.addEventListener("error", ativarPlaceholder, { once: true });
-    if (img.complete && img.naturalWidth === 0) {
-      ativarPlaceholder();
-    }
+    const ativarIlustracao = () => figure.classList.add("is-placeholder");
+    img.addEventListener("error", ativarIlustracao, { once: true });
+    if (img.complete && img.naturalWidth === 0) ativarIlustracao();
   });
 }
 
-/* Inicialização de ligações diretas de WhatsApp */
 function iniciarLigacoesDiretas() {
   const msgGeral = `Olá. Gostaria de obter uma informação junto da secretaria da ${CLINIC.name}.`;
   const urlGeral = `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(msgGeral)}`;
@@ -356,16 +362,15 @@ function iniciarLigacoesDiretas() {
     `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(msgAlterar)}`;
 }
 
-/* Filtros (select mobile + chips desktop sincronizados) */
 function iniciarControlosEspecialidade() {
   const filtro = document.getElementById("filtro-especialidade");
   const chipsContainer = document.getElementById("filtro-chips");
   const especialidades = obterEspecialidadesUnicas();
 
-  especialidades.forEach((especialidade) => {
+  especialidades.forEach((esp) => {
     const opt = document.createElement("option");
-    opt.value = especialidade;
-    opt.textContent = especialidade;
+    opt.value = esp;
+    opt.textContent = esp;
     filtro.append(opt);
   });
 
@@ -388,10 +393,10 @@ function iniciarControlosEspecialidade() {
   );
 
   const selectMarcacao = document.getElementById("campo-especialidade");
-  CLINIC.services.forEach((servico) => {
+  CLINIC.services.forEach((s) => {
     const opt = document.createElement("option");
-    opt.value = servico.id;
-    opt.textContent = `${servico.label} (${formatarEuros(servico.priceCents)} · ${servico.duration})`;
+    opt.value = s.id;
+    opt.textContent = `${s.label} (${formatarEuros(s.priceCents)} · ${s.duration})`;
     selectMarcacao.append(opt);
   });
 }
@@ -414,8 +419,7 @@ function renderizarTabela() {
     ? CLINIC.services
     : CLINIC.services.filter((s) => s.specialty === state.filtroEspecialidade);
 
-  const estadoContagem = document.getElementById("contagem-resultados");
-  estadoContagem.textContent = lista.length === 1
+  document.getElementById("contagem-resultados").textContent = lista.length === 1
     ? "1 consulta ou ato"
     : `${lista.length} consultas ou atos`;
 
@@ -426,27 +430,44 @@ function renderizarTabela() {
       const selecionado = state.servicoSelecionadoId === servico.id;
       tr.classList.toggle("is-selected", selecionado);
 
+      const meta = SPECIALTY_META[servico.specialty] || SPECIALTY_META["Enfermagem"];
+
       const tdAto = document.createElement("td");
       tdAto.className = "col-ato";
+      const wrap = document.createElement("div");
+      wrap.className = "ato-wrap";
+
+      const iconeBox = document.createElement("span");
+      iconeBox.className = `specialty-icon ${meta.tone}`;
+      iconeBox.innerHTML = meta.icon;
+
+      const textoBox = document.createElement("div");
       const nome = document.createElement("span");
       nome.className = "ato-nome";
       nome.textContent = servico.label;
       const desc = document.createElement("span");
       desc.className = "ato-desc";
       desc.textContent = servico.description;
-      tdAto.append(nome, desc);
+      textoBox.append(nome, desc);
+      wrap.append(iconeBox, textoBox);
+      tdAto.append(wrap);
 
       const tdDuracao = document.createElement("td");
       tdDuracao.className = "col-duracao num";
-      tdDuracao.textContent = servico.duration;
+      const pillDuracao = document.createElement("span");
+      pillDuracao.className = "duration-pill";
+      pillDuracao.innerHTML = `${CLOCK_ICON_SVG}<span>${servico.duration}</span>`;
+      tdDuracao.append(pillDuracao);
 
       const tdValor = document.createElement("td");
       tdValor.className = "col-valor num";
-      tdValor.textContent = formatarEuros(servico.priceCents);
+      const preco = document.createElement("span");
+      preco.className = "price-amount";
+      preco.textContent = formatarEuros(servico.priceCents);
       const iva = document.createElement("span");
       iva.className = "iva-note";
       iva.textContent = "Isento de IVA";
-      tdValor.append(iva);
+      tdValor.append(preco, iva);
 
       const tdAcao = document.createElement("td");
       tdAcao.className = "col-acao";
@@ -479,11 +500,29 @@ function renderizarCorpoClinico() {
 
   vazioEl.hidden = true;
   listaEl.replaceChildren(
-    ...filtrados.map((medico) => {
+    ...filtrados.map((medico, idx) => {
+      const theme = DOCTOR_THEMES[idx % DOCTOR_THEMES.length];
+
       const li = document.createElement("li");
-      li.className = "team-row";
+      li.className = "doctor-card";
+
+      const banner = document.createElement("div");
+      banner.className = `doctor-banner ${theme}`;
+      banner.setAttribute("aria-hidden", "true");
+
+      const body = document.createElement("div");
+      body.className = "doctor-body";
+
+      const top = document.createElement("div");
+      top.className = "doctor-top";
+
+      const avatar = document.createElement("span");
+      avatar.className = `doctor-avatar ${theme}`;
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = obterIniciais(medico.name);
 
       const identidade = document.createElement("div");
+      identidade.className = "doctor-identity";
       const nome = document.createElement("p");
       nome.className = "doctor-name";
       nome.textContent = medico.name;
@@ -491,14 +530,28 @@ function renderizarCorpoClinico() {
       cedula.className = "doctor-license num";
       cedula.textContent = medico.license;
       identidade.append(nome, cedula);
+      top.append(avatar, identidade);
 
-      const especialidade = document.createElement("p");
-      especialidade.className = "doctor-specialty";
-      especialidade.textContent = medico.specialty;
+      const espPill = document.createElement("span");
+      espPill.className = "doctor-specialty-pill";
+      espPill.textContent = medico.specialty;
 
-      const dias = document.createElement("p");
-      dias.className = "doctor-schedule";
-      dias.textContent = medico.days;
+      const daysBlock = document.createElement("div");
+      daysBlock.className = "doctor-days-block";
+      const pillsRow = document.createElement("div");
+      pillsRow.className = "weekday-pills";
+      pillsRow.setAttribute("aria-hidden", "true");
+      WEEKDAYS_SHORT.forEach(({ day, label, title }) => {
+        const pill = document.createElement("span");
+        pill.className = `day-pill${medico.weekdays.includes(day) ? " is-on" : ""}`;
+        pill.title = title;
+        pill.textContent = label;
+        pillsRow.append(pill);
+      });
+      const daysText = document.createElement("p");
+      daysText.className = "doctor-schedule-text";
+      daysText.textContent = `Em escala: ${medico.days}`;
+      daysBlock.append(pillsRow, daysText);
 
       const ctaWrap = document.createElement("div");
       ctaWrap.className = "doctor-cta-wrap";
@@ -509,18 +562,18 @@ function renderizarCorpoClinico() {
         btn.className = "btn-team";
         btn.dataset.serviceId = servicoAssociado.id;
         btn.dataset.doctorValue = `${medico.name} (${medico.license})`;
-        btn.textContent = "Pedir consulta";
+        btn.innerHTML = `<span>Pedir consulta</span>${ARROW_ICON_SVG}`;
         btn.setAttribute("aria-label", `Pedir consulta de ${medico.specialty} com ${medico.name}`);
         ctaWrap.append(btn);
       }
 
-      li.append(identidade, especialidade, dias, ctaWrap);
+      body.append(top, espPill, daysBlock, ctaWrap);
+      li.append(banner, body);
       return li;
     })
   );
 }
 
-/* Sincronização entre especialidade, médicos, teleconsulta e resumo */
 function atualizarProfissionaisPorEspecialidade(serviceId, doctorValueForcado = "") {
   const selectProf = document.getElementById("campo-profissional");
   const dica = document.getElementById("dica-profissional");
@@ -551,15 +604,11 @@ function atualizarProfissionaisPorEspecialidade(serviceId, doctorValueForcado = 
     selectProf.value = CLINIC.noPreferenceLabel;
   }
 
-  if (!servico) {
-    dica.textContent = "Lista atualizada consoante a especialidade escolhida.";
-  } else if (disponiveis.length === 0) {
-    dica.textContent = "A escala desta especialidade é confirmada diretamente pela secretaria.";
-  } else {
-    dica.textContent = disponiveis.length === 1
-      ? "1 profissional na escala habitual de exemplo."
-      : `${disponiveis.length} profissionais na escala habitual de exemplo.`;
-  }
+  if (!servico) dica.textContent = "Lista atualizada consoante a especialidade escolhida.";
+  else if (disponiveis.length === 0) dica.textContent = "A escala desta especialidade é confirmada diretamente pela secretaria.";
+  else dica.textContent = disponiveis.length === 1
+    ? "1 profissional na escala habitual de exemplo."
+    : `${disponiveis.length} profissionais na escala habitual de exemplo.`;
 }
 
 function atualizarTeleconsultaPorEspecialidade() {
@@ -572,23 +621,32 @@ function atualizarTeleconsultaPorEspecialidade() {
   radioTele.disabled = eEnfermagem;
   textoTele.textContent = eEnfermagem ? "Teleconsulta (indisponível)" : "Teleconsulta";
   aviso.hidden = !eEnfermagem;
-
-  if (eEnfermagem && radioTele.checked) {
-    document.getElementById("tipo-primeira").checked = true;
-  }
+  if (eEnfermagem && radioTele.checked) document.getElementById("tipo-primeira").checked = true;
 }
 
 function atualizarBannerSelecao() {
   const banner = document.getElementById("resumo-selecao");
   const servico = obterServico(state.servicoSelecionadoId);
-  if (!servico) {
-    banner.hidden = true;
-    return;
-  }
+  if (!servico) { banner.hidden = true; return; }
   document.getElementById("resumo-selecao-nome").textContent = servico.label;
   document.getElementById("resumo-selecao-detalhe").textContent =
     `${servico.duration} · ${formatarEuros(servico.priceCents)} (isento de IVA)`;
   banner.hidden = false;
+}
+
+function atualizarProgresso() {
+  const passoEspecialidade = Boolean(state.servicoSelecionadoId && obterServico(state.servicoSelecionadoId));
+  const passoData = Boolean(state.data && !obterMotivoEncerramento(state.data));
+  const nome = document.getElementById("campo-nome").value.trim();
+  const tel = document.getElementById("campo-telemovel").value.trim();
+  const passoUtente = nome.length >= 2 && telemovelPortuguesValido(tel);
+
+  const feitos = [passoEspecialidade, passoData, passoUtente].filter(Boolean).length;
+  const percentagem = Math.round((feitos / 3) * 100);
+  document.getElementById("progress-bar-fill").style.width = `${percentagem}%`;
+  document.getElementById("progress-label").textContent = feitos === 3
+    ? "Pronto para enviar (3/3)"
+    : `${feitos} de 3 passos essenciais`;
 }
 
 function atualizarResumoLive() {
@@ -609,13 +667,13 @@ function atualizarResumoLive() {
   document.getElementById("sum-profissional").textContent = profCurto;
   document.getElementById("sum-tipo").textContent = tipo || "—";
   document.getElementById("sum-regime").textContent =
-    regime === "Seguro / Subsistema de saúde" && seguradora
-      ? `${regime} (${seguradora})`
-      : regime;
+    regime === "Seguro / Subsistema de saúde" && seguradora ? `${regime} (${seguradora})` : regime;
   document.getElementById("sum-data").textContent = state.data ? formatarDataPt(state.data) : "—";
   document.getElementById("sum-periodo").textContent = periodo || "—";
   document.getElementById("sum-utente").textContent = nome || "Por preencher";
   document.getElementById("sum-lembrete").textContent = lembrete ? "Sim" : "Não";
+
+  atualizarProgresso();
 
   const painel = document.getElementById("painel-previsualizacao");
   if (!painel.hidden) {
@@ -644,11 +702,9 @@ function selecionarServicoParaMarcacao(serviceId, fazerScroll, doctorValueForcad
   }
 }
 
-/* Datas e ajuste automático do horário de sábado */
 function ajustarPeriodoParaData(iso) {
   const data = lerISODate(iso);
   const eSabado = Boolean(data && data.getDay() === 6);
-
   const radioManha = document.getElementById("periodo-manha");
   const textoManha = document.getElementById("texto-manha");
   const radioTarde = document.getElementById("periodo-tarde");
@@ -707,7 +763,6 @@ function iniciarCampoData() {
   validarData(inicial);
 }
 
-/* Validação inline */
 function definirErro(inputId, errId, mensagem) {
   const campo = document.getElementById(inputId);
   const erro = document.getElementById(errId);
@@ -717,9 +772,7 @@ function definirErro(inputId, errId, mensagem) {
   else campo.removeAttribute("aria-invalid");
 }
 
-function limparErro(inputId, errId) {
-  definirErro(inputId, errId, "");
-}
+function limparErro(inputId, errId) { definirErro(inputId, errId, ""); }
 
 function telemovelPortuguesValido(valor) {
   const limpo = valor.replace(/[\s\-()]/g, "").replace(/^(?:\+351|00351)/, "");
@@ -739,17 +792,14 @@ function validarFormulario() {
     definirErro("campo-especialidade", "erro-especialidade", "Selecione a especialidade ou ato pretendido.");
     primeiroInvalido = document.getElementById("campo-especialidade");
   }
-
   if (!validarData(state.data) && !primeiroInvalido) {
     primeiroInvalido = document.getElementById("campo-data");
   }
-
   const nome = document.getElementById("campo-nome").value.trim();
   if (nome.length < 2) {
     definirErro("campo-nome", "erro-nome", "Indique o nome do utente.");
     if (!primeiroInvalido) primeiroInvalido = document.getElementById("campo-nome");
   }
-
   const telemovel = document.getElementById("campo-telemovel").value.trim();
   if (!telemovelPortuguesValido(telemovel)) {
     definirErro(
@@ -766,11 +816,9 @@ function validarFormulario() {
     primeiroInvalido.focus();
     return false;
   }
-
   return true;
 }
 
-/* Mensagem estruturada para WhatsApp */
 function obterValorRadio(nome) {
   const checked = document.querySelector(`input[name="${nome}"]:checked`);
   return checked ? checked.value : "";
@@ -809,11 +857,7 @@ function construirMensagemWhatsApp() {
     `Telemóvel: ${telemovel}`,
     `Lembrete por WhatsApp na véspera: ${lembrete ? "Sim" : "Não"}`
   );
-
-  if (observacoes) {
-    linhas.push(`Observações: ${observacoes}`);
-  }
-
+  if (observacoes) linhas.push(`Observações: ${observacoes}`);
   linhas.push("", "(Pedido sujeito a confirmação telefónica ou por WhatsApp pela secretaria.)");
   return linhas.join("\n");
 }
@@ -836,7 +880,7 @@ async function copiarTexto(texto, botao) {
   setTimeout(() => { botao.textContent = rotuloOriginal; }, 1800);
 }
 
-/* Observação de secção ativa no topo e ocultação inteligente da barra mobile */
+/* Observadores: navegação ativa, ocultação da barra mobile e entrada suave das secções */
 function iniciarObservadores() {
   if (!("IntersectionObserver" in window)) return;
 
@@ -864,57 +908,58 @@ function iniciarObservadores() {
   if (dock && secaoMarcacao) {
     const dockObserver = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          dock.classList.toggle("is-hidden", entry.isIntersecting);
-        });
+        entries.forEach((entry) => dock.classList.toggle("is-hidden", entry.isIntersecting));
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 }
     );
     dockObserver.observe(secaoMarcacao);
   }
+
+  document.documentElement.classList.add("js-reveal");
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 }
 
-/* Eventos */
 function ligarEventos() {
-  document.getElementById("filtro-especialidade").addEventListener("change", (e) => {
-    aplicarFiltro(e.target.value);
-  });
-
+  document.getElementById("filtro-especialidade").addEventListener("change", (e) => aplicarFiltro(e.target.value));
   document.getElementById("filtro-chips").addEventListener("click", (e) => {
     const btn = e.target.closest(".chip-btn[data-filter-value]");
     if (!btn) return;
     aplicarFiltro(btn.dataset.filterValue);
   });
-
   document.getElementById("tabela-especialidades").addEventListener("click", (e) => {
     const linha = e.target.closest("tr[data-service-id]");
     if (!linha) return;
     selecionarServicoParaMarcacao(linha.dataset.serviceId, true);
   });
-
   document.getElementById("lista-medicos").addEventListener("click", (e) => {
     const btn = e.target.closest(".btn-team[data-service-id]");
     if (!btn) return;
     selecionarServicoParaMarcacao(btn.dataset.serviceId, true, btn.dataset.doctorValue);
   });
-
   document.getElementById("campo-especialidade").addEventListener("change", (e) => {
     selecionarServicoParaMarcacao(e.target.value, false);
   });
-
   document.querySelectorAll('input[name="regime"]').forEach((radio) => {
     radio.addEventListener("change", (e) => {
       document.getElementById("painel-seguro").hidden = e.target.value !== "Seguro / Subsistema de saúde";
       atualizarResumoLive();
     });
   });
-
   document.getElementById("campo-data").addEventListener("change", (e) => {
     state.data = e.target.value;
     validarData(state.data);
     atualizarResumoLive();
   });
-
   document.getElementById("btn-proximo-dia").addEventListener("click", () => {
     const selecionada = lerISODate(state.data);
     const hoje = obterHojeLisboa();
@@ -924,7 +969,6 @@ function ligarEventos() {
     validarData(state.data);
     atualizarResumoLive();
   });
-
   document.getElementById("campo-nome").addEventListener("input", () => limparErro("campo-nome", "erro-nome"));
   document.getElementById("campo-telemovel").addEventListener("input", () => limparErro("campo-telemovel", "erro-telemovel"));
   document.getElementById("form-marcacao").addEventListener("input", atualizarResumoLive);
@@ -936,18 +980,10 @@ function ligarEventos() {
     painel.hidden = !abrir;
     e.currentTarget.setAttribute("aria-expanded", String(abrir));
     e.currentTarget.textContent = abrir ? "Ocultar mensagem" : "Ver mensagem antes de enviar";
-    if (abrir) {
-      document.getElementById("texto-previsualizacao").textContent = construirMensagemWhatsApp();
-    }
+    if (abrir) document.getElementById("texto-previsualizacao").textContent = construirMensagemWhatsApp();
   });
-
-  document.getElementById("btn-copiar").addEventListener("click", (e) => {
-    copiarTexto(construirMensagemWhatsApp(), e.currentTarget);
-  });
-
-  document.getElementById("btn-copiar-resumo").addEventListener("click", (e) => {
-    copiarTexto(construirMensagemWhatsApp(), e.currentTarget);
-  });
+  document.getElementById("btn-copiar").addEventListener("click", (e) => copiarTexto(construirMensagemWhatsApp(), e.currentTarget));
+  document.getElementById("btn-copiar-resumo").addEventListener("click", (e) => copiarTexto(construirMensagemWhatsApp(), e.currentTarget));
 
   document.getElementById("form-marcacao").addEventListener("submit", (e) => {
     e.preventDefault();

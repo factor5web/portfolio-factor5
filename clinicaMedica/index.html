@@ -1,27 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clínica da Praça — Consultas Médicas e Especialidades</title>
-  <meta name="description" content="Clínica médica privada com Medicina Geral e Familiar, especialidades médicas, Psicologia, Nutrição e Enfermagem. Conceito demonstrativo — Portefólio Factor 5.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2328524a'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23f8f7f4' stroke-width='1.8'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23f8f7f4' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clínica da Praça em Coimbra — consultas médicas por marcação prévia, corpo clínico, preçário indicativo e pedido rápido via WhatsApp.">
+  <meta name="theme-color" content="#0f322c">
+  <title>Clínica da Praça — Clínica Médica · Coimbra</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#especialidades">Saltar para o conteúdo principal</a>
+  <a class="skip-link" href="#conteudo-principal">Saltar para o conteúdo principal</a>
 
-  <!-- Bloco 1: Faixa de urgências, cabeçalho institucional e contactos diretos -->
-  <header class="site-header" id="topo">
-    <div class="urgency-strip" role="note" aria-label="Informação sobre urgências médicas">
+  <!-- Bloco 1: Faixa de urgências, cabeçalho fixo e abertura gráfica -->
+  <header class="site-header">
+    <div class="urgency-strip" role="region" aria-label="Aviso de urgência médica">
       <div class="container urgency-inner">
+        <span class="urgency-dot" aria-hidden="true"></span>
         <p>
-          Em caso de urgência médica, ligue <a href="tel:112" class="num"><strong>112</strong></a>
-          ou <strong>SNS 24</strong> (<a href="tel:808242424" class="num"><strong>808 24 24 24</strong></a>).
+          Em caso de urgência médica, ligue <a class="num nowrap" href="tel:112"><strong>112</strong></a> ou SNS 24 (<a class="num nowrap" href="tel:808242424"><strong>808 24 24 24</strong></a>).
           <span class="urgency-sub">Sem serviço de urgência permanente.</span>
         </p>
       </div>
@@ -29,10 +31,12 @@
 
     <div class="topbar">
       <div class="container topbar-inner">
-        <a href="#topo" class="brand" aria-label="Clínica da Praça — Voltar ao topo">
-          <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <rect x="2" y="2" width="28" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M16 9.5v13M9.5 16h13" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/>
+        <a class="brand" href="#topo" aria-label="Clínica da Praça — Início">
+          <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
+            <rect width="38" height="38" rx="10" fill="#0f322c"/>
+            <rect x="3" y="3" width="32" height="32" rx="7.5" fill="none" stroke="#dfb484" stroke-opacity="0.55" stroke-width="1"/>
+            <path d="M19 11.5v15M11.5 19h15" stroke="#faf8f3" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="19" cy="19" r="2.2" fill="#b3542d"/>
           </svg>
           <span class="brand-text">
             <span class="brand-name">Clínica da Praça</span>
@@ -43,82 +47,215 @@
         <nav class="topnav" aria-label="Navegação principal">
           <a href="#especialidades">Especialidades</a>
           <a href="#corpo-clinico">Corpo Clínico</a>
+          <a href="#como-funciona">Como funciona</a>
           <a href="#informacoes">Informações</a>
         </nav>
 
-        <a href="#marcacao" class="btn btn-primary btn-sm">Pedir marcação</a>
+        <a class="btn btn-primary btn-sm topbar-cta" href="#marcacao">Pedir marcação</a>
       </div>
-    </div>
-
-    <div class="container hero">
-      <div class="hero-content">
-        <h1>Consultas médicas por marcação, com acompanhamento próximo e reservado.</h1>
-        <p class="hero-lead">
-          Espaço de saúde privado dedicado a Medicina Geral e Familiar, especialidades de ambulatório, Psicologia, Nutrição e atos de Enfermagem. Os pedidos de marcação são confirmados pela secretaria por telefone ou WhatsApp.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#marcacao" class="btn btn-primary">Pedir marcação</a>
-          <a href="#especialidades" class="btn btn-outline">Ver preçário indicativo</a>
-        </div>
-
-        <dl class="quick-contacts">
-          <div>
-            <dt>Telefone e WhatsApp</dt>
-            <dd class="num contact-stack">
-              <span>Tel. <a class="text-link nowrap" href="tel:+351239000000" aria-label="Ligar para o telefone fixo 239 000 000">239 000 000</a></span>
-              <span>WA <a id="top-wa-link" class="text-link nowrap" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp 910 000 000">910 000 000</a></span>
-            </dd>
-          </div>
-          <div>
-            <dt>Morada</dt>
-            <dd>
-              Rua do Colégio Novo, n.º 14, 1.º Esq.<br>
-              <span class="num nowrap">3000-000</span> Coimbra, Portugal
-            </dd>
-          </div>
-          <div>
-            <dt>Horário de funcionamento</dt>
-            <dd class="num contact-stack">
-              <span>Seg–Sex: 08h30–19h00</span>
-              <span>Sáb: 09h00–13h00</span>
-              <span class="muted-inline">Dom e feriados: Encerrado</span>
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <figure class="photo-slot slot-rececao" data-fallback-tag="rececao.jpg">
-        <img
-          src="images/rececao.jpg"
-          alt="Receção e sala de espera da Clínica da Praça com balcão em madeira clara e cadeirões verde-escuro"
-          width="1200"
-          height="900"
-          loading="eager"
-          fetchpriority="high"
-        >
-        <figcaption class="photo-caption sr-only">
-          Receção e sala de espera em luz natural, proporção 4:3, sem utentes identificáveis.
-        </figcaption>
-      </figure>
     </div>
   </header>
 
-  <main>
-    <!-- Bloco 2: Especialidades, preçário indicativo e corpo clínico -->
-    <section id="especialidades" class="section" aria-labelledby="especialidades-titulo">
+  <main id="conteudo-principal">
+    <!-- Hero editorial com elementos gráficos em camadas -->
+    <section id="topo" class="hero-band">
+      <svg class="hero-bg-arcs" viewBox="0 0 700 700" fill="none" aria-hidden="true">
+        <circle cx="560" cy="160" r="250" stroke="#0f322c" stroke-opacity="0.06" stroke-width="1.5"/>
+        <circle cx="560" cy="160" r="340" stroke="#b3542d" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="6 8"/>
+        <path d="M510 55c42 40 64 96 52 152-52-18-88-68-86-124 12 28 32 52 58 68-14-30-22-63-24-96Z" fill="#1d4b42" fill-opacity="0.06"/>
+        <path d="M620 280c-30 56-90 88-152 84 12-56 58-98 116-102-28 16-50 38-64 66 32-18 66-34 100-48Z" fill="#b3542d" fill-opacity="0.07"/>
+      </svg>
+
+      <div class="container hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Espaço de saúde privado · Centro de Coimbra</span>
+          </p>
+
+          <h1>
+            Consultas médicas por marcação, com acompanhamento
+            <span class="hero-accent">
+              <em>próximo e reservado.</em>
+              <svg class="hero-underline" viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 10.5C82 2.5 224 1.5 317 9" fill="none" stroke="#b3542d" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-lead">
+            Medicina Geral e Familiar, especialidades de ambulatório, Psicologia, Nutrição e atos de Enfermagem. Todos os pedidos são confirmados pessoalmente pela secretaria por telefone ou WhatsApp.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#marcacao">
+              <span>Pedir marcação</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-outline" href="#especialidades">Ver preçário indicativo</a>
+          </div>
+
+          <dl class="quick-contacts">
+            <div class="qc-item">
+              <span class="qc-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <dt>Telefone e WhatsApp</dt>
+                <dd class="contact-stack num">
+                  <a class="text-link nowrap" href="tel:+351239000000">239 000 000</a>
+                  <a id="top-wa-link" class="text-link nowrap" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">910 000 000 <span class="muted-inline">(WhatsApp)</span></a>
+                </dd>
+              </div>
+            </div>
+
+            <div class="qc-item">
+              <span class="qc-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <dt>Morada</dt>
+                <dd class="contact-stack">
+                  <span>Rua do Colégio Novo, n.º 14, 1.º Esq.</span>
+                  <span class="num">3000-000 Coimbra</span>
+                </dd>
+              </div>
+            </div>
+
+            <div class="qc-item">
+              <span class="qc-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <div>
+                <dt>Horário</dt>
+                <dd class="contact-stack num">
+                  <span>Seg–Sex: 08h30–19h00</span>
+                  <span>Sáb: 09h00–13h00</span>
+                  <span class="muted-inline">Dom: Encerrado</span>
+                </dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Palco visual com camadas geométricas, selo rotativo e cartão flutuante -->
+        <div class="hero-media">
+          <div class="media-stripe-card" aria-hidden="true"></div>
+          <div class="media-arch-outline" aria-hidden="true"></div>
+          <div class="media-dots" aria-hidden="true"></div>
+
+          <figure class="photo-slot slot-rececao" data-fallback-tag="rececao.jpg">
+            <img
+              src="rececao.jpg"
+              alt="Receção e sala de espera da Clínica da Praça, luminosa e tranquila, em madeira clara e tons verde-pinho"
+              width="1200"
+              height="900"
+            >
+            <!-- Ilustração editorial visível automaticamente enquanto a foto real não existir -->
+            <div class="photo-illustration" aria-hidden="true">
+              <svg viewBox="0 0 420 320" fill="none">
+                <rect width="420" height="320" fill="url(#bgHeroIll)"/>
+                <circle cx="315" cy="90" r="68" fill="#dfb484" fill-opacity="0.32"/>
+                <circle cx="315" cy="90" r="92" stroke="#dfb484" stroke-opacity="0.4" stroke-dasharray="4 6"/>
+                <path d="M40 320V165a100 100 0 0 1 200 0v155H40Z" fill="#0f322c" fill-opacity="0.88"/>
+                <path d="M68 320V172a72 72 0 0 1 144 0v148H68Z" stroke="#dfb484" stroke-opacity="0.55" stroke-width="1.5"/>
+                <path d="M140 120v125M140 168c-26-4-42-22-46-46 28 0 44 18 46 46Zm0-26c24-6 40-22 44-46-26 2-42 18-44 46Zm0 64c-28-6-46-24-52-50 30 2 48 20 52 50Zm0 26c28-6 46-24 52-50-30 2-48 20-52 50Z" stroke="#e1ebe5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="215" y="218" width="175" height="102" rx="12" fill="#faf8f3" stroke="#d5cec1"/>
+                <path d="M242 252h120M242 272h86M242 292h64" stroke="#1d4b42" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="352" cy="282" r="18" fill="#b3542d"/>
+                <path d="M352 274v16M344 282h16" stroke="#faf8f3" stroke-width="2.4" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="bgHeroIll" x1="0" y1="0" x2="420" y2="320" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#e5ede8"/>
+                    <stop offset="1" stop-color="#efe3d3"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="photo-tag num">Espaço rececao.jpg · 4:3</span>
+            </div>
+            <figcaption class="photo-caption sr-only">
+              Receção da clínica (substitua colocando rececao.jpg na mesma pasta).
+            </figcaption>
+          </figure>
+
+          <!-- Selo circular tipográfico rotativo -->
+          <svg class="hero-seal" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+            <defs>
+              <path id="seal-path" d="M 60, 60 m -43, 0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0"/>
+            </defs>
+            <circle cx="60" cy="60" r="57" fill="#0f322c"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#dfb484" stroke-width="1" stroke-dasharray="2.5 3.5"/>
+            <text fill="#faf8f3" font-size="8.4" font-weight="600" letter-spacing="1.85">
+              <textPath href="#seal-path" startOffset="0%">CLÍNICA PRIVADA • COIMBRA • SAÚDE • </textPath>
+            </text>
+            <circle cx="60" cy="60" r="24" fill="#17443c" stroke="#dfb484" stroke-opacity="0.45"/>
+            <path d="M60 48v24M48 60h24" stroke="#e5a97c" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <div class="hero-float-card">
+            <span class="float-pulse" aria-hidden="true"></span>
+            <div>
+              <strong>Pedidos abertos hoje</strong>
+              <span>Confirmação pessoal via WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faixa gráfica de indicadores / pilares de confiança -->
+      <div class="container pillars-wrap">
+        <ul class="pillars-strip" aria-label="Indicadores de atendimento">
+          <li class="pillar-item">
+            <span class="pillar-num num">10</span>
+            <div>
+              <strong>Consultas e atos</strong>
+              <span>Preçário público isento de IVA</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-num num">06</span>
+            <div>
+              <strong>Profissionais em escala</strong>
+              <span>Acompanhamento de continuidade</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-num num">24h</span>
+            <div>
+              <strong>Aviso de remarcação</strong>
+              <span>Alteração simples via WhatsApp</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-num num">100%</span>
+            <div>
+              <strong>Por marcação prévia</strong>
+              <span>Sem longas esperas na receção</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bloco 2: Especialidades, Preçário e Corpo Clínico -->
+    <section id="especialidades" class="section section-light" aria-labelledby="especialidades-titulo">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-label">01 / Especialidades e Preçário</p>
+        <div class="section-head reveal">
+          <div class="section-title-block">
+            <span class="section-watermark num" aria-hidden="true">01</span>
+            <p class="section-label">
+              <span class="label-num num">01</span>
+              <span class="label-sep" aria-hidden="true"></span>
+              <span>Especialidades e Preçário</span>
+            </p>
             <h2 id="especialidades-titulo">Consultas, atos e valores indicativos</h2>
           </div>
           <p class="section-desc">
-            Valores de referência em regime privado, <strong>isentos de IVA</strong>. Selecione qualquer linha da tabela para pré-preencher o pedido de marcação.
+            Valores de referência em regime privado, <strong>isentos de IVA</strong>. Selecione qualquer linha para pré-preencher automaticamente o pedido de marcação.
           </p>
         </div>
 
-        <div class="filter-bar">
+        <div class="filter-bar reveal">
           <div class="filter-field">
             <label for="filtro-especialidade">Filtrar por especialidade</label>
             <select id="filtro-especialidade">
@@ -131,7 +268,7 @@
           <p class="filter-status num" id="contagem-resultados" aria-live="polite"></p>
         </div>
 
-        <div class="table-container">
+        <div class="table-container reveal">
           <table class="price-table" aria-describedby="nota-precario">
             <thead>
               <tr>
@@ -146,14 +283,28 @@
         </div>
 
         <p class="table-note" id="nota-precario">
-          Regime privado — isento de IVA. Meios complementares de diagnóstico, relatórios clínicos ou procedimentos adicionais são sempre informados e orçamentados antes da realização.
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Regime privado — isento de IVA. Meios complementares de diagnóstico, relatórios clínicos ou procedimentos adicionais são sempre informados e orçamentados antes da realização.</span>
         </p>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg class="ornament-cross" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" transform="rotate(45 12 12)" fill="#f8ebe3" stroke="#c86d42" stroke-width="1.3"/>
+            <path d="M12 8v8M8 12h8" stroke="#0f322c" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="ornament-line"></span>
+        </div>
 
         <!-- Subsecção: Corpo clínico -->
         <div class="clinical-team" id="corpo-clinico" aria-labelledby="equipa-titulo">
-          <div class="subsection-head">
+          <div class="subsection-head reveal">
             <div>
-              <p class="section-label">Corpo Clínico</p>
+              <p class="section-label">
+                <span class="label-num">Equipa</span>
+                <span class="label-sep" aria-hidden="true"></span>
+                <span>Corpo Clínico</span>
+              </p>
               <h3 id="equipa-titulo">Profissionais em escala habitual</h3>
             </div>
             <p class="section-desc">
@@ -161,7 +312,7 @@
             </p>
           </div>
 
-          <ul class="team-list" id="lista-medicos"></ul>
+          <ul class="team-grid reveal" id="lista-medicos"></ul>
           <p class="team-empty" id="medicos-vazio" hidden>
             Para a especialidade filtrada, a disponibilidade e identificação do profissional são indicadas pela secretaria aquando da confirmação do pedido.
           </p>
@@ -169,12 +320,73 @@
       </div>
     </section>
 
-    <!-- Bloco 3: Fluxo funcional de pedido de marcação -->
-    <section id="marcacao" class="section section-white" aria-labelledby="marcacao-titulo">
+    <!-- Divisória curva orgânica para a faixa escura -->
+    <div class="wave-divider wave-to-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+        <path d="M0,26 C280,72 620,0 980,38 C1200,60 1350,24 1440,14 L1440,68 L0,68 Z" fill="#0f322c"/>
+      </svg>
+    </div>
+
+    <!-- Faixa gráfica intermédia: Como funciona em 3 passos -->
+    <section id="como-funciona" class="process-band" aria-labelledby="processo-titulo">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-label">02 / Pedido de Marcação</p>
+        <div class="process-head reveal">
+          <p class="section-label label-light">
+            <span class="label-num">Simples e direto</span>
+            <span class="label-sep" aria-hidden="true"></span>
+            <span>Fluxo de atendimento</span>
+          </p>
+          <h2 id="processo-titulo">Como funciona o pedido de marcação</h2>
+        </div>
+
+        <ol class="process-steps reveal">
+          <li class="process-step">
+            <div class="process-icon-wrap">
+              <span class="process-badge num">1</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Escolha a especialidade</h3>
+            <p>Selecione uma consulta ou profissional acima — os dados passam automaticamente para o formulário.</p>
+          </li>
+
+          <li class="process-step">
+            <div class="process-icon-wrap">
+              <span class="process-badge num">2</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            </div>
+            <h3>Indique data e período</h3>
+            <p>O sistema deteta domingos, feriados nacionais e o horário reduzido de sábado antes de enviar.</p>
+          </li>
+
+          <li class="process-step">
+            <div class="process-icon-wrap">
+              <span class="process-badge num">3</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <h3>Confirmação pela secretaria</h3>
+            <p>Envie o resumo estruturado pelo WhatsApp e receba a hora exata por telefone ou mensagem.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="wave-divider wave-from-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+        <path d="M0,18 C360,72 820,0 1440,42 L1440,0 L0,0 Z" fill="#0f322c"/>
+      </svg>
+    </div>
+
+    <!-- Bloco 3: Formulário com barra de progresso e resumo escuro -->
+    <section id="marcacao" class="section section-sage" aria-labelledby="marcacao-titulo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-title-block">
+            <span class="section-watermark num" aria-hidden="true">02</span>
+            <p class="section-label">
+              <span class="label-num num">02</span>
+              <span class="label-sep" aria-hidden="true"></span>
+              <span>Pedido de Marcação</span>
+            </p>
             <h2 id="marcacao-titulo">Pedir marcação de consulta</h2>
           </div>
           <p class="section-desc">
@@ -190,10 +402,24 @@
           <span class="banner-meta num" id="resumo-selecao-detalhe"></span>
         </div>
 
-        <div class="booking-layout">
-          <form id="form-marcacao" class="booking-form" novalidate>
+        <div class="booking-layout reveal">
+          <form id="form-marcacao" class="booking-form booking-form-card" novalidate>
+            <!-- Barra visual de progresso -->
+            <div class="form-progress" aria-live="polite">
+              <div class="progress-head">
+                <span>Preenchimento do pedido</span>
+                <strong class="num" id="progress-label">0 de 3 passos essenciais</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-bar-fill"></div>
+              </div>
+            </div>
+
             <fieldset class="form-section">
-              <legend>1. Consulta e regime</legend>
+              <legend>
+                <span class="legend-badge num" aria-hidden="true">1</span>
+                <span>Consulta e regime</span>
+              </legend>
 
               <div class="grid-2">
                 <div class="field">
@@ -264,7 +490,10 @@
             </fieldset>
 
             <fieldset class="form-section">
-              <legend>2. Data e período preferidos</legend>
+              <legend>
+                <span class="legend-badge num" aria-hidden="true">2</span>
+                <span>Data e período preferidos</span>
+              </legend>
 
               <div class="grid-2">
                 <div class="field">
@@ -295,7 +524,10 @@
             </fieldset>
 
             <fieldset class="form-section">
-              <legend>3. Dados do utente</legend>
+              <legend>
+                <span class="legend-badge num" aria-hidden="true">3</span>
+                <span>Dados do utente</span>
+              </legend>
 
               <div class="grid-2">
                 <div class="field">
@@ -318,9 +550,10 @@
 
               <div class="field">
                 <label for="campo-observacoes">Observações (opcional)</label>
-                <p class="rgpd-notice" id="aviso-rgpd">
-                  Aviso de privacidade (RGPD): Por favor, não indique sintomas detalhados, diagnósticos nem resultados de exames neste formulário.
-                </p>
+                <div class="rgpd-notice" id="aviso-rgpd">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span><strong>Privacidade (RGPD):</strong> Por favor, não indique sintomas detalhados, diagnósticos nem resultados de exames neste formulário.</span>
+                </div>
                 <textarea id="campo-observacoes" name="observacoes" rows="3" aria-describedby="aviso-rgpd" placeholder="Ex.: preferência por horário no início da tarde ou necessidade de mobilidade reduzida"></textarea>
               </div>
             </fieldset>
@@ -328,7 +561,10 @@
             <div class="form-alert" id="alerta-formulario" role="alert" hidden></div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Preparar e abrir no WhatsApp</button>
+              <button type="submit" class="btn btn-primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Preparar e abrir no WhatsApp</span>
+              </button>
               <button type="button" class="btn-link" id="btn-previsualizar" aria-expanded="false" aria-controls="painel-previsualizacao">
                 Ver mensagem antes de enviar
               </button>
@@ -345,11 +581,19 @@
             </div>
           </form>
 
-          <!-- Cartão de resumo em tempo real (desktop) -->
+          <!-- Cartão escuro tipo bilhete de marcação (desktop) -->
           <aside class="booking-summary" aria-label="Resumo do pedido em curso">
-            <p class="summary-eyebrow">Resumo do pedido</p>
+            <div class="summary-head">
+              <span class="summary-badge-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+              </span>
+              <p class="summary-eyebrow">Ficha do pedido</p>
+            </div>
+
             <p class="summary-service" id="sum-especialidade">Por selecionar</p>
             <p class="summary-price num" id="sum-detalhe">Escolha uma especialidade ou ato na tabela ou no formulário.</p>
+
+            <div class="ticket-cut" aria-hidden="true"></div>
 
             <dl class="summary-list">
               <div>
@@ -377,14 +621,14 @@
                 <dd id="sum-utente">Por preencher</dd>
               </div>
               <div>
-                <dt>Lembrete véspera</dt>
+                <dt>Lembrete</dt>
                 <dd id="sum-lembrete">Não</dd>
               </div>
             </dl>
 
             <div class="summary-actions">
-              <button type="submit" form="form-marcacao" class="btn btn-primary btn-full">Abrir pedido no WhatsApp</button>
-              <button type="button" class="btn btn-outline btn-sm btn-full" id="btn-copiar-resumo">Copiar resumo</button>
+              <button type="submit" form="form-marcacao" class="btn btn-cream btn-full">Abrir pedido no WhatsApp</button>
+              <button type="button" class="btn btn-ghost-light btn-sm btn-full" id="btn-copiar-resumo">Copiar resumo</button>
             </div>
             <p class="summary-note">
               Confirmação final efetuada pela secretaria por telefone ou WhatsApp durante o horário de atendimento.
@@ -394,12 +638,19 @@
       </div>
     </section>
 
-    <!-- Bloco 4: Informações práticas e perguntas frequentes -->
-    <section id="informacoes" class="section" aria-labelledby="info-titulo">
+    <!-- Bloco 4: Informações práticas, horários visuais e FAQ -->
+    <section id="informacoes" class="section section-light" aria-labelledby="info-titulo">
       <div class="container info-layout">
-        <div>
-          <p class="section-label">03 / Informações Práticas</p>
-          <h2 id="info-titulo">Antes de se dirigir à clínica</h2>
+        <div class="reveal">
+          <div class="section-title-block">
+            <span class="section-watermark num" aria-hidden="true">03</span>
+            <p class="section-label">
+              <span class="label-num num">03</span>
+              <span class="label-sep" aria-hidden="true"></span>
+              <span>Informações Práticas</span>
+            </p>
+            <h2 id="info-titulo">Antes de se dirigir à clínica</h2>
+          </div>
 
           <ol class="practical-list">
             <li>
@@ -420,7 +671,7 @@
               <span class="step-index num">03</span>
               <div>
                 <h3>Desmarcação e remarcação</h3>
-                <p>Agradecemos que comunique qualquer desmarcação ou remarcação até <strong>24 horas antes</strong> da consulta, libertando a vaga para outros utentes.</p>
+                <p>Agradecemos que comunique qualquer alteração até <strong>24 horas antes</strong> da consulta, libertando a vaga para outros utentes.</p>
               </div>
             </li>
             <li>
@@ -434,7 +685,7 @@
               <span class="step-index num">05</span>
               <div>
                 <h3>Acessos e estacionamento</h3>
-                <p>Zona central servida por transportes urbanos e estacionamento público tarifado na envolvente (indicação demonstrativa para localização de exemplo).</p>
+                <p>Zona central servida por transportes urbanos e estacionamento público tarifado na envolvente (indicação demonstrativa).</p>
               </div>
             </li>
           </ol>
@@ -464,25 +715,89 @@
           </div>
 
           <div class="reschedule-strip">
-            <p>Já tem uma marcação confirmada e precisa de alterar a data ou cancelar?</p>
-            <a id="link-remarcar" class="btn btn-outline" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">
-              Precisa de desmarcar ou remarcar?
+            <div>
+              <p class="reschedule-title">Precisa de alterar ou cancelar uma marcação?</p>
+              <p class="reschedule-sub">Fale diretamente com a secretaria até 24 horas antes da consulta confirmada.</p>
+            </div>
+            <a id="link-remarcar" class="btn btn-cream" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Desmarcar ou remarcar</span>
             </a>
           </div>
         </div>
 
-        <figure class="photo-slot slot-consultorio" data-fallback-tag="consultorio.jpg">
-          <img
-            src="images/consultorio.jpg"
-            alt="Gabinete de consulta da Clínica da Praça com secretária em madeira clara, cadeiras verde-escuro e marquesa discreta"
-            width="1200"
-            height="800"
-            loading="lazy"
-          >
-          <figcaption class="photo-caption sr-only">
-            Gabinete de consulta em luz natural, proporção 3:2, com secretária arrumada e área de observação discreta.
-          </figcaption>
-        </figure>
+        <div class="info-media-sticky reveal">
+          <div class="info-media-frame">
+            <div class="info-arch-outline" aria-hidden="true"></div>
+            <figure class="photo-slot slot-consultorio" data-fallback-tag="consultorio.jpg">
+              <img
+                src="consultorio.jpg"
+                alt="Gabinete de consulta da Clínica da Praça com secretária em madeira clara, cadeiras verde-escuro e marquesa discreta"
+                width="1200"
+                height="800"
+                loading="lazy"
+              >
+              <!-- Ilustração editorial visível automaticamente enquanto a foto real não existir -->
+              <div class="photo-illustration" aria-hidden="true">
+                <svg viewBox="0 0 450 300" fill="none">
+                  <rect width="450" height="300" fill="url(#bgConsultIll)"/>
+                  <path d="M280 0h170v300H280V0Z" fill="#0f322c" fill-opacity="0.06"/>
+                  <circle cx="98" cy="86" r="56" fill="#dfb484" fill-opacity="0.3"/>
+                  <rect x="74" y="138" width="212" height="122" rx="14" fill="#ffffff" stroke="#d5cec1"/>
+                  <rect x="96" y="160" width="90" height="8" rx="4" fill="#0f322c" fill-opacity="0.78"/>
+                  <rect x="96" y="178" width="144" height="6" rx="3" fill="#0f322c" fill-opacity="0.18"/>
+                  <rect x="96" y="194" width="118" height="6" rx="3" fill="#0f322c" fill-opacity="0.18"/>
+                  <rect x="96" y="218" width="76" height="22" rx="11" fill="#e1ebe5"/>
+                  <rect x="180" y="218" width="54" height="22" rx="11" fill="#f6e6dc"/>
+                  <path d="M332 80c36 0 64 28 64 64v156H268V144c0-36 28-64 64-64Z" fill="#17443c"/>
+                  <path d="M332 130v96M332 162c-18-6-28-20-32-38 20 0 30 14 32 38Zm0 26c18-6 28-20 32-38-20 0-30 14-32 38Z" stroke="#dfb484" stroke-width="2" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="bgConsultIll" x1="0" y1="0" x2="450" y2="300" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f2e8da"/>
+                      <stop offset="1" stop-color="#dce8e2"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="photo-tag num">Espaço consultorio.jpg · 3:2</span>
+              </div>
+              <figcaption class="photo-caption sr-only">
+                Gabinete de consulta em luz natural (substitua colocando consultorio.jpg na mesma pasta).
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Cartão visual de horários semanais -->
+          <div class="hours-card" aria-label="Resumo gráfico de horários">
+            <p class="hours-card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Horário de funcionamento</span>
+            </p>
+            <div class="hours-rows num">
+              <div class="hours-row">
+                <span class="status-dot dot-open" aria-hidden="true"></span>
+                <span class="hours-day">Segunda a sexta</span>
+                <strong>08h30 – 19h00</strong>
+              </div>
+              <div class="hours-row">
+                <span class="status-dot dot-partial" aria-hidden="true"></span>
+                <span class="hours-day">Sábado</span>
+                <strong>09h00 – 13h00</strong>
+              </div>
+              <div class="hours-row is-closed">
+                <span class="status-dot dot-closed" aria-hidden="true"></span>
+                <span class="hours-day">Domingos e feriados</span>
+                <strong>Encerrado</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-chips" aria-label="Meios de pagamento aceites">
+            <span>Multibanco</span>
+            <span>MB WAY</span>
+            <span>Dinheiro</span>
+            <span>Fatura com NIF</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -491,8 +806,18 @@
   <footer id="contactos" class="site-footer">
     <div class="container footer-top">
       <div>
-        <p class="footer-brand">Clínica da Praça</p>
-        <p>Rua do Colégio Novo, n.º 14, 1.º Esq. — <span class="num nowrap">3000-000</span> Coimbra, Portugal</p>
+        <div class="footer-brand-row">
+          <svg width="36" height="36" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="35" height="35" rx="9" fill="#17443c" stroke="#dfb484" stroke-width="1.25"/>
+            <path d="M19 11.5v15M11.5 19h15" stroke="#faf8f3" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="19" cy="19" r="2.2" fill="#e5a97c"/>
+          </svg>
+          <div>
+            <p class="footer-brand">Clínica da Praça</p>
+            <p class="footer-subbrand">Clínica Médica · Coimbra</p>
+          </div>
+        </div>
+        <p class="footer-address">Rua do Colégio Novo, n.º 14, 1.º Esq. — <span class="num nowrap">3000-000</span> Coimbra, Portugal</p>
         <p class="footer-hours num">
           Segunda a sexta: 08h30–19h00 · Sábado: 09h00–13h00 · Domingos e feriados: Encerrado
         </p>
@@ -519,9 +844,17 @@
 
   <!-- Barra fixa rápida exclusiva para telemóvel -->
   <nav class="mobile-dock" id="mobile-dock" aria-label="Ações rápidas">
-    <a class="dock-btn" href="tel:+351239000000">Ligar</a>
-    <a class="dock-btn" id="dock-wa-link" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <a class="dock-btn dock-btn-primary" href="#marcacao">Pedir marcação</a>
+    <a class="dock-btn" href="tel:+351239000000">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Ligar</span>
+    </a>
+    <a class="dock-btn" id="dock-wa-link" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="dock-btn dock-btn-primary" href="#marcacao">
+      <span>Pedir marcação</span>
+    </a>
   </nav>
 </body>
 </html>
