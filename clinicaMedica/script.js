@@ -1,11 +1,8 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
-
-  // 1. Mostrar fotografias reais quando existirem em img/
-  document.querySelectorAll('.real-photo').forEach((img) => {
+  // 1. Mostrar fotografias reais suavemente quando existirem em img/
+  document.querySelectorAll('.real-photo, .hero-photo').forEach((img) => {
     const show = () => img.classList.add('is-loaded');
     if (img.complete && img.naturalWidth > 0) {
       show();
@@ -15,12 +12,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 2. Estado Aberto / Encerrado (fuso Europe/Lisbon)
-  const statusPill = document.getElementById('clinic-status');
+  // 2. Cabeçalho transparente sobre o banner, branco sólido ao fazer scroll
+  const siteHeader = document.getElementById('site-header');
+  const syncHeader = () => {
+    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 48);
+  };
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  // 3. Estado Aberto / Encerrado (fuso Europe/Lisbon) dentro da gaveta do menu
+  const statusEl = document.getElementById('clinic-status');
   const statusText = document.getElementById('clinic-status-text');
 
   const updateStatus = () => {
-    if (!statusPill || !statusText) return;
+    if (!statusEl || !statusText) return;
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Lisbon',
       weekday: 'short',
@@ -40,151 +45,74 @@ document.addEventListener('DOMContentLoaded', () => {
       open = mins >= 8 * 60 && mins < 18 * 60;
     }
 
-    statusPill.classList.toggle('is-open', open);
-    statusPill.classList.toggle('is-closed', !open);
+    statusEl.classList.toggle('is-open', open);
+    statusEl.classList.toggle('is-closed', !open);
     statusText.textContent = open ? 'Aberto agora' : 'Encerrado';
   };
   updateStatus();
 
-  // 3. Menu móvel
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileNav = document.getElementById('mobile-nav');
+  // 4. Gestão partilhada da gaveta de menu e do modal
+  const menuOpenBtn = document.getElementById('menu-open');
+  const menuCloseBtn = document.getElementById('menu-close');
+  const navDrawer = document.getElementById('nav-drawer');
+  const drawerBackdrop = document.getElementById('drawer-backdrop');
+  const bookingModal = document.getElementById('booking-modal');
+  let lastDrawerFocus = null;
+  let lastModalFocus = null;
 
-  const closeMobileNav = () => {
-    if (!menuToggle || !mobileNav) return;
-    mobileNav.hidden = true;
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menu');
+  const syncBodyScroll = () => {
+    const anyOpen = (navDrawer && !navDrawer.hidden) || (bookingModal && !bookingModal.hidden);
+    document.body.classList.toggle('overlay-open', Boolean(anyOpen));
   };
 
-  menuToggle?.addEventListener('click', () => {
-    const opening = mobileNav.hidden;
-    mobileNav.hidden = !opening;
-    menuToggle.setAttribute('aria-expanded', String(opening));
-    menuToggle.setAttribute('aria-label', opening ? 'Fechar menu' : 'Abrir menu');
+  const openDrawer = () => {
+    if (!navDrawer || !drawerBackdrop) return;
+    lastDrawerFocus = document.activeElement;
+    navDrawer.hidden = false;
+    drawerBackdrop.hidden = false;
+    menuOpenBtn?.setAttribute('aria-expanded', 'true');
+    syncBodyScroll();
+    window.setTimeout(() => menuCloseBtn?.focus(), 40);
+  };
+
+  const closeDrawer = (restoreFocus = true) => {
+    if (!navDrawer || navDrawer.hidden) return;
+    navDrawer.hidden = true;
+    drawerBackdrop.hidden = true;
+    menuOpenBtn?.setAttribute('aria-expanded', 'false');
+    syncBodyScroll();
+    if (restoreFocus && lastDrawerFocus && typeof lastDrawerFocus.focus === 'function') {
+      lastDrawerFocus.focus();
+    }
+  };
+
+  menuOpenBtn?.addEventListener('click', openDrawer);
+  menuCloseBtn?.addEventListener('click', () => closeDrawer(true));
+  drawerBackdrop?.addEventListener('click', () => closeDrawer(true));
+
+  navDrawer?.querySelectorAll('.drawer-nav a').forEach((link) => {
+    link.addEventListener('click', () => closeDrawer(false));
   });
 
-  mobileNav?.querySelectorAll('a, button').forEach((item) => {
-    item.addEventListener('click', closeMobileNav);
-  });
+  // 5. Separadores de filtro das especialidades
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+  const serviceRows = Array.from(document.querySelectorAll('.service-row'));
 
-  // 4. Utilitário para normalizar acentos nas pesquisas
-  const normalize = (str) =>
-    str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-
-  const highlightElement = (el) => {
-    if (!el) return;
-    document.querySelectorAll('.is-highlight').forEach((n) => n.classList.remove('is-highlight'));
-    el.classList.add('is-highlight');
-    el.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
-    window.setTimeout(() => el.classList.remove('is-highlight'), 2400);
-  };
-
-  // 5. Diretório editorial de especialidades (filtros + pesquisa + acordeão)
-  const filterBtns = Array.from(document.querySelectorAll('.spec-filter'));
-  const specRows = Array.from(document.querySelectorAll('.spec-row'));
-  const specSearchInput = document.getElementById('spec-list-search');
-  const specEmpty = document.getElementById('spec-empty');
-  let activeFilter = 'todas';
-
-  const applySpecFilters = () => {
-    const term = normalize(specSearchInput?.value || '');
-    let visible = 0;
-
-    specRows.forEach((row) => {
-      const catOk = activeFilter === 'todas' || row.dataset.cat === activeFilter;
-      const haystack = normalize(`${row.dataset.specialty} ${row.dataset.keywords} ${row.textContent}`);
-      const termOk = !term || haystack.includes(term);
-      const show = catOk && termOk;
-      row.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    if (specEmpty) specEmpty.hidden = visible > 0;
-  };
-
-  filterBtns.forEach((btn) => {
+  tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
+      const filter = btn.dataset.filter;
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
-      applySpecFilters();
+      serviceRows.forEach((row) => {
+        row.hidden = !(filter === 'todas' || row.dataset.cat === filter);
+      });
     });
   });
 
-  specSearchInput?.addEventListener('input', applySpecFilters);
-
-  document.querySelectorAll('.acc-toggle').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const row = btn.closest('.spec-row');
-      const panel = row?.querySelector('.spec-extra');
-      if (!panel) return;
-      const opening = panel.hidden;
-      panel.hidden = !opening;
-      btn.setAttribute('aria-expanded', String(opening));
-    });
-  });
-
-  // 6. Pesquisa rápida e chips no hero (procura em especialidades e médicos)
-  const heroSearchForm = document.getElementById('hero-search-form');
-  const heroSearchInput = document.getElementById('hero-search-input');
-  const heroFeedback = document.getElementById('hero-search-feedback');
-  const doctorCards = Array.from(document.querySelectorAll('.doctor-item'));
-
-  const resetSpecialtyView = () => {
-    activeFilter = 'todas';
-    filterBtns.forEach((b) => {
-      const on = b.dataset.filter === 'todas';
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    if (specSearchInput) specSearchInput.value = '';
-    applySpecFilters();
-  };
-
-  document.querySelectorAll('[data-jump-specialty]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (heroFeedback) heroFeedback.textContent = '';
-      resetSpecialtyView();
-      const target = specRows.find((r) => r.dataset.specialty === chip.dataset.jumpSpecialty);
-      highlightElement(target);
-    });
-  });
-
-  heroSearchForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const query = normalize(heroSearchInput?.value || '');
-    if (heroFeedback) heroFeedback.textContent = '';
-
-    if (!query) {
-      document.getElementById('especialidades')?.scrollIntoView({ behavior: scrollBehavior });
-      return;
-    }
-
-    const docMatch = doctorCards.find((card) => normalize(card.textContent).includes(query));
-    if (docMatch) {
-      highlightElement(docMatch);
-      return;
-    }
-
-    resetSpecialtyView();
-    const specMatch = specRows.find((row) =>
-      normalize(`${row.dataset.specialty} ${row.dataset.keywords} ${row.textContent}`).includes(query)
-    );
-    if (specMatch) {
-      highlightElement(specMatch);
-      return;
-    }
-
-    if (heroFeedback) {
-      heroFeedback.textContent = 'Sem correspondência direta nos destaques. Ligue 925 773 260 para confirmar entre as 22 especialidades.';
-    }
-  });
-
-  // 7. Testemunhos (acrescente mais objetos ao array para ativar as setas)
+  // 6. Testemunhos (adicione mais objetos ao array para ativar Anterior/Seguinte)
   const testimonials = [
     {
       quote: '“O atendimento é excelente, todos os profissionais são muito simpáticos e preocupados com os doentes. Recomendo vivamente.”',
@@ -192,43 +120,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  const testiControls = document.getElementById('testi-controls');
+  const quoteNav = document.getElementById('quote-nav');
   const testiQuote = document.getElementById('testi-quote');
   const testiAuthor = document.getElementById('testi-author');
-  const testiDots = document.getElementById('testi-dots');
   let activeTesti = 0;
 
-  if (testimonials.length > 1 && testiControls && testiDots && testiQuote && testiAuthor) {
-    testiControls.hidden = false;
-
+  if (testimonials.length > 1 && quoteNav && testiQuote && testiAuthor) {
+    quoteNav.hidden = false;
     const renderTesti = (idx) => {
       activeTesti = (idx + testimonials.length) % testimonials.length;
       testiQuote.textContent = testimonials[activeTesti].quote;
       testiAuthor.textContent = testimonials[activeTesti].author;
-      testiDots.querySelectorAll('.testi-dot').forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === activeTesti);
-        dot.setAttribute('aria-selected', String(i === activeTesti));
-      });
     };
-
-    testimonials.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'testi-dot';
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', `Testemunho ${i + 1}`);
-      dot.addEventListener('click', () => renderTesti(i));
-      testiDots.appendChild(dot);
-    });
-
     document.getElementById('testi-prev')?.addEventListener('click', () => renderTesti(activeTesti - 1));
     document.getElementById('testi-next')?.addEventListener('click', () => renderTesti(activeTesti + 1));
-    renderTesti(0);
   }
 
-  // 8. Modais (Marcação + Blog) com reposição de foco
-  const bookingModal = document.getElementById('booking-modal');
-  const blogModal = document.getElementById('blog-modal');
+  // 7. Modal de marcação
   const bookingForm = document.getElementById('booking-form');
   const bookingSuccess = document.getElementById('booking-success');
   const bookingError = document.getElementById('booking-error');
@@ -237,34 +145,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const bNome = document.getElementById('b-nome');
   const bTel = document.getElementById('b-telefone');
   const bNotas = document.getElementById('b-notas');
-  let lastTrigger = null;
-
-  const openModal = (modal, trigger = null) => {
-    if (!modal) return;
-    lastTrigger = trigger || document.activeElement;
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-  };
-
-  const closeModal = (modal) => {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    if (bookingModal.hidden && blogModal.hidden) {
-      document.body.classList.remove('modal-open');
-    }
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
-      lastTrigger.focus();
-    }
-  };
 
   const openBooking = (specialty = '', doctor = '', trigger = null) => {
+    closeDrawer(false);
+    lastModalFocus = trigger || document.activeElement;
     bookingForm.hidden = false;
     bookingSuccess.hidden = true;
     bookingError.textContent = '';
     if (specialty) bEsp.value = specialty;
     if (doctor) bProf.value = doctor;
-    openModal(bookingModal, trigger);
-    window.setTimeout(() => bNome.focus(), 50);
+    bookingModal.hidden = false;
+    syncBodyScroll();
+    window.setTimeout(() => bNome.focus(), 40);
+  };
+
+  const closeBooking = () => {
+    if (!bookingModal || bookingModal.hidden) return;
+    bookingModal.hidden = true;
+    syncBodyScroll();
+    if (lastModalFocus && typeof lastModalFocus.focus === 'function') {
+      lastModalFocus.focus();
+    }
   };
 
   document.querySelectorAll('[data-open-booking]').forEach((btn) => {
@@ -277,24 +178,18 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => openBooking(btn.dataset.bookSpecialty, btn.dataset.bookDoctor, btn));
   });
 
-  document.getElementById('booking-close')?.addEventListener('click', () => closeModal(bookingModal));
-  document.getElementById('blog-close')?.addEventListener('click', () => closeModal(blogModal));
-  document.getElementById('blog-ok')?.addEventListener('click', () => closeModal(blogModal));
-  document.querySelectorAll('[data-open-blog]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(blogModal, btn));
-  });
-
-  [bookingModal, blogModal].forEach((m) => {
-    m?.addEventListener('click', (e) => {
-      if (e.target === m) closeModal(m);
-    });
+  document.getElementById('booking-close')?.addEventListener('click', closeBooking);
+  bookingModal?.addEventListener('click', (e) => {
+    if (e.target === bookingModal) closeBooking();
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeModal(bookingModal);
-      closeModal(blogModal);
-      closeMobileNav();
+      if (bookingModal && !bookingModal.hidden) {
+        closeBooking();
+      } else {
+        closeDrawer(true);
+      }
     }
   });
 
