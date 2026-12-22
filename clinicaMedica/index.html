@@ -4,100 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Centro Médico do Cartaxo — Saúde para toda a família</title>
-  <meta name="description" content="Centro Médico do Cartaxo: 22 especialidades médicas, 10 valências técnicas e análises clínicas no Cartaxo.">
+  <meta name="description" content="Centro Médico do Cartaxo: 22 especialidades médicas, 10 valências técnicas, análises clínicas e consultas ao domicílio no Cartaxo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Barra superior de contactos -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-info">
-        <span class="topbar-item">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          <span>Rua Dr. Manuel Correia Ramalho, N.º 19, R/C Lojas A/B</span>
-        </span>
-        <a href="tel:+351925773260" class="topbar-item">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="2" width="12" height="20" rx="2"/>
-            <line x1="12" y1="18" x2="12.01" y2="18"/>
-          </svg>
-          <span>(+351) 925 773 260 <small>(rede móvel nacional)</small></span>
-        </a>
-        <a href="mailto:info@centro-medico.pt" class="topbar-item">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-10 6L2 7"/>
-          </svg>
-          <span>info@centro-medico.pt</span>
-        </a>
-      </div>
-
-      <div class="topbar-right">
-        <span class="status-badge" id="clinic-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="clinic-status-text">A verificar horário</span>
-        </span>
-        <div class="social-mini" aria-label="Redes sociais">
-          <a href="#redes" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <path d="M14 9h3V5h-3c-2.8 0-5 2.2-5 5v2H6v4h3v6h4v-6h3l1-4h-4v-2c0-.6.4-1 1-1z"/>
-            </svg>
-          </a>
-          <a href="#redes" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-          <a href="#redes" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <path d="M6.5 8.5H3.5V20h3V8.5zM5 4a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 5 4zM20.5 13.2c0-3.1-1.7-4.9-4.2-4.9-1.4 0-2.4.7-2.9 1.6V8.5h-3V20h3v-6.1c0-1.6.7-2.7 2.1-2.7 1.3 0 1.9.9 1.9 2.7V20h3.1v-6.8z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cabeçalho principal -->
-  <header class="site-header">
+  <!-- Cabeçalho único e minimalista -->
+  <header class="site-header" id="topo">
     <div class="container header-inner">
       <a href="#topo" class="brand" aria-label="Centro Médico do Cartaxo — Início">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
-            <circle cx="12" cy="9" r="3.4" fill="#8bc016"/>
-            <circle cx="28" cy="9" r="3.4" fill="#0b75a8"/>
-            <path d="M9 14.5c2.2 0 4.5 1.1 7 3.8 1.4 1.5 2.8 3.2 4 4.8 1.2-1.6 2.6-3.3 4-4.8 2.5-2.7 4.8-3.8 7-3.8 3.1 0 5.4 2.5 5.4 6.1 0 6.8-8.1 12.1-16.4 16.2C11.7 32.7 3.6 27.4 3.6 20.6c0-3.6 2.3-6.1 5.4-6.1z" fill="none" stroke="#8bc016" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M20 23.1c2.5-3.4 6.6-8.6 11-8.6 3.1 0 5.4 2.5 5.4 6.1 0 5.1-4.5 9.4-10.3 13" fill="none" stroke="#0b75a8" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M16 25.5c1.5 2 2.9 3.6 4 4.5 1.1-.9 2.5-2.5 4-4.5" stroke="#0b75a8" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="9" fill="#0e3b43"/>
+            <path d="M18 9.5v17M9.5 18h17" stroke="#f7f8f5" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="26.5" cy="9.5" r="3" fill="#9bc53d"/>
           </svg>
         </span>
-        <span class="brand-text">
-          <strong>CENTRO MÉDICO DO CARTAXO</strong>
-          <small>SAÚDE PARA TODA A FAMÍLIA</small>
+        <span class="brand-copy">
+          <strong>Centro Médico do Cartaxo</strong>
+          <small>Saúde para toda a família</small>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#quem-somos">Quem Somos</a>
-        <a href="#corpo-clinico">Corpo Clínico</a>
         <a href="#especialidades">Especialidades</a>
+        <a href="#analises">Análises</a>
+        <a href="#corpo-clinico">Corpo Clínico</a>
+        <a href="#sobre">A Clínica</a>
         <a href="#acordos">Acordos</a>
-        <a href="#contactos">Contactos</a>
       </nav>
 
       <div class="header-actions">
+        <span class="status-pill" id="clinic-status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="clinic-status-text">Horário</span>
+        </span>
+        <a href="tel:+351925773260" class="header-phone" title="Chamada para rede móvel nacional">925 773 260</a>
         <button type="button" class="btn btn-primary btn-sm" data-open-booking>Marcar consulta</button>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
@@ -106,668 +54,544 @@
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#quem-somos">Quem Somos</a>
-        <a href="#corpo-clinico">Corpo Clínico</a>
         <a href="#especialidades">Especialidades</a>
+        <a href="#analises">Análises Clínicas</a>
+        <a href="#corpo-clinico">Corpo Clínico</a>
+        <a href="#sobre">A Clínica</a>
         <a href="#acordos">Acordos</a>
         <a href="#contactos">Contactos</a>
-        <a href="tel:+351925773260" class="mobile-tel">Ligar: 925 773 260 (rede móvel nacional)</a>
+        <button type="button" class="btn btn-primary mobile-book" data-open-booking>Marcar consulta</button>
+        <a href="tel:+351925773260" class="mobile-tel">Ligar 925 773 260 <small>(rede móvel nacional)</small></a>
       </div>
     </nav>
   </header>
 
-  <main id="topo">
-    <!-- Hero com slider compacto -->
-    <section class="hero-section" aria-label="Destaques da clínica">
-      <div class="hero-slider" id="hero-slider">
-        <!-- Slide 1 -->
-        <article class="hero-slide is-active" data-slide="0">
-          <div class="hero-bg hero-bg-1" aria-hidden="true">
-            <svg class="hero-art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#dbeff8"/>
-                  <stop offset="60%" stop-color="#eef7fb"/>
-                  <stop offset="100%" stop-color="#e3f1d8"/>
-                </linearGradient>
-              </defs>
-              <rect width="1440" height="520" fill="url(#g1)"/>
-              <circle cx="1110" cy="210" r="240" fill="#ffffff" fill-opacity="0.55"/>
-              <circle cx="1110" cy="210" r="155" fill="#0b75a8" fill-opacity="0.09"/>
-              <circle cx="1270" cy="360" r="95" fill="#8bc016" fill-opacity="0.16"/>
-              <path d="M1060 210h100M1110 160v100" stroke="#0b75a8" stroke-opacity="0.28" stroke-width="24" stroke-linecap="round"/>
-              <path d="M840 370c60-90 150-130 270-130s210 40 270 130" stroke="#0b75a8" stroke-opacity="0.16" stroke-width="3" fill="none"/>
-              <g opacity="0.22" fill="#0b75a8">
-                <circle cx="940" cy="110" r="4"/><circle cx="970" cy="110" r="4"/><circle cx="1000" cy="110" r="4"/>
-                <circle cx="940" cy="140" r="4"/><circle cx="970" cy="140" r="4"/><circle cx="1000" cy="140" r="4"/>
-              </g>
-            </svg>
-            <img src="img/slide-especialidades.jpg" alt="" class="real-photo">
-          </div>
-          <div class="hero-scrim" aria-hidden="true"></div>
-          <div class="container hero-content">
-            <span class="hero-eyebrow">Centro Médico do Cartaxo</span>
-            <h1>Especialidades</h1>
-            <p>Temos 22 especialidades para cobrir todas as suas necessidades de saúde, num único espaço.</p>
-          </div>
-        </article>
-
-        <!-- Slide 2 -->
-        <article class="hero-slide" data-slide="1">
-          <div class="hero-bg hero-bg-2" aria-hidden="true">
-            <svg class="hero-art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#e3f1f9"/>
-                  <stop offset="55%" stop-color="#d4eaf6"/>
-                  <stop offset="100%" stop-color="#edf5f9"/>
-                </linearGradient>
-              </defs>
-              <rect width="1440" height="520" fill="url(#g2)"/>
-              <circle cx="1160" cy="240" r="220" fill="#ffffff" fill-opacity="0.5"/>
-              <g transform="translate(970, 95)" opacity="0.35">
-                <rect x="0" y="30" width="44" height="190" rx="22" fill="#0b75a8"/>
-                <rect x="0" y="15" width="44" height="32" rx="6" fill="#085980"/>
-                <rect x="74" y="55" width="44" height="165" rx="22" fill="#8bc016"/>
-                <rect x="74" y="40" width="44" height="30" rx="6" fill="#6b9610"/>
-                <rect x="148" y="20" width="44" height="200" rx="22" fill="#0b75a8" fill-opacity="0.7"/>
-                <rect x="148" y="5" width="44" height="32" rx="6" fill="#0a638e"/>
-                <rect x="222" y="70" width="44" height="150" rx="22" fill="#1e8fc2"/>
-                <rect x="222" y="55" width="44" height="30" rx="6" fill="#0b75a8"/>
-                <rect x="-20" y="160" width="310" height="12" rx="6" fill="#085980" fill-opacity="0.5"/>
-              </g>
-            </svg>
-            <img src="img/slide-analises.jpg" alt="" class="real-photo">
-          </div>
-          <div class="hero-scrim" aria-hidden="true"></div>
-          <div class="container hero-content">
-            <span class="hero-eyebrow">Parceria Joaquim Chaves Saúde</span>
-            <h2>Análises Clínicas</h2>
-            <p>Qualidade assegurada e profissionais experientes ao seu dispor para colheitas e exames laboratoriais.</p>
-          </div>
-        </article>
-
-        <!-- Slide 3 -->
-        <article class="hero-slide" data-slide="2">
-          <div class="hero-bg hero-bg-3" aria-hidden="true">
-            <svg class="hero-art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#e5f2ea"/>
-                  <stop offset="60%" stop-color="#e4f2f8"/>
-                  <stop offset="100%" stop-color="#d2e8f2"/>
-                </linearGradient>
-              </defs>
-              <rect width="1440" height="520" fill="url(#g3)"/>
-              <circle cx="1130" cy="230" r="230" fill="#ffffff" fill-opacity="0.52"/>
-              <path d="M880 240h120l26-64 38 128 32-88 22 24h220" stroke="#0b75a8" stroke-opacity="0.34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <circle cx="1118" cy="240" r="14" fill="#8bc016" fill-opacity="0.55"/>
-              <circle cx="1064" cy="304" r="9" fill="#0b75a8" fill-opacity="0.3"/>
-            </svg>
-            <img src="img/slide-valencias.jpg" alt="" class="real-photo">
-          </div>
-          <div class="hero-scrim" aria-hidden="true"></div>
-          <div class="container hero-content">
-            <span class="hero-eyebrow">Acompanhamento completo</span>
-            <h2>Valências Técnicas</h2>
-            <p>Com 10 valências técnicas conseguimos dar resposta integrada às suas necessidades clínicas.</p>
-          </div>
-        </article>
-
-        <!-- Controlos do slider -->
-        <div class="container hero-controls">
-          <div class="hero-tabs" role="tablist" aria-label="Selecionar destaque">
-            <button type="button" class="hero-tab is-active" data-slide-to="0" role="tab" aria-selected="true">
-              <span class="tab-num">1</span>
-              <span class="tab-label">Especialidades</span>
-              <span class="tab-bar"><i></i></span>
-            </button>
-            <button type="button" class="hero-tab" data-slide-to="1" role="tab" aria-selected="false">
-              <span class="tab-num">2</span>
-              <span class="tab-label">Análises</span>
-              <span class="tab-bar"><i></i></span>
-            </button>
-            <button type="button" class="hero-tab" data-slide-to="2" role="tab" aria-selected="false">
-              <span class="tab-num">3</span>
-              <span class="tab-label">Valências</span>
-              <span class="tab-bar"><i></i></span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Os 3 cartões azuis sobrepostos do modelo original, limpos e funcionais -->
-      <div class="container quick-strip-wrap">
-        <div class="quick-strip">
-          <div class="quick-card quick-card-1">
-            <h3>O nosso corpo clínico</h3>
-            <p>Temos sempre o profissional certo para si.</p>
-            <form class="quick-form" id="quick-doctor-form">
-              <label for="quick-doctor" class="sr-only">Escolher profissional</label>
-              <select id="quick-doctor" required>
-                <option value="">Escolher profissional...</option>
-                <option value="Ana Batalha">Ana Batalha — Psicologia</option>
-                <option value="António Pinheiro">António Pinheiro — Med. Geral e Familiar</option>
-                <option value="Assunção Neto">Assunção Neto — Psicologia</option>
-                <option value="José Lima Delgado">José Lima Delgado — Ginecologia e Obstetrícia</option>
-              </select>
-              <button type="submit" class="btn btn-ghost-light btn-sm">Consultar</button>
-            </form>
-          </div>
-
-          <div class="quick-card quick-card-2">
-            <h3>As nossas especialidades</h3>
-            <p>Encontre aqui a área clínica de que necessita.</p>
-            <form class="quick-form" id="quick-specialty-form">
-              <label for="quick-specialty" class="sr-only">Escolher especialidade</label>
-              <select id="quick-specialty" required>
-                <option value="">Escolher especialidade...</option>
-                <option value="Medicina Geral e Familiar">Medicina Geral e Familiar</option>
-                <option value="Ginecologia e Obstetrícia">Ginecologia e Obstetrícia</option>
-                <option value="Análises Clínicas">Análises Clínicas</option>
-                <option value="Psicologia">Psicologia</option>
-                <option value="Oftalmologia">Oftalmologia</option>
-                <option value="Ortopedia">Ortopedia</option>
-              </select>
-              <button type="submit" class="btn btn-ghost-light btn-sm">Consultar</button>
-            </form>
-          </div>
-
-          <div class="quick-card quick-card-3">
-            <h3>Saúde para todos</h3>
-            <p>Conheça as dicas e publicações informativas da nossa equipa.</p>
-            <div class="quick-card-action">
-              <button type="button" class="btn btn-ghost-light btn-sm" data-open-blog>
-                <span>Ler artigos</span>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quem somos / Boas-vindas -->
-    <section class="section welcome-section" id="quem-somos">
-      <div class="container welcome-grid">
-        <div class="collage" aria-hidden="true">
-          <div class="collage-back">
-            <svg viewBox="0 0 320 340" width="100%" height="100%">
-              <rect width="320" height="340" fill="#e5eff5"/>
-              <circle cx="160" cy="128" r="56" fill="#cde1ec"/>
-              <path d="M72 308c8-66 44-100 88-100s80 34 88 100" fill="#b7d3e3"/>
-              <path d="M126 178c0 38 14 68 34 68s34-30 34-68" fill="none" stroke="#0b75a8" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="160" cy="252" r="10" fill="#0b75a8"/>
-            </svg>
-            <img src="img/clinica-equipa.jpg" alt="Equipa médica do Centro Médico do Cartaxo" class="real-photo" loading="lazy">
-          </div>
-          <div class="collage-front">
-            <svg viewBox="0 0 300 320" width="100%" height="100%">
-              <rect width="300" height="320" fill="#f0f7e5"/>
-              <circle cx="150" cy="138" r="78" fill="#8bc016" fill-opacity="0.16"/>
-              <circle cx="150" cy="138" r="52" fill="#ffffff" stroke="#8bc016" stroke-width="3"/>
-              <path d="M150 112v52M124 138h52" stroke="#0b75a8" stroke-width="10" stroke-linecap="round"/>
-              <rect x="64" y="232" width="172" height="12" rx="6" fill="#cde0b0"/>
-              <rect x="92" y="254" width="116" height="10" rx="5" fill="#dce8ca"/>
-            </svg>
-            <img src="img/clinica-consulta.jpg" alt="Acompanhamento de saúde no Centro Médico do Cartaxo" class="real-photo" loading="lazy">
-          </div>
-        </div>
-
-        <div class="welcome-copy">
-          <span class="kicker">Bem-vindos ao Centro Médico do Cartaxo</span>
-          <h2>Saúde para toda a família!</h2>
-          <p class="lead">
-            O Centro Médico do Cartaxo presta um serviço de qualidade, tratando cada paciente de acordo com as suas necessidades, pensando sempre no seu bem-estar.
+  <main>
+    <!-- Hero editorial assimétrico -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Cartaxo · Clínica médica &amp; análises</p>
+          <h1>Cuidados de saúde com <em>tempo</em> e proximidade.</h1>
+          <p class="hero-lead">
+            22 especialidades médicas, 10 valências técnicas e análises clínicas num único espaço pensado para cada etapa da vida familiar — na clínica ou ao domicílio.
           </p>
 
-          <ul class="metric-list">
-            <li>
-              <span class="check-circle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </span>
-              <span><strong>22 Especialidades médicas</strong> num único espaço</span>
+          <!-- Pesquisa rápida integrada (substitui os 3 cartões azuis antigos) -->
+          <form class="quick-search" id="hero-search-form" role="search">
+            <label for="hero-search-input" class="sr-only">Procurar especialidade ou médico</label>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input id="hero-search-input" type="search" placeholder="Procurar especialidade ou médico (ex.: Psicologia, Pinheiro)…" autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-sm">Procurar</button>
+          </form>
+
+          <div class="quick-links" aria-label="Acessos rápidos">
+            <span>Mais procurados:</span>
+            <button type="button" class="chip" data-jump-specialty="Medicina Geral e Familiar">Medicina Geral</button>
+            <button type="button" class="chip" data-jump-specialty="Análises Clínicas">Análises Clínicas</button>
+            <button type="button" class="chip" data-jump-specialty="Psicologia">Psicologia</button>
+            <button type="button" class="chip" data-jump-specialty="Ginecologia e Obstetrícia">Ginecologia</button>
+          </div>
+          <p class="search-feedback" id="hero-search-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <!-- Cenário arquitetónico SVG visível enquanto não houver foto em img/hero-clinica.jpg -->
+            <svg class="hero-artwork" viewBox="0 0 560 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e3ebe6"/>
+                  <stop offset="55%" stop-color="#d2e0da"/>
+                  <stop offset="100%" stop-color="#b9d0c9"/>
+                </linearGradient>
+                <radialGradient id="sunGlow" cx="72%" cy="22%" r="60%">
+                  <stop offset="0%" stop-color="#f7f9f4" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#f7f9f4" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="560" height="660" fill="url(#bgGrad)"/>
+              <rect width="560" height="660" fill="url(#sunGlow)"/>
+              <path d="M90 660V280C90 175 175 90 280 90s190 85 190 190v380" fill="none" stroke="#0e3b43" stroke-opacity="0.14" stroke-width="1.5"/>
+              <path d="M135 660V300c0-80 65-145 145-145s145 65 145 145v360" fill="#f7f8f5" fill-opacity="0.45"/>
+              <circle cx="280" cy="285" r="76" fill="#0e3b43" fill-opacity="0.08"/>
+              <path d="M280 245v80M240 285h80" stroke="#0e3b43" stroke-opacity="0.52" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="332" cy="233" r="11" fill="#82a928" fill-opacity="0.85"/>
+              <path d="M60 440h440M60 480h440" stroke="#0e3b43" stroke-opacity="0.07" stroke-width="1"/>
+              <g fill="#0e3b43" fill-opacity="0.18">
+                <circle cx="80" cy="100" r="2.2"/><circle cx="104" cy="100" r="2.2"/><circle cx="128" cy="100" r="2.2"/>
+                <circle cx="80" cy="124" r="2.2"/><circle cx="104" cy="124" r="2.2"/><circle cx="128" cy="124" r="2.2"/>
+                <circle cx="432" cy="520" r="2.2"/><circle cx="456" cy="520" r="2.2"/><circle cx="480" cy="520" r="2.2"/>
+              </g>
+            </svg>
+            <img src="img/hero-clinica.jpg" alt="Instalações e equipa do Centro Médico do Cartaxo" class="real-photo">
+          </div>
+
+          <aside class="hero-info-card" aria-label="Horário e localização">
+            <div class="info-card-row">
+              <span class="info-label">Horário geral</span>
+              <strong>Seg–Sex · 8h–20h &nbsp;/&nbsp; Sáb · 8h–18h</strong>
+            </div>
+            <div class="info-card-divider"></div>
+            <div class="info-card-row">
+              <span class="info-label">Morada</span>
+              <span>Rua Dr. Manuel Correia Ramalho, N.º 19, Lojas A/B · Cartaxo</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Faixa arquitetónica de métricas -->
+      <div class="metrics-band">
+        <div class="container metrics-grid">
+          <div class="metric-item">
+            <span class="metric-value">22</span>
+            <span class="metric-desc">Especialidades médicas</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">10</span>
+            <span class="metric-desc">Valências técnicas</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">JCS</span>
+            <span class="metric-desc">Análises clínicas certificadas</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">6 dias</span>
+            <span class="metric-desc">Aberto de segunda a sábado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades: Diretório Editorial Split -->
+    <section class="section" id="especialidades">
+      <div class="container split-layout">
+        <aside class="split-aside">
+          <p class="section-tag">01 · Áreas Clínicas</p>
+          <h2>Especialidades e valências num só espaço.</h2>
+          <p class="section-intro">
+            Consulte as áreas principais em destaque ou filtre por tipo de serviço. Clique em qualquer linha para ver detalhes e pedir marcação.
+          </p>
+
+          <div class="filter-pills" role="group" aria-label="Filtrar especialidades">
+            <button type="button" class="spec-filter is-active" data-filter="todas" aria-pressed="true">Destaques</button>
+            <button type="button" class="spec-filter" data-filter="consulta" aria-pressed="false">Consultas</button>
+            <button type="button" class="spec-filter" data-filter="analises" aria-pressed="false">Análises</button>
+          </div>
+
+          <div class="aside-search">
+            <label for="spec-list-search" class="sr-only">Filtrar lista de especialidades</label>
+            <input id="spec-list-search" type="search" placeholder="Filtrar nesta lista…">
+          </div>
+
+          <div class="aside-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-open-booking>Perguntar por outra especialidade</button>
+          </div>
+        </aside>
+
+        <div class="directory-wrap">
+          <ul class="directory-list" id="directory-list">
+            <li class="spec-row" data-cat="consulta" data-specialty="Medicina Geral e Familiar" data-keywords="mgf medico familia desportiva domicilio receitas checkup">
+              <div class="spec-row-head">
+                <span class="row-num">01</span>
+                <div class="row-title-block">
+                  <h3>Medicina Geral e Familiar</h3>
+                  <p>Acompanhamento de saúde em todas as idades, Medicina Desportiva e consultas ao domicílio.</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn-link" data-book-specialty="Medicina Geral e Familiar">Marcar</button>
+                  <button type="button" class="acc-toggle" aria-expanded="false" aria-label="Mais detalhes sobre Medicina Geral e Familiar">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="spec-extra" hidden>
+                <p>Inclui acompanhamento regular da família, renovação de receituário, exames de rotina, avaliação de Medicina Desportiva e deslocações ao domicílio mediante agendamento.</p>
+              </div>
             </li>
-            <li>
-              <span class="check-circle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </span>
-              <span><strong>10 Valências técnicas</strong> para diagnóstico e acompanhamento</span>
+
+            <li class="spec-row" data-cat="consulta" data-specialty="Ginecologia e Obstetrícia" data-keywords="ginecologia obstetricia mulher gravidez pos parto">
+              <div class="spec-row-head">
+                <span class="row-num">02</span>
+                <div class="row-title-block">
+                  <h3>Ginecologia e Obstetrícia</h3>
+                  <p>Saúde da mulher em todas as fases e acompanhamento desde a gravidez até ao pós-parto.</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn-link" data-book-specialty="Ginecologia e Obstetrícia">Marcar</button>
+                  <button type="button" class="acc-toggle" aria-expanded="false" aria-label="Mais detalhes sobre Ginecologia e Obstetrícia">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="spec-extra" hidden>
+                <p>Consultas de rotina ginecológica, planeamento familiar e seguimento obstétrico completo com o Dr. José Lima Delgado.</p>
+              </div>
             </li>
-            <li>
-              <span class="check-circle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </span>
-              <span><strong>Análises clínicas</strong> com equipa experiente</span>
+
+            <li class="spec-row" data-cat="analises" data-specialty="Análises Clínicas" data-keywords="analises sangue colheitas laboratorio joaquim chaves vila cha">
+              <div class="spec-row-head">
+                <span class="row-num">03</span>
+                <div class="row-title-block">
+                  <h3>Análises Clínicas</h3>
+                  <p>Colheitas laboratoriais e análises sanguíneas em parceria com a Joaquim Chaves Saúde.</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn-link" data-book-specialty="Análises Clínicas">Informação</button>
+                  <button type="button" class="acc-toggle" aria-expanded="false" aria-label="Mais detalhes sobre Análises Clínicas">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="spec-extra" hidden>
+                <p><strong>Cartaxo:</strong> segunda a sábado, das 8h às 11h. &nbsp;|&nbsp; <strong>Vila Chã de Ourique:</strong> segunda a sexta, das 8h às 10h30. Recomendamos confirmar requisitos de jejum junto da secretaria.</p>
+              </div>
+            </li>
+
+            <li class="spec-row" data-cat="consulta" data-specialty="Psicologia" data-keywords="psicologia saude mental ansiedade terapia">
+              <div class="spec-row-head">
+                <span class="row-num">04</span>
+                <div class="row-title-block">
+                  <h3>Psicologia</h3>
+                  <p>Avaliação e acompanhamento psicológico num espaço reservado e de escuta próxima.</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn-link" data-book-specialty="Psicologia">Marcar</button>
+                  <button type="button" class="acc-toggle" aria-expanded="false" aria-label="Mais detalhes sobre Psicologia">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="spec-extra" hidden>
+                <p>Consultas orientadas para o equilíbrio emocional e desenvolvimento pessoal, com as Dras. Ana Batalha e Assunção Neto.</p>
+              </div>
+            </li>
+
+            <li class="spec-row" data-cat="consulta" data-specialty="Oftalmologia" data-keywords="oftalmologia olhos visao oculos rastreio">
+              <div class="spec-row-head">
+                <span class="row-num">05</span>
+                <div class="row-title-block">
+                  <h3>Oftalmologia</h3>
+                  <p>Avaliação da saúde visual, rastreios oftalmológicos e acompanhamento em diferentes idades.</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn-link" data-book-specialty="Oftalmologia">Marcar</button>
+                  <button type="button" class="acc-toggle" aria-expanded="false" aria-label="Mais detalhes sobre Oftalmologia">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="spec-extra" hidden>
+                <p>Exame oftalmológico completo para prevenção, diagnóstico e acompanhamento de alterações da visão.</p>
+              </div>
+            </li>
+
+            <li class="spec-row" data-cat="consulta" data-specialty="Ortopedia" data-keywords="ortopedia ossos articulacoes anca coluna dor joelho">
+              <div class="spec-row-head">
+                <span class="row-num">06</span>
+                <div class="row-title-block">
+                  <h3>Ortopedia</h3>
+                  <p>Diagnóstico e tratamento de lesões osteoarticulares e dor músculo-esquelética.</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="btn-link" data-book-specialty="Ortopedia">Marcar</button>
+                  <button type="button" class="acc-toggle" aria-expanded="false" aria-label="Mais detalhes sobre Ortopedia">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="spec-extra" hidden>
+                <p>Apoio especializado para dores articulares (como anca, joelho ou coluna), lesões desportivas e seguimento pós-traumático.</p>
+              </div>
             </li>
           </ul>
+          <p class="empty-msg" id="spec-empty" hidden>Nenhuma área encontrada para esse termo. Ligue para a secretaria para confirmar as restantes 22 especialidades e 10 valências técnicas.</p>
+          <p class="directory-footnote">Esta lista destaca 6 áreas principais; substitua ou adicione no <code>index.html</code> as restantes especialidades e valências da clínica.</p>
         </div>
       </div>
     </section>
 
-    <!-- Faixa verde-lima de marcação (texto escuro para contraste elevado) -->
-    <section class="cta-band" aria-label="Marcação de consulta">
-      <div class="container cta-band-inner">
-        <div>
-          <h2>Marque já a sua consulta!</h2>
-          <p>Seg–Sex: 8h–20h · Sáb: 8h–18h · Atendimento na clínica ou ao domicílio</p>
-        </div>
-        <div class="cta-actions">
-          <a href="tel:+351925773260" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.19a2 2 0 0 1 2.11-.45c.83.29 1.7.5 2.6.62A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <span>925 773 260 <small>(rede móvel)</small></span>
-          </a>
-          <button type="button" class="btn btn-light-solid" data-open-booking>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-10 6L2 7"/>
-            </svg>
-            <span>Envie uma mensagem</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Especialidades e Valências -->
-    <section class="section" id="especialidades">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Especialidades</h2>
-          <p>Áreas em destaque do Centro Médico do Cartaxo — adicione facilmente as restantes 22 especialidades no ficheiro <code>index.html</code>.</p>
+    <!-- Faixa de Destaque: Análises Clínicas & Domicílio -->
+    <section class="feature-band" id="analises" aria-label="Análises clínicas e domicílio">
+      <div class="container feature-band-grid">
+        <div class="band-main">
+          <p class="section-tag tag-light">02 · Diagnóstico &amp; Proximidade</p>
+          <h2>Análises clínicas com o rigor da <em>Joaquim Chaves Saúde</em>.</h2>
+          <p>
+            Realize as suas colheitas sem sair do concelho, com equipa experiente e resultados rápidos. Se precisar de cuidados em casa, dispomos também de consultas ao domicílio.
+          </p>
+          <div class="band-actions">
+            <button type="button" class="btn btn-lime" data-book-specialty="Análises Clínicas">Pedir informação</button>
+            <button type="button" class="btn btn-ghost-light" data-open-blog>Saúde para todos (Blog)</button>
+          </div>
         </div>
 
-        <div class="filter-tabs" role="group" aria-label="Filtrar áreas clínicas">
-          <button type="button" class="spec-filter is-active" data-filter="todas" aria-pressed="true">Destaques</button>
-          <button type="button" class="spec-filter" data-filter="consulta" aria-pressed="false">Consultas</button>
-          <button type="button" class="spec-filter" data-filter="analises" aria-pressed="false">Análises e Valências</button>
-        </div>
-
-        <div class="specialty-grid" id="specialty-grid">
-          <article class="spec-card" data-cat="consulta" data-specialty="Medicina Geral e Familiar">
-            <span class="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
-                <path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/>
-                <circle cx="20" cy="10" r="2"/>
-              </svg>
-            </span>
-            <h3>Medicina Geral e Familiar</h3>
-            <p>Acompanhamento de saúde em todas as idades, com especialistas dedicados também à Medicina Desportiva e consultas ao domicílio.</p>
-            <button type="button" class="text-action" data-book-specialty="Medicina Geral e Familiar">Pedir marcação →</button>
-          </article>
-
-          <article class="spec-card" data-cat="consulta" data-specialty="Ginecologia e Obstetrícia">
-            <span class="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9z"/>
-                <path d="M9.5 11.5c0-1.5 1.1-2.5 2.5-2.5s2.5 1 2.5 2.5c0 2-2.5 4.5-2.5 4.5s-2.5-2.5-2.5-4.5z"/>
-              </svg>
-            </span>
-            <h3>Ginecologia e Obstetrícia</h3>
-            <p>Saúde da mulher em todas as fases da vida e acompanhamento da gravidez até ao pós-parto.</p>
-            <button type="button" class="text-action" data-book-specialty="Ginecologia e Obstetrícia">Pedir marcação →</button>
-          </article>
-
-          <article class="spec-card" data-cat="analises" data-specialty="Análises Clínicas">
-            <span class="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 3h6M10 3v6l-4.5 9A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9V3"/>
-                <path d="M8.5 15h7"/>
-              </svg>
-            </span>
-            <h3>Análises Clínicas</h3>
-            <p>Colheitas laboratoriais e análises sanguíneas com a qualidade assegurada em parceria com a Joaquim Chaves Saúde.</p>
-            <button type="button" class="text-action" data-book-specialty="Análises Clínicas">Pedir informação →</button>
-          </article>
-
-          <article class="spec-card" data-cat="consulta" data-specialty="Psicologia">
-            <span class="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.2 4.1 3 5.1V17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.9c1.8-1 3-2.9 3-5.1a6 6 0 0 0-6-6z"/>
-                <path d="M9 21h6"/>
-              </svg>
-            </span>
-            <h3>Psicologia</h3>
-            <p>Avaliação e acompanhamento psicológico num espaço discreto e orientado para o bem-estar emocional.</p>
-            <button type="button" class="text-action" data-book-specialty="Psicologia">Pedir marcação →</button>
-          </article>
-
-          <article class="spec-card" data-cat="consulta" data-specialty="Oftalmologia">
-            <span class="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </span>
-            <h3>Oftalmologia</h3>
-            <p>Avaliação da saúde visual, rastreios oftalmológicos e acompanhamento em diferentes idades.</p>
-            <button type="button" class="text-action" data-book-specialty="Oftalmologia">Pedir marcação →</button>
-          </article>
-
-          <article class="spec-card" data-cat="consulta" data-specialty="Ortopedia">
-            <span class="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v18M8 7l4-2 4 2M7 13l5-2 5 2"/>
-              </svg>
-            </span>
-            <h3>Ortopedia</h3>
-            <p>Diagnóstico e tratamento de lesões osteoarticulares e dor músculo-esquelética.</p>
-            <button type="button" class="text-action" data-book-specialty="Ortopedia">Pedir marcação →</button>
-          </article>
-        </div>
-
-        <div class="section-cta-center">
-          <button type="button" class="btn btn-primary" data-open-booking>Ver disponibilidade e marcar</button>
+        <div class="band-schedule">
+          <div class="schedule-block">
+            <span class="schedule-loc">Posto do Cartaxo</span>
+            <strong>Seg a Sáb · 08h00 – 11h00</strong>
+            <small>Rua Dr. Manuel Correia Ramalho, N.º 19, Lojas A/B</small>
+          </div>
+          <div class="schedule-divider"></div>
+          <div class="schedule-block">
+            <span class="schedule-loc">Vila Chã de Ourique</span>
+            <strong>Seg a Sex · 08h00 – 10h30</strong>
+            <small>Confirme o horário e eventuais requisitos junto da receção</small>
+          </div>
+          <div class="schedule-divider"></div>
+          <div class="schedule-block">
+            <span class="schedule-loc">Consultas ao domicílio</span>
+            <strong>Por marcação telefónica</strong>
+            <small>Linha móvel: 925 773 260 (rede móvel nacional)</small>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Corpo Clínico -->
-    <section class="section section-alt" id="corpo-clinico">
+    <section class="section" id="corpo-clinico">
       <div class="container">
-        <div class="section-heading">
-          <h2>Corpo Clínico</h2>
-          <p>Profissionais de reconhecida qualidade disponíveis para o ajudar.</p>
+        <div class="section-head-row">
+          <div>
+            <p class="section-tag">03 · Equipa Médica</p>
+            <h2>Corpo clínico</h2>
+          </div>
+          <div class="head-aside">
+            <p>Profissionais de reconhecida qualidade prontos para o acompanhar num ambiente próximo.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-open-booking>Consultar equipa completa</button>
+          </div>
         </div>
 
         <div class="doctors-grid">
-          <article class="doctor-card" data-doctor="Ana Batalha">
-            <div class="doctor-media">
-              <div class="doctor-fallback" aria-hidden="true"><span>AB</span></div>
+          <article class="doctor-item" data-doctor="Ana Batalha">
+            <div class="doctor-portrait">
+              <div class="portrait-placeholder" aria-hidden="true"><span>AB</span></div>
               <img src="img/medicos/ana-batalha.jpg" alt="Dra. Ana Batalha — Psicologia" class="real-photo" loading="lazy">
             </div>
-            <div class="doctor-info">
+            <div class="doctor-meta">
+              <span class="doc-spec">Psicologia</span>
               <h3>Ana Batalha</h3>
-              <p>Psicologia</p>
-              <button type="button" class="btn btn-soft btn-xs" data-book-doctor="Ana Batalha" data-book-specialty="Psicologia">Marcar</button>
+              <button type="button" class="btn-link" data-book-doctor="Ana Batalha" data-book-specialty="Psicologia">Marcar consulta →</button>
             </div>
           </article>
 
-          <article class="doctor-card" data-doctor="António Pinheiro">
-            <div class="doctor-media">
-              <div class="doctor-fallback" aria-hidden="true"><span>AP</span></div>
+          <article class="doctor-item" data-doctor="António Pinheiro">
+            <div class="doctor-portrait">
+              <div class="portrait-placeholder" aria-hidden="true"><span>AP</span></div>
               <img src="img/medicos/antonio-pinheiro.jpg" alt="Dr. António Pinheiro — Medicina Geral e Familiar" class="real-photo" loading="lazy">
             </div>
-            <div class="doctor-info">
+            <div class="doctor-meta">
+              <span class="doc-spec">Medicina Geral e Familiar</span>
               <h3>António Pinheiro</h3>
-              <p>Medicina Geral e Familiar</p>
-              <button type="button" class="btn btn-soft btn-xs" data-book-doctor="António Pinheiro" data-book-specialty="Medicina Geral e Familiar">Marcar</button>
+              <button type="button" class="btn-link" data-book-doctor="António Pinheiro" data-book-specialty="Medicina Geral e Familiar">Marcar consulta →</button>
             </div>
           </article>
 
-          <article class="doctor-card" data-doctor="Assunção Neto">
-            <div class="doctor-media">
-              <div class="doctor-fallback" aria-hidden="true"><span>AN</span></div>
+          <article class="doctor-item" data-doctor="Assunção Neto">
+            <div class="doctor-portrait">
+              <div class="portrait-placeholder" aria-hidden="true"><span>AN</span></div>
               <img src="img/medicos/assuncao-neto.jpg" alt="Dra. Assunção Neto — Psicologia" class="real-photo" loading="lazy">
             </div>
-            <div class="doctor-info">
+            <div class="doctor-meta">
+              <span class="doc-spec">Psicologia</span>
               <h3>Assunção Neto</h3>
-              <p>Psicologia</p>
-              <button type="button" class="btn btn-soft btn-xs" data-book-doctor="Assunção Neto" data-book-specialty="Psicologia">Marcar</button>
+              <button type="button" class="btn-link" data-book-doctor="Assunção Neto" data-book-specialty="Psicologia">Marcar consulta →</button>
             </div>
           </article>
 
-          <article class="doctor-card" data-doctor="José Lima Delgado">
-            <div class="doctor-media">
-              <div class="doctor-fallback" aria-hidden="true"><span>JLD</span></div>
+          <article class="doctor-item" data-doctor="José Lima Delgado">
+            <div class="doctor-portrait">
+              <div class="portrait-placeholder" aria-hidden="true"><span>JLD</span></div>
               <img src="img/medicos/jose-lima-delgado.jpg" alt="Dr. José Lima Delgado — Ginecologia e Obstetrícia" class="real-photo" loading="lazy">
             </div>
-            <div class="doctor-info">
+            <div class="doctor-meta">
+              <span class="doc-spec">Ginecologia e Obstetrícia</span>
               <h3>José Lima Delgado</h3>
-              <p>Ginecologia e Obstetrícia</p>
-              <button type="button" class="btn btn-soft btn-xs" data-book-doctor="José Lima Delgado" data-book-specialty="Ginecologia e Obstetrícia">Marcar</button>
+              <button type="button" class="btn-link" data-book-doctor="José Lima Delgado" data-book-specialty="Ginecologia e Obstetrícia">Marcar consulta →</button>
             </div>
           </article>
         </div>
-
-        <div class="section-cta-center">
-          <button type="button" class="btn btn-outline-primary" data-open-booking>Consultar corpo clínico completo</button>
-        </div>
       </div>
     </section>
 
-    <!-- Porque deve escolher-nos (3x2 equilibrado) -->
-    <section class="section" id="vantagens">
+    <!-- Porquê a nossa clínica (Lista editorial numerada) -->
+    <section class="section section-tinted" id="sobre">
       <div class="container">
-        <div class="section-heading">
-          <h2>Porque deve escolher-nos</h2>
+        <div class="section-head-row">
+          <div>
+            <p class="section-tag">04 · A Clínica</p>
+            <h2>Porque nos escolhem as famílias do Cartaxo</h2>
+          </div>
+          <p class="head-aside-text">
+            Tratamos cada paciente de acordo com as suas necessidades reais, juntando equipa multidisciplinar, tecnologia e proximidade.
+          </p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </span>
+        <ol class="pillars-grid">
+          <li class="pillar">
+            <span class="pillar-num">01</span>
             <h3>Equipa</h3>
-            <p>Equipa diversificada, pronta a trabalhar em conjunto em prol da sua saúde, com profissionais de reconhecida qualidade.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2"/>
-                <path d="M9 12h6M12 9v6"/>
-              </svg>
-            </span>
-            <h3>Serviço Completo</h3>
-            <p>Todas as áreas num único espaço: da avaliação de visão em Oftalmologia ao acompanhamento digestivo ou ortopédico.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-            </span>
+            <p>Profissionais de áreas diversas que trabalham em conjunto para que cada diagnóstico e tratamento seja acompanhado de forma integrada.</p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">02</span>
+            <h3>Serviço completo</h3>
+            <p>Da Oftalmologia à Gastroenterologia ou Ortopedia, reúne consultas, valências técnicas e análises clínicas num único endereço.</p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">03</span>
             <h3>Confiança</h3>
-            <p>Sabemos que pode confiar em nós e é essa relação de proximidade e rigor que procuramos merecer todos os dias.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="7" width="18" height="13" rx="2"/>
-                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v5M9.5 13.5h5"/>
-              </svg>
-            </span>
+            <p>Uma relação construída com rigor, transparência e atenção genuína — a confiança que procuramos merecer todos os dias.</p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">04</span>
             <h3>Excelência</h3>
-            <p>Profissionais experientes apoiados na tecnologia mais diferenciada para prestar um serviço clínico de excelência.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
-                <path d="M9 21v-7h6v7"/>
-              </svg>
-            </span>
+            <p>Corpo clínico experiente apoiado em equipamentos e tecnologia diferenciada para responder às exigências da medicina atual.</p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">05</span>
             <h3>Instalações</h3>
-            <p>Um ambiente acolhedor e pensado ao detalhe para que se sinta em casa desde o primeiro momento.</p>
-          </article>
-
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7v5l3 2"/>
-              </svg>
-            </span>
+            <p>Um ambiente calmo e cuidado ao detalhe, pensado para reduzir a pressa e fazer com que se sinta em casa desde a receção.</p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">06</span>
             <h3>Disponibilidade</h3>
-            <p>Horários alargados para ir ao encontro da sua agenda, com consultas na clínica ou serviço ao domicílio.</p>
-          </article>
-        </div>
+            <p>Horários alargados ao longo de seis dias por semana, com opção de consultas na clínica ou serviço ao domicílio.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Acordos (3x3 equilibrado, sem linha incompleta) -->
-    <section class="section section-alt" id="acordos">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Acordos</h2>
-          <p>Entidades e parceiros com protocolo no Centro Médico do Cartaxo.</p>
+    <!-- Acordos + Testemunhos numa secção editorial partilhada -->
+    <section class="section" id="acordos">
+      <div class="container split-partners">
+        <div class="partners-col">
+          <p class="section-tag">05 · Acordos e Protocolos</p>
+          <h2>Entidades parceiras</h2>
+          <p class="partners-note">Protocolos ativos com instituições locais e rede de análises.</p>
+
+          <div class="partners-list">
+            <div class="partner-tile">
+              <img src="img/acordos/pontevel.png" alt="Associação Humanitária de Pontével" class="real-photo" loading="lazy">
+              <span class="partner-name">Associação Humanitária<small>Freguesia de Pontével</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/verdi.png" alt="Condomínio do Edifício Verdi Cartaxo" class="real-photo" loading="lazy">
+              <span class="partner-name">Condomínio Edifício Verdi<small>Cartaxo</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/cas-cartaxo.png" alt="CAS Funcionários da Câmara do Cartaxo" class="real-photo" loading="lazy">
+              <span class="partner-name">CAS · Câmara do Cartaxo<small>Centro de Apoio Social</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/ateneu.png" alt="Ateneu Artístico Cartaxense" class="real-photo" loading="lazy">
+              <span class="partner-name">Ateneu Artístico<small>Cartaxense</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/sfc.png" alt="Sociedade Filarmónica Cartaxense" class="real-photo" loading="lazy">
+              <span class="partner-name">Sociedade Filarmónica<small>Cartaxense</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/cvp-cartaxo.png" alt="Cruz Vermelha Portuguesa Santarém-Cartaxo" class="real-photo" loading="lazy">
+              <span class="partner-name">Cruz Vermelha Portuguesa<small>Santarém – Cartaxo</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/cvp-aveiras.png" alt="Cruz Vermelha Portuguesa Aveiras" class="real-photo" loading="lazy">
+              <span class="partner-name">Cruz Vermelha Portuguesa<small>Aveiras</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/bv-alcoentre.png" alt="Bombeiros Voluntários de Alcoentre" class="real-photo" loading="lazy">
+              <span class="partner-name">B. V. Alcoentre<small>Bombeiros Voluntários</small></span>
+            </div>
+            <div class="partner-tile">
+              <img src="img/acordos/jcs.png" alt="Joaquim Chaves Saúde Análises Clínicas" class="real-photo" loading="lazy">
+              <span class="partner-name">Joaquim Chaves Saúde<small>Análises Clínicas</small></span>
+            </div>
+          </div>
         </div>
 
-        <div class="partners-grid">
-          <div class="partner-card">
-            <img src="img/acordos/pontével.png" alt="Associação Humanitária de Pontével" class="real-photo" loading="lazy">
-            <span class="partner-label">Associação Humanitária<small>Freguesia de Pontével</small></span>
+        <aside class="quote-col" aria-label="Testemunhos de utentes">
+          <p class="section-tag">Quem nos visita</p>
+          <figure class="editorial-quote">
+            <blockquote id="testi-quote">
+              “O atendimento é excelente, todos os profissionais são muito simpáticos e preocupados com os doentes. Recomendo vivamente.”
+            </blockquote>
+            <figcaption>
+              <span id="testi-author">Sofia Marques</span>
+              <small>Utente · Centro Médico do Cartaxo</small>
+            </figcaption>
+          </figure>
+          <div class="testi-controls" id="testi-controls" hidden>
+            <button type="button" class="testi-btn" id="testi-prev" aria-label="Testemunho anterior">←</button>
+            <div class="testi-dots" id="testi-dots" role="tablist"></div>
+            <button type="button" class="testi-btn" id="testi-next" aria-label="Próximo testemunho">→</button>
           </div>
-          <div class="partner-card">
-            <img src="img/acordos/verdi.png" alt="Condomínio do Edifício Verdi Cartaxo" class="real-photo" loading="lazy">
-            <span class="partner-label">Condomínio do Edifício Verdi<small>Cartaxo</small></span>
-          </div>
-          <div class="partner-card">
-            <img src="img/acordos/cas-cartaxo.png" alt="CAS Funcionários da Câmara do Cartaxo" class="real-photo" loading="lazy">
-            <span class="partner-label">CAS — Câmara do Cartaxo<small>Centro de Apoio Social</small></span>
-          </div>
-          <div class="partner-card">
-            <img src="img/acordos/ateneu.png" alt="Ateneu Artístico Cartaxense" class="real-photo" loading="lazy">
-            <span class="partner-label">Ateneu Artístico<small>Cartaxense</small></span>
-          </div>
-          <div class="partner-card">
-            <img src="img/acordos/sfc.png" alt="Sociedade Filarmónica Cartaxense" class="real-photo" loading="lazy">
-            <span class="partner-label">Sociedade Filarmónica<small>Cartaxense</small></span>
-          </div>
-          <div class="partner-card">
-            <img src="img/acordos/cvp-cartaxo.png" alt="Cruz Vermelha Portuguesa Santarém-Cartaxo" class="real-photo" loading="lazy">
-            <span class="partner-label">Cruz Vermelha Portuguesa<small>Santarém – Cartaxo</small></span>
-          </div>
-          <div class="partner-card">
-            <img src="img/acordos/cvp-aveiras.png" alt="Cruz Vermelha Portuguesa Aveiras" class="real-photo" loading="lazy">
-            <span class="partner-label">Cruz Vermelha Portuguesa<small>Aveiras</small></span>
-          </div>
-          <div class="partner-card">
-            <img src="img/acordos/bv-alcoentre.png" alt="Bombeiros Voluntários de Alcoentre" class="real-photo" loading="lazy">
-            <span class="partner-label">B. V. Alcoentre<small>Bombeiros Voluntários</small></span>
-          </div>
-          <div class="partner-card">
-            <img src="img/acordos/jcs.png" alt="Joaquim Chaves Saúde Análises Clínicas" class="real-photo" loading="lazy">
-            <span class="partner-label">Joaquim Chaves Saúde<small>Análises Clínicas</small></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testemunhos -->
-    <section class="testimonials-section" aria-label="Testemunhos de utentes">
-      <div class="container testimonials-inner">
-        <button type="button" class="testi-arrow" id="testi-prev" aria-label="Testemunho anterior">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m15 18-6-6 6-6"/>
-          </svg>
-        </button>
-
-        <div class="testi-content">
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <blockquote id="testi-quote">
-            O atendimento é excelente, todos os profissionais são muito simpáticos e preocupados com os doentes. Recomendo vivamente.
-          </blockquote>
-          <p class="testi-author" id="testi-author">Sofia Marques</p>
-          <div class="testi-dots" id="testi-dots" role="tablist" aria-label="Selecionar testemunho"></div>
-        </div>
-
-        <button type="button" class="testi-arrow" id="testi-next" aria-label="Próximo testemunho">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 18 6-6-6-6"/>
-          </svg>
-        </button>
+        </aside>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé -->
+  <!-- Bloco final integrado: Marcação + Contactos + ERS -->
   <footer class="site-footer" id="contactos">
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <h3>Contactos</h3>
-        <ul class="footer-list">
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.19a2 2 0 0 1 2.11-.45c.83.29 1.7.5 2.6.62A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <span>
-              <a href="tel:+351243704204">243 704 204</a> / <a href="tel:+351243090100">243 090 100</a><br>
-              <small>(chamada para rede fixa nacional)</small><br>
-              <a href="tel:+351925773260">925 773 260</a> / <a href="tel:+351912660445">912 660 445</a><br>
-              <small>(chamada para rede móvel nacional)</small>
-            </span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-10 6L2 7"/>
-            </svg>
-            <a href="mailto:info@centro-medico.pt">info@centro-medico.pt</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Espaço Cartaxo</h3>
-        <ul class="footer-list">
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            <span>Rua Dr. Manuel Correia Ramalho,<br>N.º 19, Lojas A/B<br>2070-095 Cartaxo</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 7v5l3 2"/>
-            </svg>
-            <span>
-              Segunda a Sexta: 8h – 20h<br>
-              Sábado: 8h – 18h<br>
-              Domingo: Encerrado
-            </span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer-col" id="redes">
-        <h3>Redes Sociais</h3>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M14 9h3V5h-3c-2.8 0-5 2.2-5 5v2H6v4h3v6h4v-6h3l1-4h-4v-2c0-.6.4-1 1-1z"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M6.5 8.5H3.5V20h3V8.5zM5 4a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 5 4zM20.5 13.2c0-3.1-1.7-4.9-4.2-4.9-1.4 0-2.4.7-2.9 1.6V8.5h-3V20h3v-6.1c0-1.6.7-2.7 2.1-2.7 1.3 0 1.9.9 1.9 2.7V20h3.1v-6.8z"/>
-            </svg>
-          </a>
+    <div class="container">
+      <div class="footer-cta-panel">
+        <div>
+          <p class="section-tag tag-light">Marque a sua consulta</p>
+          <h2>Estamos disponíveis para o atender no Cartaxo.</h2>
         </div>
-        <button type="button" class="btn btn-primary btn-sm footer-cta" data-open-booking>Pedir marcação online</button>
+        <div class="footer-cta-actions">
+          <button type="button" class="btn btn-lime" data-open-booking>Pedir marcação online</button>
+          <a href="tel:+351925773260" class="btn btn-ghost-light">Ligar 925 773 260</a>
+        </div>
       </div>
-    </div>
 
-    <div class="footer-legal">
-      <div class="container footer-legal-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Telefones e email</h3>
+          <p class="footer-block">
+            <span class="f-label">Rede fixa nacional</span>
+            <a href="tel:+351243704204">243 704 204</a> &nbsp;/&nbsp; <a href="tel:+351243090100">243 090 100</a>
+          </p>
+          <p class="footer-block">
+            <span class="f-label">Rede móvel nacional</span>
+            <a href="tel:+351925773260">925 773 260</a> &nbsp;/&nbsp; <a href="tel:+351912660445">912 660 445</a>
+          </p>
+          <p class="footer-block">
+            <span class="f-label">Email</span>
+            <a href="mailto:info@centro-medico.pt">info@centro-medico.pt</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Espaço Cartaxo</h3>
+          <p class="footer-block">
+            Rua Dr. Manuel Correia Ramalho,<br>
+            N.º 19, R/C Lojas A/B<br>
+            2070-095 Cartaxo
+          </p>
+          <a class="map-link" href="https://maps.google.com/?q=Rua+Dr.+Manuel+Correia+Ramalho+19+Cartaxo" target="_blank" rel="noopener">Abrir no Google Maps →</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Horário de funcionamento</h3>
+          <dl class="hours-list">
+            <div><dt>Segunda a Sexta</dt><dd>8h – 20h</dd></div>
+            <div><dt>Sábado</dt><dd>8h – 18h</dd></div>
+            <div><dt>Domingo</dt><dd>Encerrado</dd></div>
+          </dl>
+          <div class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Facebook">Facebook</a>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal">
         <div>
           <p>© 2026 Centro Médico do Cartaxo. Todos os direitos reservados.</p>
           <p class="ers">
@@ -788,10 +612,10 @@
       <div class="modal-head">
         <div>
           <h2 id="booking-title">Pedir marcação</h2>
-          <p>O pedido será confirmado pela secretaria dentro do horário de funcionamento.</p>
+          <p>O pedido é preparado para envio por email ou WhatsApp e confirmado pela secretaria.</p>
         </div>
         <button type="button" class="modal-close" id="booking-close" aria-label="Fechar janela">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
             <path d="M18 6 6 18M6 6l12 12"/>
           </svg>
         </button>
@@ -802,7 +626,7 @@
           <div class="field">
             <label for="b-especialidade">Especialidade</label>
             <select id="b-especialidade" required>
-              <option value="">Selecione...</option>
+              <option value="">Selecione…</option>
               <option value="Medicina Geral e Familiar">Medicina Geral e Familiar</option>
               <option value="Ginecologia e Obstetrícia">Ginecologia e Obstetrícia</option>
               <option value="Análises Clínicas">Análises Clínicas</option>
@@ -837,24 +661,24 @@
 
         <div class="field">
           <label for="b-notas">Observações <span class="opt">(opcional)</span></label>
-          <textarea id="b-notas" rows="3" placeholder="Ex.: preferência de manhã ou tarde. Evite enviar dados clínicos sensíveis."></textarea>
+          <textarea id="b-notas" rows="3" placeholder="Ex.: preferência de manhã ou tarde. Evite incluir dados clínicos sensíveis."></textarea>
         </div>
 
         <p class="form-error" id="booking-error" role="alert" aria-live="polite"></p>
 
         <div class="modal-actions">
           <button type="submit" class="btn btn-primary">Preparar pedido</button>
-          <a href="tel:+351925773260" class="btn btn-outline-primary">Ligar 925 773 260</a>
+          <a href="tel:+351925773260" class="btn btn-outline">Ligar 925 773 260</a>
         </div>
       </form>
 
       <div class="booking-success" id="booking-success" hidden>
-        <p class="success-title">Pedido pronto a enviar (simulação local)</p>
+        <p class="success-title">Pedido pronto a enviar</p>
         <p id="booking-summary"></p>
         <div class="modal-actions">
-          <a id="booking-mail" class="btn btn-primary" href="mailto:info@centro-medico.pt">Enviar por Email</a>
-          <a id="booking-wa" class="btn btn-outline-primary" href="https://wa.me/351925773260" target="_blank" rel="noopener">Abrir WhatsApp</a>
-          <button type="button" class="btn btn-soft" id="booking-reset">Novo pedido</button>
+          <a id="booking-mail" class="btn btn-primary" href="mailto:info@centro-medico.pt">Enviar por email</a>
+          <a id="booking-wa" class="btn btn-outline" href="https://wa.me/351925773260" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <button type="button" class="btn btn-quiet" id="booking-reset">Novo pedido</button>
         </div>
       </div>
     </div>
@@ -865,17 +689,17 @@
     <div class="modal-card modal-card-sm">
       <div class="modal-head">
         <div>
-          <h2 id="blog-title">Saúde para todos — Blog</h2>
-          <p>Espaço reservado para ligar os artigos publicados em <code>centro-medico.pt</code>.</p>
+          <h2 id="blog-title">Saúde para todos</h2>
+          <p>Espaço reservado para os artigos informativos da clínica.</p>
         </div>
         <button type="button" class="modal-close" id="blog-close" aria-label="Fechar janela">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
             <path d="M18 6 6 18M6 6l12 12"/>
           </svg>
         </button>
       </div>
       <p class="modal-note">
-        Para ligar este cartão aos artigos reais do blog, substitui o atributo <code>data-open-blog</code> por uma ligação direta para a página de artigos ou integra aqui a lista dinâmica de publicações.
+        Para ligar este botão ao blog real em <code>centro-medico.pt</code>, substitui o atributo <code>data-open-blog</code> por uma ligação direta para a página de publicações ou cria um ficheiro <code>blog.html</code>.
       </p>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" id="blog-ok">Fechar</button>
