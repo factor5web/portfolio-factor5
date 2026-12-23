@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=1" />
   <script src="script.js?v=1" defer></script>
 </head>
 <body>
@@ -72,27 +72,48 @@
   </aside>
 
   <main id="topo">
-    <!-- Hero editorial assimétrico (54/46 em desktop) -->
+    <!-- Hero: banner full-bleed em cima + texto na largura da página -->
     <section class="hero" aria-label="Apresentação">
-      <div class="hero-copy-col">
-        <div class="hero-copy-inner">
-          <!-- Selo dinâmico atualizado via JS (Europe/Lisbon) -->
-          <div class="status-pill" id="hero-status" role="status" aria-live="polite">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="hero-status-text">Aberto hoje até às 23h · Entregas em ~35 min</span>
+      <figure class="hero-banner">
+        <img
+          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=85"
+          alt="Carne grelhada na brasa com molho e acompanhamentos quentes numa mesa rústica"
+          class="editorial-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <figcaption class="hero-caption">
+          <div class="container hero-caption-inner">
+            <span class="caption-tag">Sai da chapa às 12h e às 19h</span>
+            <span>Brasa de carvão, alho esmagado e zero comida de micro-ondas.</span>
           </div>
+        </figcaption>
+      </figure>
 
-          <h1 class="hero-title">
-            Não cozinhes hoje. Nós já temos o <em>tacho</em> ao lume.
-          </h1>
+      <div class="hero-copy-band">
+        <div class="container">
+          <div class="hero-copy-grid">
+            <div class="hero-main">
+              <!-- Selo dinâmico atualizado via JS (Europe/Lisbon) -->
+              <div class="status-pill" id="hero-status" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-status-text">Aberto hoje até às 23h · Entregas em ~35 min</span>
+              </div>
 
-          <p class="hero-lede">
-            Carnes prensadas no ferro até ganhar crosta, estufados de cinco horas que se desfazem ao garfo e pão grosso de massa mãe para limpar o molho. No Cartaxo ou à tua porta ainda quente.
-          </p>
+              <h1 class="hero-title">
+                Não cozinhes hoje. Nós já temos o <em>tacho</em> ao lume.
+              </h1>
+            </div>
 
-          <div class="hero-ctas">
-            <a href="#onde-estamos" class="btn btn-tomato btn-lg">Pedir agora</a>
-            <a href="#ementa" class="btn btn-quiet btn-lg">Ver ementa</a>
+            <div class="hero-side">
+              <p class="hero-lede">
+                Carnes prensadas no ferro até ganhar crosta, estufados de cinco horas que se desfazem ao garfo e pão grosso de massa mãe para limpar o molho. No Cartaxo ou à tua porta ainda quente.
+              </p>
+
+              <div class="hero-ctas">
+                <a href="#onde-estamos" class="btn btn-tomato btn-lg">Pedir agora</a>
+                <a href="#ementa" class="btn btn-quiet btn-lg">Ver ementa</a>
+              </div>
+            </div>
           </div>
 
           <div class="hero-meta">
@@ -106,21 +127,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="hero-media-col">
-        <figure class="hero-figure">
-          <img
-            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1400&q=85"
-            alt="Carne grelhada na brasa com molho e acompanhamentos quentes numa mesa rústica"
-            class="editorial-img"
-          />
-          <div class="hero-scrim" aria-hidden="true"></div>
-          <figcaption class="hero-caption">
-            <span class="caption-tag">Sai da chapa às 12h e às 19h</span>
-            <span>Brasa de carvão, alho esmagado e zero comida de micro-ondas.</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
