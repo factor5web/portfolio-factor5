@@ -1,514 +1,571 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taberna da Calçada — Forno de Lenha &amp; Mesa de Partilha</title>
-  <meta name="description" content="Pizzas de massa mãe, petiscos de partilha, vinhos selecionados e reserva de mesa em Santarém. Conceito demonstrativo — Portefólio Factor 5.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Tacho Fundo — Comida de tacho &amp; brasa no Cartaxo</title>
+  <meta name="description" content="Tacho Fundo no Cartaxo: pratos de tacho apurados desde cedo, carnes na brasa e entregas rápidas por WhatsApp sem taxas extra." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=1" />
+  <script src="script.js?v=1" defer></script>
 </head>
 <body>
-  <!-- Bloco 1: Cabeçalho editorial e abertura -->
-  <header class="site-header" id="topo">
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <a href="#topo" class="brand" aria-label="Taberna da Calçada — Início">
-          <span class="brand-name">Taberna da Calçada</span>
-          <span class="brand-sub">Forno de Lenha &amp; Mesa de Partilha</span>
-        </a>
+  <div class="paper-grain" aria-hidden="true"></div>
 
-        <nav class="topnav" aria-label="Navegação principal">
-          <a href="#ementa">Ementa</a>
-          <a href="#casa">A Casa</a>
-          <a href="#contactos">Contactos</a>
-        </nav>
+  <!-- Navbar minimalista e fixa -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Tacho Fundo — Voltar ao início">
+        <span class="brand-word">Tacho Fundo</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
 
-        <div class="topbar-actions">
-          <button type="button" class="btn btn-outline btn-sm header-reserve" id="header-reserve-btn" aria-haspopup="dialog" aria-controls="action-drawer">
-            Reservar mesa
-          </button>
-          <button type="button" class="btn btn-primary btn-sm" id="header-order-btn" aria-haspopup="dialog" aria-controls="action-drawer">
-            <span>Pedido</span>
-            <span class="mono btn-count js-cart-count">0</span>
-          </button>
-        </div>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#ementa">Menu</a>
+        <a href="#casa">A Nossa Casa</a>
+        <a href="#onde-estamos">Onde Estamos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-tomato btn-sm header-cta" data-open-cart>
+          <span>Pedir Delivery</span>
+          <span class="bag-count" data-cart-count hidden>0</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Abrir menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </div>
-
-    <div class="container hero">
-      <div class="hero-copy">
-        <p class="status-line">
-          <span class="status-dot" id="status-indicator" aria-hidden="true"></span>
-          <span class="mono" id="status-text">A verificar horário...</span>
-        </p>
-
-        <h1>Pizzas de massa mãe e petiscos para dividir à mesa.</h1>
-
-        <p class="hero-lead">
-          Massa de fermentação natural de 48 horas, cozida em forno de lenha, ao lado de queijos, enchidos e pratos simples para partilhar. Reserve mesa ou organize o seu pedido para levar ou receber em casa.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#ementa" class="btn btn-primary">Ver ementa</a>
-          <button type="button" class="btn btn-outline" id="hero-reserve-btn" aria-haspopup="dialog" aria-controls="action-drawer">
-            Reservar mesa
-          </button>
-        </div>
-
-        <dl class="hero-facts">
-          <div>
-            <dt>Horário</dt>
-            <dd class="mono">Ter–Dom: 12h00–15h00 · 19h00–23h00<br>Segunda-feira: Encerrado</dd>
-          </div>
-          <div>
-            <dt>Morada</dt>
-            <dd>Travessa da Calçada, n.º 18<br>2000-000 Santarém, Portugal</dd>
-          </div>
-          <div>
-            <dt>WhatsApp direto</dt>
-            <dd><a id="header-wa-link" class="text-link mono" href="#contactos">+351 910 000 000</a></dd>
-          </div>
-        </dl>
-      </div>
-
-      <figure class="editorial-frame frame-sala">
-        <img id="sala-img" src="sala.jpg" alt="Mesa de carvalho com louça de grés bege e jarro de terracota na Taberna da Calçada">
-        <figcaption class="frame-fallback" id="sala-fallback" hidden>
-          <span class="mono fallback-tag">sala.jpg</span>
-          <span class="fallback-desc">Proporção 4:3 — Guarde a imagem da sala com este nome na mesma pasta do ficheiro index.html.</span>
-        </figcaption>
-      </figure>
     </div>
   </header>
 
-  <main>
-    <!-- Bloco 2: Ementa interativa em folha editorial -->
-    <section id="ementa" class="section" aria-labelledby="ementa-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow mono">01 / Ementa</p>
-            <h2 id="ementa-title">Carta do dia</h2>
+  <!-- Menu mobile -->
+  <div class="nav-overlay" id="nav-overlay" hidden></div>
+  <aside class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
+    <div class="mobile-nav-head">
+      <span class="brand-word">Tacho Fundo</span>
+      <button type="button" class="icon-btn" id="menu-close" aria-label="Fechar menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#mais-pedidos">Mais Pedidos</a>
+      <a href="#ementa">Menu</a>
+      <a href="#casa">A Nossa Casa</a>
+      <a href="#onde-estamos">Onde Estamos</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <p class="mobile-nav-hours">Ter–Dom · 12h–15h e 19h–23h<br>Rua Serpa Pinto, 48 · Cartaxo</p>
+      <a href="tel:+351910000000" class="btn btn-outline btn-full">Ligar 910 000 000</a>
+    </div>
+  </aside>
+
+  <main id="topo">
+    <!-- Hero editorial assimétrico (54/46 em desktop) -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="hero-copy-col">
+        <div class="hero-copy-inner">
+          <!-- Selo dinâmico atualizado via JS (Europe/Lisbon) -->
+          <div class="status-pill" id="hero-status" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status-text">Aberto hoje até às 23h · Entregas em ~35 min</span>
           </div>
-          <p class="section-note">
-            Adicione diretamente com <strong>+</strong> ou escolha <strong>Personalizar</strong> para acrescentar extras, pedir ajustes ou deixar uma observação específica para a cozinha. Preços com IVA incluído.
+
+          <h1 class="hero-title">
+            Não cozinhes hoje. Nós já temos o <em>tacho</em> ao lume.
+          </h1>
+
+          <p class="hero-lede">
+            Carnes prensadas no ferro até ganhar crosta, estufados de cinco horas que se desfazem ao garfo e pão grosso de massa mãe para limpar o molho. No Cartaxo ou à tua porta ainda quente.
           </p>
-        </div>
 
-        <div class="category-tabs" role="tablist" aria-label="Categorias da ementa" id="category-tabs"></div>
+          <div class="hero-ctas">
+            <a href="#onde-estamos" class="btn btn-tomato btn-lg">Pedir agora</a>
+            <a href="#ementa" class="btn btn-quiet btn-lg">Ver ementa</a>
+          </div>
 
-        <div class="menu-list" id="menu-list" aria-live="polite"></div>
-
-        <figure class="menu-feature">
-          <div class="editorial-frame frame-pizza">
-            <img id="pizza-img" src="pizza.jpg" alt="Pizza de massa mãe acabada de sair do forno com presunto curado e rúcula">
-            <div class="frame-fallback" id="pizza-fallback" hidden>
-              <span class="mono fallback-tag">pizza.jpg</span>
-              <span class="fallback-desc">Proporção 3:2 — Guarde a imagem da pizza com este nome na mesma pasta do ficheiro index.html.</span>
+          <div class="hero-meta">
+            <div>
+              <span class="meta-label">Cozinha</span>
+              <span class="meta-value">Tacho &amp; Brasa · Cartaxo</span>
+            </div>
+            <div>
+              <span class="meta-label">Direto por WhatsApp</span>
+              <span class="meta-value">Sem taxas extra de app</span>
             </div>
           </div>
-          <figcaption class="menu-feature-caption">
-            <p class="feature-kicker mono">Do forno</p>
-            <h3>Fermentação lenta, farinha moída em pedra e ingredientes da época.</h3>
-            <p>
-              Todas as pizzas podem levar notas individuais de confeção — massa bem passada, corte à escolha, ingrediente retirado ou extras como burrata fresca e presunto curado.
-            </p>
+        </div>
+      </div>
+
+      <div class="hero-media-col">
+        <figure class="hero-figure">
+          <img
+            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1400&q=85"
+            alt="Carne grelhada na brasa com molho e acompanhamentos quentes numa mesa rústica"
+            class="editorial-img"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <figcaption class="hero-caption">
+            <span class="caption-tag">Sai da chapa às 12h e às 19h</span>
+            <span>Brasa de carvão, alho esmagado e zero comida de micro-ondas.</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Bloco 3: Na mesa ou para levar -->
-    <section id="casa" class="section section-paper" aria-labelledby="casa-title">
-      <div class="container house-grid">
-        <div>
-          <p class="eyebrow mono">02 / Na mesa ou para levar</p>
-          <h2 id="casa-title">Notas práticas</h2>
-
-          <ol class="notes-list">
-            <li>
-              <span class="mono note-index">01</span>
-              <div>
-                <h3>Reservas e grupos</h3>
-                <p>Aceitamos reservas para almoço e jantar até às 22h00, de terça a domingo. Para mesas acima de 10 pessoas, indique o número e o turno nas observações.</p>
-              </div>
-            </li>
-            <li>
-              <span class="mono note-index">02</span>
-              <div>
-                <h3>Levantamento e entregas</h3>
-                <p>O levantamento ao balcão não tem valor mínimo. Entregas ao domicílio disponíveis por zona (2,50 € a 4,50 €), sujeitas a confirmação de tempo por WhatsApp.</p>
-              </div>
-            </li>
-            <li>
-              <span class="mono note-index">03</span>
-              <div>
-                <h3>Alergénios e pagamentos</h3>
-                <p>As massas contêm glúten e existem opções vegetarianas assinaladas na ementa. Aceitamos Multibanco, MB WAY e numerário, pagos no restaurante ou na entrega.</p>
-              </div>
-            </li>
-          </ol>
+    <!-- Os Mais Pedidos (composição assimétrica sem cards iguais) -->
+    <section class="section" id="mais-pedidos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Os mais pedidos · Delivery</p>
+            <h2 class="section-title">Quatro pratos que fazem esquecer o <em>frigorífico</em>.</h2>
+          </div>
+          <p class="section-aside">
+            Embalados em caixas térmicas de cartão para a batata não murchar e o pão chegar estaladiço. Clica em <strong>+ Pedir</strong> para montar o saco.
+          </p>
         </div>
 
-        <aside class="house-aside">
-          <p class="aside-title">Prefere jantar na sala ou na esplanada?</p>
-          <p class="aside-copy">
-            O pedido de reserva segue estruturado por WhatsApp e fica confirmado assim que respondermos com a mesa atribuída.
-          </p>
-          <div class="aside-actions">
-            <button type="button" class="btn btn-primary" id="reserve-inline-btn" aria-haspopup="dialog" aria-controls="action-drawer">
-              Pedir reserva de mesa
-            </button>
-            <a id="change-reservation-wa" class="btn btn-outline" href="#contactos">Alterar ou cancelar reserva</a>
+        <!-- Linha 1: Prato herói largo (1.35fr) + Prato vertical alto (0.85fr) -->
+        <div class="featured-row featured-row-top">
+          <article class="dish-feature dish-wide">
+            <div class="dish-photo ratio-16-10">
+              <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85"
+                alt="Smash burger duplo com queijo cheddar derretido e brioche tostado"
+                class="editorial-img"
+                loading="lazy"
+              />
+              <span class="photo-stamp">N.º 1 nas entregas</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-title-line">
+                <h3>Smash de Costela em Brioche</h3>
+                <span class="price">12,90 €</span>
+              </div>
+              <p class="dish-desc">
+                Pão brioche tostado na manteiga, duas rodelas de vaca maturada prensadas até ganhar crosta escura na chapa (200 g), cheddar derretido a colar, cebola roxa caramelizada em cerveja preta, picles da casa e maionese de alho assado.
+              </p>
+              <div class="dish-foot">
+                <span class="dish-note">Sai com batata frita fina de casca</span>
+                <button
+                  type="button"
+                  class="btn btn-tomato btn-sm"
+                  data-add-id="smash-costela"
+                  data-add-name="Smash de Costela em Brioche"
+                  data-add-price="12.90"
+                >
+                  + Pedir
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-feature dish-tall">
+            <div class="dish-photo ratio-4-5">
+              <img
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85"
+                alt="Prego de alcatra quente em pão estaladiço com queijo a escorrer"
+                class="editorial-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="dish-body">
+              <div class="dish-title-line">
+                <h3>Prego de Alcatra no Caco</h3>
+                <span class="price">11,50 €</span>
+              </div>
+              <p class="dish-desc">
+                Alcatra fatiada grossa, selada rápido com manteiga de alho e ervas. Vai a pingar sumo dentro de pão de caco morno, com queijo da serra meio derretido e mostarda antiga.
+              </p>
+              <div class="dish-foot">
+                <span class="dish-note">Ponto médio por defeito</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm"
+                  data-add-id="prego-alcatra"
+                  data-add-name="Prego de Alcatra no Caco"
+                  data-add-price="11.50"
+                >
+                  + Pedir
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <hr class="hairline" />
+
+        <!-- Linha 2: Bloco dividido (foto esquerda / texto direita) + prato compacto assimétrico -->
+        <div class="featured-row featured-row-bottom">
+          <article class="dish-feature dish-split">
+            <div class="dish-photo ratio-4-3">
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=85"
+                alt="Carne estufada e caramelizada com molho escuro brilhante"
+                class="editorial-img"
+                loading="lazy"
+              />
+              <span class="photo-stamp stamp-olive">5 horas de tacho</span>
+            </div>
+            <div class="dish-body dish-body-centered">
+              <p class="dish-tag">Estufado da casa</p>
+              <h3>Bochechas de Porco em Tinto do Ribatejo</h3>
+              <p class="dish-desc">
+                Cozinhadas devagar em tinto regional, cebolinhas inteiras e ramo de alecrim até desfazer sem faca. Chegam sobre puré de batata bem amanteigado e pão à parte para raspar o molho.
+              </p>
+              <div class="dish-split-action">
+                <span class="price price-lg">15,80 €</span>
+                <button
+                  type="button"
+                  class="btn btn-tomato btn-sm"
+                  data-add-id="bochechas-tinto"
+                  data-add-name="Bochechas de Porco em Tinto do Ribatejo"
+                  data-add-price="15.80"
+                >
+                  + Pedir
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-feature dish-side">
+            <div class="dish-photo ratio-16-10">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=85"
+                alt="Batatas a murro douradas com ovo estrelado e petiscos quentes"
+                class="editorial-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="dish-body">
+              <div class="dish-title-line">
+                <h3>Batatas a Murro com Ovo e Chouriço</h3>
+                <span class="price">8,90 €</span>
+              </div>
+              <p class="dish-desc">
+                Batata pequena assada com casca em sal grosso, esmagada a murro em azeite de alho, lascas de chouriço fumado estaladiço e ovo de gema mole para rebentar por cima.
+              </p>
+              <div class="dish-foot">
+                <span class="dish-note">Dá para dois petiscarem</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm"
+                  data-add-id="batatas-murro"
+                  data-add-name="Batatas a Murro com Ovo e Chouriço"
+                  data-add-price="8.90"
+                >
+                  + Pedir
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa horizontal de chamada / prova social (marquee CSS suave) -->
+    <section class="marquee-band" aria-label="Notas da cozinha e de clientes">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Caldo apurado desde as 7h. Quando acaba o tacho, só amanhã.</span>
+          <i aria-hidden="true">✦</i>
+          <span>“O pão ainda chegou a estalar e o molho das bochechas dava para jantar duas vezes.” — Inês R.</span>
+          <i aria-hidden="true">✦</i>
+          <span>Massa mãe cortada grossa para limpar o prato.</span>
+          <i aria-hidden="true">✦</i>
+          <span>No WhatsApp pagas o preço da mesa — zero comissões extra.</span>
+          <i aria-hidden="true">✦</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Caldo apurado desde as 7h. Quando acaba o tacho, só amanhã.</span>
+          <i>✦</i>
+          <span>“O pão ainda chegou a estalar e o molho das bochechas dava para jantar duas vezes.” — Inês R.</span>
+          <i>✦</i>
+          <span>Massa mãe cortada grossa para limpar o prato.</span>
+          <i>✦</i>
+          <span>No WhatsApp pagas o preço da mesa — zero comissões extra.</span>
+          <i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ementa Interativa estilo menu de papel -->
+    <section class="section section-paper" id="ementa">
+      <div class="container">
+        <div class="menu-header">
+          <div>
+            <p class="kicker">Ementa do dia</p>
+            <h2 class="section-title">Escolhe o que te está a <em>puxar</em>.</h2>
           </div>
-        </aside>
+
+          <div class="menu-tabs" role="tablist" aria-label="Categorias da ementa">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-ementa" id="tab-entradas" data-category="entradas">
+              Entradas
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ementa" id="tab-principais" data-category="principais">
+              Pratos Principais
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ementa" id="tab-sobremesas" data-category="sobremesas">
+              Sobremesas
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ementa" id="tab-bebidas" data-category="bebidas">
+              Bebidas
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-sheet" id="panel-ementa" role="tabpanel" aria-labelledby="tab-entradas">
+          <div class="menu-list" id="menu-list"></div>
+          <p class="menu-footnote">
+            Alergénios ou pedido sem picante? Escreve nas notas ao fechar o saco no WhatsApp ou pergunta-nos antes de pedir. Preços com IVA incluído.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A Nossa Casa (editorial assimétrico curto) -->
+    <section class="section" id="casa">
+      <div class="container house-grid">
+        <div class="house-media">
+          <div class="dish-photo ratio-4-5">
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85"
+              alt="Sala acolhedora com mesas de madeira e luz quente natural"
+              class="editorial-img"
+              loading="lazy"
+            />
+          </div>
+          <p class="photo-caption-line">18 lugares sentados · balcão virado para a chapa</p>
+        </div>
+
+        <div class="house-copy">
+          <p class="kicker">A nossa casa</p>
+          <h2 class="section-title">Comida de <em>limpar o prato</em>, sem teatro nem cerimónia.</h2>
+          <p>
+            Abrimos a cozinha cedo para pôr os tachos ao lume, picar a carne do dia e cortar a batata à mão. Não há loiça gigante para esconder meia dose nem empratamento de pinça: é comida quente, bem temperada e servida no ponto em que ainda dá gosto comer devagar.
+          </p>
+          <p>
+            A sala é pequena — cheira a alho e louro logo à porta, a música fica baixa e os copos enchem-se sem pressa. Se hoje preferires ficar de meias no sofá, vai tudo na mesma com o cuidado certo para não chegar morno.
+          </p>
+
+          <dl class="house-facts">
+            <div>
+              <dt>07h00</dt>
+              <dd>Tachos e caldos entram ao lume</dd>
+            </div>
+            <div>
+              <dt>~35 min</dt>
+              <dd>Tempo médio de entrega no Cartaxo</dd>
+            </div>
+            <div>
+              <dt>18 lugares</dt>
+              <dd>Sala pequena · sem reservas para o balcão</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para vir ou receber em casa (Bloco dividido 2 colunas assimétrico) -->
+    <section class="split-visit" id="onde-estamos">
+      <div class="visit-col visit-store">
+        <div class="visit-inner">
+          <p class="kicker">Para vir à loja</p>
+          <h2 class="visit-title">Passa cá e senta-te ao cheiro do <em>carvão</em>.</h2>
+
+          <div class="visit-blocks">
+            <div>
+              <span class="visit-label">Morada</span>
+              <p>Rua Serpa Pinto, 48<br>2070-099 Cartaxo</p>
+            </div>
+            <div>
+              <span class="visit-label">Horários exatos</span>
+              <p>
+                Terça a Domingo: 12h00–15h00 / 19h00–23h00<br>
+                Segunda-feira: encerrado para descanso
+              </p>
+            </div>
+            <div>
+              <span class="visit-label">Ambiente</span>
+              <p>18 lugares interiores, balcão de vista aberta para a grelha e recolha take-away pronta em ~15 minutos.</p>
+            </div>
+          </div>
+
+          <div class="visit-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Serpa+Pinto+48+Cartaxo"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline-dark btn-lg"
+            >
+              Abrir no Google Maps ↗
+            </a>
+            <a href="tel:+351910000000" class="visit-phone">910 000 000</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="visit-col visit-delivery">
+        <div class="visit-inner">
+          <p class="kicker kicker-light">Para receber em casa</p>
+          <h2 class="visit-title visit-title-light">Quente à porta, sem pagar <em>taxas escondidas</em>.</h2>
+          <p class="visit-lead-light">
+            Se pedires diretamente pelo nosso WhatsApp, pagas exatamente o preço da ementa e a entrega no centro do Cartaxo fica em 2,50 € (grátis acima de 30 €).
+          </p>
+
+          <div class="delivery-channels">
+            <button type="button" class="channel-card channel-direct" data-open-cart>
+              <div>
+                <strong>Pedir por WhatsApp</strong>
+                <span>Direto com a cozinha · preço da mesa · resposta rápida</span>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <a href="https://www.ubereats.com/" target="_blank" rel="noopener" class="channel-card">
+              <div>
+                <strong>Uber Eats</strong>
+                <span>Acompanhamento no mapa · sujeito às taxas da app</span>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://glovoapp.com/" target="_blank" rel="noopener" class="channel-card">
+              <div>
+                <strong>Glovo</strong>
+                <span>Disponível no raio urbano · sujeito às taxas da app</span>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Bloco 4: Rodapé editorial -->
-  <footer id="contactos" class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-brand">Taberna da Calçada</p>
-        <p>Travessa da Calçada, n.º 18 — 2000-000 Santarém, Portugal</p>
-        <p class="mono footer-hours">Ter–Dom: 12h00–15h00 · 19h00–23h00 | Segunda-feira: Encerrado</p>
+  <!-- Footer limpo e funcional -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="#topo" class="brand footer-brand">
+          <span class="brand-word">Tacho Fundo</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </a>
+        <p>Comida de tacho, brasa de carvão e pão de massa mãe para limpar o prato. Aberto seis dias por semana no Cartaxo.</p>
       </div>
 
-      <div class="footer-links">
-        <p>Telefone / WhatsApp: <a id="footer-phone" class="mono text-link" href="tel:+351910000000">+351 910 000 000</a></p>
-        <p>E-mail: <a id="footer-email" class="text-link" href="mailto:mesa@exemplo-factor5.pt">mesa@exemplo-factor5.pt</a></p>
-        <p><a id="footer-wa" class="text-link" href="#contactos">Falar connosco no WhatsApp</a></p>
+      <div class="footer-col">
+        <h3>Contacto rápido</h3>
+        <a href="tel:+351910000000">910 000 000 <small>(rede móvel nacional)</small></a>
+        <a href="https://wa.me/351910000000" target="_blank" rel="noopener">WhatsApp direto</a>
+        <a href="mailto:ola@tachofundo.pt">ola@tachofundo.pt</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Horário</h3>
+        <p>Terça a Domingo<br>12h00–15h00 · 19h00–23h00</p>
+        <p>Segunda: encerrado</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Redes &amp; pedido</h3>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+        <button type="button" class="btn btn-tomato btn-sm footer-cta" data-open-cart>
+          Pedir Delivery
+        </button>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>Conceito demonstrativo — Portefólio Factor 5</p>
-      <p>Morada, contactos e ementa fictícios.</p>
+      <p>© 2026 Tacho Fundo · Restaurante de demonstração (substituir dados reais antes de publicar).</p>
+      <a href="#topo">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <!-- Barra fixa em telemóvel quando existem pratos no pedido -->
-  <div class="mobile-bar" id="mobile-bar" hidden>
-    <div class="mobile-bar-copy">
-      <span class="mono" id="mobile-bar-meta">0 itens</span>
-      <strong class="mono" id="mobile-bar-total">0,00 €</strong>
-    </div>
-    <button type="button" class="btn btn-primary btn-sm" id="mobile-bar-open" aria-haspopup="dialog" aria-controls="action-drawer">
-      Ver pedido
+  <!-- Barra fixa inferior exclusiva em mobile -->
+  <div class="mobile-bottom-bar" id="mobile-bottom-bar">
+    <button type="button" class="btn btn-tomato btn-full btn-mobile-order" data-open-cart>
+      <span id="mobile-bar-label">Pedir Delivery</span>
+      <span class="mobile-bar-meta" id="mobile-bar-meta">WhatsApp · ~35 min</span>
     </button>
   </div>
 
-  <!-- Gaveta lateral com dois fluxos: Encomenda e Reserva de mesa -->
-  <div class="drawer-backdrop" id="action-backdrop" aria-hidden="true"></div>
+  <!-- Toast discreto ao adicionar prato -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text">Adicionado ao saco</span>
+    <button type="button" class="toast-link" data-open-cart>Ver pedido</button>
+  </div>
 
-  <aside class="drawer" id="action-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" aria-hidden="true">
-    <div class="drawer-header">
+  <!-- Gaveta lateral do saco de pedido (WhatsApp) -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-head">
       <div>
-        <p class="drawer-eyebrow mono">Sem pagamento online</p>
-        <h2 id="drawer-heading">Pedido ou reserva</h2>
+        <h2 id="cart-title">O teu pedido</h2>
+        <p>Envia direto para o nosso WhatsApp, sem comissões.</p>
       </div>
-      <button type="button" class="btn-close" id="drawer-close" aria-label="Fechar painel">Fechar</button>
+      <button type="button" class="icon-btn" id="cart-close" aria-label="Fechar saco">&times;</button>
     </div>
 
-    <div class="drawer-tabs" role="tablist" aria-label="Tipo de pedido">
-      <button type="button" role="tab" class="drawer-tab is-active" id="drawer-tab-order" aria-selected="true" aria-controls="drawer-panel-order">
-        Encomenda (<span class="mono js-cart-count">0</span>)
-      </button>
-      <button type="button" role="tab" class="drawer-tab" id="drawer-tab-reserve" aria-selected="false" aria-controls="drawer-panel-reserve">
-        Reserva de mesa
-      </button>
+    <div class="cart-mode" role="group" aria-label="Tipo de pedido">
+      <button type="button" class="mode-btn is-active" data-mode="entrega">Entrega (~35 min)</button>
+      <button type="button" class="mode-btn" data-mode="recolha">Recolha (~15 min)</button>
     </div>
 
-    <!-- Separador 1: Encomenda -->
-    <div class="drawer-panel" id="drawer-panel-order" role="tabpanel" aria-labelledby="drawer-tab-order">
-      <div class="drawer-scroll">
-        <section class="cart-section" aria-label="Itens escolhidos">
-          <div class="cart-head">
-            <h3>Itens selecionados</h3>
-            <button type="button" class="btn-link" id="cart-clear-btn" hidden>Limpar</button>
-          </div>
-          <ul class="cart-list" id="cart-items-list"></ul>
-        </section>
+    <div class="cart-items" id="cart-items"></div>
 
-        <form id="order-form" class="panel-form" novalidate>
-          <fieldset class="form-fieldset">
-            <legend>Modo de entrega</legend>
-            <div class="segment-group">
-              <label class="segment-option">
-                <input type="radio" name="orderMode" id="mode-pickup" value="pickup" checked>
-                <span>Levantamento ao balcão</span>
-              </label>
-              <label class="segment-option">
-                <input type="radio" name="orderMode" id="mode-delivery" value="delivery">
-                <span>Entrega ao domicílio</span>
-              </label>
-            </div>
-          </fieldset>
+    <div class="cart-form" id="cart-form">
+      <label class="field">
+        <span>Nome</span>
+        <input type="text" id="order-name" placeholder="Ex.: Marta Silva" autocomplete="name" />
+      </label>
 
-          <div class="delivery-fields" id="delivery-fields" hidden>
-            <div class="field">
-              <label for="delivery-zone">Zona de entrega *</label>
-              <select id="delivery-zone" name="deliveryZone"></select>
-              <p class="field-hint" id="delivery-zone-hint"></p>
-            </div>
-            <div class="field">
-              <label for="delivery-address">Morada completa *</label>
-              <input type="text" id="delivery-address" name="deliveryAddress" placeholder="Rua, número, código postal e localidade">
-              <p class="field-error" id="err-delivery-address" hidden></p>
-            </div>
-            <div class="field">
-              <label for="delivery-notes-addr">Andar / porta / indicações (opcional)</label>
-              <input type="text" id="delivery-notes-addr" name="deliveryNotesAddr" placeholder="Ex.: 2.º Esq., tocar na campainha">
-            </div>
-          </div>
+      <label class="field" id="address-field">
+        <span>Morada de entrega</span>
+        <input type="text" id="order-address" placeholder="Rua, porta, andar ou referência" autocomplete="street-address" />
+      </label>
 
-          <div class="field-pair">
-            <div class="field">
-              <label for="order-date">Data *</label>
-              <input type="date" id="order-date" class="mono" required>
-              <p class="field-hint" id="order-date-hint">Encerrado à segunda-feira.</p>
-              <div class="error-inline" id="err-order-date-wrap" hidden>
-                <p class="field-error" id="err-order-date"></p>
-                <button type="button" class="btn-link" id="order-next-open-btn">Próximo dia aberto</button>
-              </div>
-            </div>
-          </div>
+      <label class="field">
+        <span>Notas para a cozinha <small>(opcional)</small></span>
+        <textarea id="order-notes" rows="2" placeholder="Ex.: mal passado, sem picante, campainha avariada"></textarea>
+      </label>
 
-          <div class="field">
-            <span class="label-text" id="order-slot-label">Hora pretendida *</span>
-            <div class="slot-grid" id="order-slot-grid" role="radiogroup" aria-labelledby="order-slot-label"></div>
-            <p class="field-hint">Tempo final confirmado por WhatsApp.</p>
-            <p class="field-error" id="err-order-slot" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="order-notes">Observações gerais (opcional)</label>
-            <textarea id="order-notes" rows="2" placeholder="Ex.: sem guardanapos descartáveis, pedido para empresa"></textarea>
-          </div>
-
-          <label class="check-row" for="order-reminder">
-            <input type="checkbox" id="order-reminder" checked>
-            <span>Receber confirmação do tempo estimado por WhatsApp</span>
-          </label>
-
-          <div class="field-pair">
-            <div class="field">
-              <label for="order-name">Nome *</label>
-              <input type="text" id="order-name" autocomplete="name" placeholder="Ex.: Joana Silva" required>
-              <p class="field-error" id="err-order-name" hidden></p>
-            </div>
-            <div class="field">
-              <label for="order-phone">Telemóvel *</label>
-              <input type="tel" id="order-phone" class="mono" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
-              <p class="field-error" id="err-order-phone" hidden></p>
-            </div>
-          </div>
-
-          <div class="form-alert" id="order-alert" role="alert" hidden></div>
-
-          <div class="preview-wrap">
-            <button type="button" class="btn-link" id="order-preview-toggle" aria-expanded="false" aria-controls="order-preview-panel">
-              Pré-visualizar mensagem
-            </button>
-            <div class="preview-panel" id="order-preview-panel" hidden>
-              <pre class="mono" id="order-preview-text"></pre>
-              <button type="button" class="btn btn-outline btn-sm" id="order-copy-btn">Copiar texto</button>
-            </div>
-          </div>
-
-          <div class="fallback-box" id="order-fallback-box" role="status" hidden>
-            <p>Mensagem pronta. Se o WhatsApp não abriu automaticamente:</p>
-            <a id="order-fallback-link" class="text-link mono" href="#contactos">Abrir WhatsApp</a>
-          </div>
-        </form>
-      </div>
-
-      <div class="drawer-footer">
-        <dl class="totals-list">
-          <div>
-            <dt>Subtotal</dt>
-            <dd class="mono" id="order-subtotal">0,00 €</dd>
-          </div>
-          <div id="order-fee-row" hidden>
-            <dt>Taxa de entrega</dt>
-            <dd class="mono" id="order-fee">0,00 €</dd>
-          </div>
-          <div class="total-row">
-            <dt>Total estimado</dt>
-            <dd class="mono" id="order-total">0,00 €</dd>
-          </div>
-        </dl>
-        <p class="min-order-note" id="order-min-note" hidden></p>
-        <button type="submit" form="order-form" class="btn btn-primary btn-full" id="order-submit-btn">
-          Enviar pedido por WhatsApp
-        </button>
-      </div>
-    </div>
-
-    <!-- Separador 2: Reserva de mesa -->
-    <div class="drawer-panel" id="drawer-panel-reserve" role="tabpanel" aria-labelledby="drawer-tab-reserve" hidden>
-      <div class="drawer-scroll">
-        <form id="reserve-form" class="panel-form" novalidate>
-          <p class="panel-intro">
-            Indique a data, o turno e o número de pessoas. Respondemos por WhatsApp para confirmar a disponibilidade da sala ou da esplanada.
-          </p>
-
-          <div class="field-pair">
-            <div class="field">
-              <label for="res-date">Data *</label>
-              <input type="date" id="res-date" class="mono" required>
-              <p class="field-hint" id="res-date-hint">Encerrado à segunda-feira.</p>
-              <div class="error-inline" id="err-res-date-wrap" hidden>
-                <p class="field-error" id="err-res-date"></p>
-                <button type="button" class="btn-link" id="res-next-open-btn">Próximo dia aberto</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="res-guests">Pessoas *</label>
-              <select id="res-guests" class="mono">
-                <option value="1">1 pessoa</option>
-                <option value="2" selected>2 pessoas</option>
-                <option value="3">3 pessoas</option>
-                <option value="4">4 pessoas</option>
-                <option value="5">5 pessoas</option>
-                <option value="6">6 pessoas</option>
-                <option value="7">7 pessoas</option>
-                <option value="8">8 pessoas</option>
-                <option value="9">9 pessoas</option>
-                <option value="10">10 pessoas</option>
-                <option value="10+">Mais de 10 (indicar na nota)</option>
-              </select>
-            </div>
-          </div>
-
-          <fieldset class="form-fieldset">
-            <legend>Turno</legend>
-            <div class="segment-group">
-              <label class="segment-option">
-                <input type="radio" name="resShift" id="shift-lunch" value="lunch">
-                <span>Almoço</span>
-              </label>
-              <label class="segment-option">
-                <input type="radio" name="resShift" id="shift-dinner" value="dinner" checked>
-                <span>Jantar</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <span class="label-text" id="res-slot-label">Hora preferida *</span>
-            <div class="slot-grid" id="res-slot-grid" role="radiogroup" aria-labelledby="res-slot-label"></div>
-            <p class="field-error" id="err-res-slot" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="res-zone">Preferência de mesa</label>
-            <select id="res-zone">
-              <option value="Sem preferência">Sem preferência</option>
-              <option value="Sala interior">Sala interior</option>
-              <option value="Junto ao forno">Junto ao forno</option>
-              <option value="Esplanada">Esplanada (sujeita ao tempo)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="res-notes">Observações (opcional)</label>
-            <textarea id="res-notes" rows="3" placeholder="Ex.: cadeira de criança, alergias ou intolerâncias, aniversário, grupo de 12 pessoas"></textarea>
-          </div>
-
-          <label class="check-row" for="res-reminder">
-            <input type="checkbox" id="res-reminder" checked>
-            <span>Receber lembrete da reserva por WhatsApp no próprio dia</span>
-          </label>
-
-          <div class="field-pair">
-            <div class="field">
-              <label for="res-name">Nome *</label>
-              <input type="text" id="res-name" autocomplete="name" placeholder="Ex.: Pedro Almeida" required>
-              <p class="field-error" id="err-res-name" hidden></p>
-            </div>
-            <div class="field">
-              <label for="res-phone">Telemóvel *</label>
-              <input type="tel" id="res-phone" class="mono" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
-              <p class="field-error" id="err-res-phone" hidden></p>
-            </div>
-          </div>
-
-          <div class="form-alert" id="res-alert" role="alert" hidden></div>
-
-          <div class="preview-wrap">
-            <button type="button" class="btn-link" id="res-preview-toggle" aria-expanded="false" aria-controls="res-preview-panel">
-              Pré-visualizar mensagem
-            </button>
-            <div class="preview-panel" id="res-preview-panel" hidden>
-              <pre class="mono" id="res-preview-text"></pre>
-              <button type="button" class="btn btn-outline btn-sm" id="res-copy-btn">Copiar texto</button>
-            </div>
-          </div>
-
-          <div class="fallback-box" id="res-fallback-box" role="status" hidden>
-            <p>Pedido de reserva preparado. Se o WhatsApp não abriu automaticamente:</p>
-            <a id="res-fallback-link" class="text-link mono" href="#contactos">Abrir WhatsApp</a>
-          </div>
-        </form>
-      </div>
-
-      <div class="drawer-footer">
-        <p class="footer-reserve-note">A reserva só fica confirmada após resposta escrita da equipa.</p>
-        <button type="submit" form="reserve-form" class="btn btn-primary btn-full" id="res-submit-btn">
-          Pedir reserva por WhatsApp
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Modal de personalização por prato (extras e observações) -->
-  <div class="modal-backdrop" id="dish-modal-backdrop" aria-hidden="true"></div>
-
-  <div class="dish-modal" id="dish-modal" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title" aria-hidden="true">
-    <div class="modal-header">
-      <div>
-        <p class="drawer-eyebrow mono" id="dish-modal-cat"></p>
-        <h2 id="dish-modal-title"></h2>
-      </div>
-      <button type="button" class="btn-close" id="dish-modal-close" aria-label="Fechar personalização">Fechar</button>
-    </div>
-
-    <div class="modal-body">
-      <p class="modal-desc" id="dish-modal-desc"></p>
-      <p class="mono modal-base-price" id="dish-modal-base-price"></p>
-
-      <div class="modal-extras" id="dish-extras-wrap">
-        <h3 class="modal-subtitle">Extras e opções</h3>
-        <div class="extras-list" id="dish-extras-list"></div>
-      </div>
-
-      <div class="field">
-        <label for="dish-note-input">Observação para a cozinha (opcional)</label>
-        <textarea id="dish-note-input" rows="2" placeholder="Ex.: bem passada, sem cebola, cortada em 8 fatias, molho à parte"></textarea>
-      </div>
-
-      <div class="modal-qty-row">
-        <span class="label-text">Quantidade</span>
-        <div class="qty-control">
-          <button type="button" class="qty-btn" id="dish-qty-minus" aria-label="Diminuir quantidade">-</button>
-          <span class="mono qty-val" id="dish-qty-value">1</span>
-          <button type="button" class="qty-btn" id="dish-qty-plus" aria-label="Aumentar quantidade">+</button>
+      <div class="cart-totals">
+        <div>
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">0,00 €</strong>
+        </div>
+        <div id="cart-fee-row">
+          <span>Entrega <small id="free-delivery-hint">(grátis a partir de 30 €)</small></span>
+          <strong id="cart-fee">2,50 €</strong>
+        </div>
+        <div class="total-line">
+          <span>Total estimado</span>
+          <strong id="cart-total">0,00 €</strong>
         </div>
       </div>
-    </div>
 
-    <div class="modal-footer">
-      <button type="button" class="btn btn-primary btn-full" id="dish-modal-submit">
-        Adicionar ao pedido
+      <p class="cart-error" id="cart-error" role="alert"></p>
+
+      <button type="button" class="btn btn-tomato btn-full btn-lg" id="send-whatsapp">
+        Enviar pedido por WhatsApp →
       </button>
     </div>
-  </div>
+  </aside>
 </body>
 </html>
