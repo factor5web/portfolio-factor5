@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Forno do Largo — Pão de massa mãe e pastelaria diária | Cartaxo</title>
+  <meta name="description" content="Padaria artesanal no Cartaxo. Pão de fermentação lenta em forno de pedra, fornadas às 8h, 12h e 17h, pastelaria diária e encomendas para levantamento sem fila." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=1" />
+  <script src="script.js?v=1" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Saltar para o conteúdo</a>
+
+  <!-- 1. Navbar minimalista e fixa -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Forno do Largo — Início">
+        <span class="brand-seal" aria-hidden="true">FL</span>
+        <span class="brand-copy">
+          <span class="brand-name">Forno do Largo</span>
+          <span class="brand-meta">Massa mãe · Cartaxo</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#fornadas">Fornadas</a>
+        <a href="#montra">O Que Fazemos</a>
+        <a href="#encomendas">Encomendas</a>
+        <a href="#padaria">Onde Estamos</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#encomendas" class="btn btn-primary btn-sm nav-order-btn">
+          <span>Encomendar</span>
+          <span class="cart-count" id="nav-cart-count" hidden>0</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Abrir menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu lateral mobile -->
+  <div class="nav-overlay" id="nav-overlay" hidden></div>
+  <aside class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mobile-nav-head">
+      <span class="eyebrow">Forno do Largo</span>
+      <button type="button" class="icon-close" id="menu-close" aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#fornadas">Fornadas</a>
+      <a href="#montra">O Que Fazemos</a>
+      <a href="#encomendas">Encomendas</a>
+      <a href="#padaria">A Nossa Padaria</a>
+      <a href="#contactos">Onde Estamos</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <p class="mobile-nav-hours">Ter–Sáb: 07h30–19h00<br>Dom: 08h00–13h00 · Seg: Encerrado</p>
+      <a href="#encomendas" class="btn btn-primary btn-full">Ver Encomenda (<span id="drawer-cart-count">0</span>)</a>
+    </div>
+  </aside>
+
+  <main id="conteudo">
+    <!-- 2. Hero Section de alto impacto -->
+    <section class="hero" id="topo">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-status" id="hero-batch-status" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-batch-text">Próxima fornada quente a confirmar</span>
+          </div>
+
+          <h1 class="hero-title">Pão quente às 8h, às 12h e às 17h. Quando acaba, só amanhã.</h1>
+
+          <p class="hero-subtitle">
+            Massa mãe com 24 a 36 horas de repouso a frio, assada em lastro de pedra para uma côdea grossa que estala ao cortar.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#encomendas" class="btn btn-primary btn-lg">Fazer Encomenda</a>
+            <a href="#montra" class="btn btn-secondary btn-lg">Ver Montra de Hoje</a>
+          </div>
+
+          <div class="hero-footnotes">
+            <span>Largo do Mercado, nº 12 · Cartaxo (exemplo)</span>
+            <span aria-hidden="true">·</span>
+            <span>Ter–Dom desde as 07h30</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="photo-slot photo-hero">
+            <div class="photo-brief">
+              <span class="photo-code">FOTO 01 · VERTICAL 4:5</span>
+              <p class="photo-scene">Close-up de pão de campanha acabado de partir ao meio, com vapor ténue, miolo húmido cheio de alvéolos e mãos enfarinhadas sobre bancada de madeira.</p>
+              <span class="photo-light">Luz natural lateral · img/hero-pao.jpg</span>
+            </div>
+            <img
+              src="img/hero-pao.jpg"
+              alt="Close-up de pão de massa mãe a ser partido ao meio com côdea estaladiça dourada e miolo húmido"
+              class="photo-real"
+              onerror="this.remove()"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Barra / Secção de Horários das Fornadas -->
+    <section class="batches-band" id="fornadas" aria-label="Horários das fornadas">
+      <div class="container">
+        <div class="batches-head">
+          <span class="eyebrow">Horário das Fornadas</span>
+          <p class="batches-note">Se precisares de uma hora exata, reserva até 2h antes da saída do forno.</p>
+        </div>
+
+        <div class="batches-grid" id="batches-grid">
+          <article class="batch-item" data-batch-time="07:30">
+            <div class="batch-top">
+              <span class="batch-time">07h30</span>
+              <span class="batch-tag" hidden>A sair agora</span>
+            </div>
+            <p class="batch-desc">Carcaças, papo-secos, croissants e pastéis de nata mornos.</p>
+          </article>
+
+          <article class="batch-item" data-batch-time="09:00">
+            <div class="batch-top">
+              <span class="batch-time">09h00</span>
+              <span class="batch-tag" hidden>A sair agora</span>
+            </div>
+            <p class="batch-desc">Pão de campanha, broa de milho e centeio escuro com sementes.</p>
+          </article>
+
+          <article class="batch-item" data-batch-time="12:00">
+            <div class="batch-top">
+              <span class="batch-time">12h00</span>
+              <span class="batch-tag" hidden>A sair agora</span>
+            </div>
+            <p class="batch-desc">Segunda fornada de pão de água, espelta integral e empadas.</p>
+          </article>
+
+          <article class="batch-item" data-batch-time="16:30">
+            <div class="batch-top">
+              <span class="batch-time">16h30</span>
+              <span class="batch-tag" hidden>A sair agora</span>
+            </div>
+            <p class="batch-desc">Pão com chouriço, bola de carne em forno a lenha e queijadas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Montra de Pães e Especialidades (Com separadores/tabs) -->
+    <section class="section" id="montra">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">O Que Fazemos</p>
+            <h2 class="section-title">Montra de hoje</h2>
+          </div>
+          <p class="section-lead">
+            Escolhe a fornada que queres guardar. Os preços já incluem saco de papel pardo — fatiado no balcão só se pedires na nota.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Categorias da montra">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-produtos" id="tab-pao" data-category="pao">
+            Pão <span class="tab-count">6</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-produtos" id="tab-pastelaria" data-category="pastelaria">
+            Pastelaria <span class="tab-count">5</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-produtos" id="tab-salgados" data-category="salgados">
+            Salgados <span class="tab-count">4</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-produtos" id="tab-packs" data-category="packs">
+            Packs / Cabazes <span class="tab-count">4</span>
+          </button>
+        </div>
+
+        <div class="showcase-panel" id="panel-produtos" role="tabpanel" aria-labelledby="tab-pao">
+          <div class="product-grid" id="product-grid">
+            <!-- Preenchido via script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Secção 'Como Encomendar' + Simulação interativa de carrinho/WhatsApp -->
+    <section class="section section-paper" id="encomendas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sem complicações</p>
+            <h2 class="section-title">Como encomendar</h2>
+          </div>
+          <p class="section-lead">
+            Reserva aqui o teu saco e levanta direto no lado direito do balcão, ou combina entrega na zona do Cartaxo.
+          </p>
+        </div>
+
+        <ol class="steps-row">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3>Escolhe os pães ou bolos</h3>
+            <p>Usa o botão <strong>+ Encomendar</strong> na montra acima. Podes misturar pão, salgados e cabazes no mesmo pedido.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3>Indica a hora de levantamento (ou entrega)</h3>
+            <p>Diz-nos se passas pela loja após uma fornada ou se preferes receber em casa (entrega grátis acima de 20 €).</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3>Levantamento sem fila no balcão</h3>
+            <p>Envia o resumo pelo WhatsApp num clique. Pagas ao balcão (MB WAY, cartão ou dinheiro) quando vieres buscar.</p>
+          </li>
+        </ol>
+
+        <!-- Bancada de encomenda interativa -->
+        <div class="order-desk">
+          <!-- Coluna esquerda: itens escolhidos -->
+          <div class="order-cart">
+            <div class="order-panel-head">
+              <h3>O teu saco</h3>
+              <button type="button" class="text-btn" id="clear-cart-btn" hidden>Limpar tudo</button>
+            </div>
+
+            <div class="cart-empty" id="cart-empty">
+              <p class="empty-title">Ainda não escolheste nada.</p>
+              <p class="empty-text">Sobe até à montra e carrega em <strong>+ Encomendar</strong> no pão que queres guardar. Podes também adicionar rápido um clássico:</p>
+              <div class="quick-adds">
+                <button type="button" class="quick-chip" data-quick-add="pao-campanha">+ Pão de Campanha (3,60 €)</button>
+                <button type="button" class="quick-chip" data-quick-add="pastel-nata-4">+ 4 Pastéis de Nata (5,40 €)</button>
+                <button type="button" class="quick-chip" data-quick-add="pao-chourico">+ Pão com Chouriço (3,20 €)</button>
+              </div>
+            </div>
+
+            <ul class="cart-list" id="cart-list" hidden>
+              <!-- Preenchido via script.js -->
+            </ul>
+
+            <div class="cart-totals" id="cart-totals" hidden>
+              <div class="total-line">
+                <span>Subtotal</span>
+                <span class="tabular" id="cart-subtotal">0,00 €</span>
+              </div>
+              <div class="total-line" id="delivery-fee-row" hidden>
+                <span>Entrega local</span>
+                <span class="tabular" id="cart-delivery-fee">2,50 €</span>
+              </div>
+              <div class="total-line total-final">
+                <span>Total estimado</span>
+                <span class="tabular" id="cart-total">0,00 €</span>
+              </div>
+              <p class="delivery-hint" id="delivery-hint" hidden>Faltam 20,00 € para entrega grátis no Cartaxo.</p>
+            </div>
+          </div>
+
+          <!-- Coluna direita: formulário de encomenda -->
+          <div class="order-form-wrap">
+            <form id="order-form" novalidate>
+              <div class="order-panel-head">
+                <h3>Dados da reserva</h3>
+                <span class="panel-note">Pagamento no ato</span>
+              </div>
+
+              <fieldset class="fulfillment-toggle">
+                <legend class="sr-only">Modo de entrega</legend>
+                <label class="toggle-opt">
+                  <input type="radio" name="fulfillment" value="levantamento" checked />
+                  <span>Levantamento na loja</span>
+                </label>
+                <label class="toggle-opt">
+                  <input type="radio" name="fulfillment" value="entrega" />
+                  <span>Entrega na zona</span>
+                </label>
+              </fieldset>
+
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Dia</span>
+                  <select id="ord-day" name="day">
+                    <option value="Hoje">Hoje</option>
+                    <option value="Amanhã">Amanhã</option>
+                    <option value="Sábado">Sábado</option>
+                    <option value="Domingo">Domingo</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span id="slot-label">Hora de levantamento</span>
+                  <select id="ord-slot" name="slot">
+                    <option value="08h00 — Fornada da manhã">08h00 — Fornada da manhã</option>
+                    <option value="09h30 — Pão de campanha e broa">09h30 — Campanha e broa</option>
+                    <option value="12h30 — Fornada do meio-dia">12h30 — Meio-dia</option>
+                    <option value="17h00 — Fornada da tarde">17h00 — Tarde</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-grid-2">
+                <label class="field">
+                  <span>Nome *</span>
+                  <input type="text" id="ord-name" name="name" placeholder="Ex.: Inês Carvalho" autocomplete="name" required />
+                </label>
+
+                <label class="field">
+                  <span>Telemóvel *</span>
+                  <input type="tel" id="ord-phone" name="phone" placeholder="912 345 678" inputmode="tel" autocomplete="tel" required />
+                </label>
+              </div>
+
+              <label class="field" id="address-field" hidden>
+                <span>Morada para entrega (Cartaxo / arredores) *</span>
+                <input type="text" id="ord-address" name="address" placeholder="Rua, número e andar" autocomplete="street-address" />
+              </label>
+
+              <label class="field">
+                <span>Notas (opcional)</span>
+                <input type="text" id="ord-notes" name="notes" placeholder="Ex.: Pão de campanha fatiado, bem cozido" />
+              </label>
+
+              <p class="form-error" id="order-error" role="alert"></p>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full">
+                Preparar encomenda para WhatsApp
+              </button>
+              <p class="form-footnote">Confirmamos disponibilidade em poucos minutos durante o horário da loja.</p>
+            </form>
+
+            <!-- Resumo pronto após submissão -->
+            <div class="order-confirmation" id="order-confirmation" hidden aria-live="polite">
+              <div class="order-panel-head">
+                <span class="confirm-badge">Resumo pronto</span>
+                <span class="tabular" id="order-ref">ENC-000</span>
+              </div>
+              <h3>Encomenda pronta a enviar</h3>
+              <p class="confirm-copy">
+                Este protótipo funciona sem servidor. Carrega abaixo para abrir o WhatsApp com o pedido já escrito ou copia o texto:
+              </p>
+              <pre class="order-summary-box" id="order-summary-text"></pre>
+              <div class="confirm-actions">
+                <a href="#" id="wa-order-link" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                  Enviar pelo WhatsApp ↗
+                </a>
+                <button type="button" id="copy-order-btn" class="btn btn-secondary btn-full">
+                  Copiar resumo
+                </button>
+                <button type="button" id="edit-order-btn" class="text-btn edit-order-btn">
+                  ← Alterar dados ou acrescentar pão
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bloco Humano / A Nossa Padaria -->
+    <section class="section" id="padaria">
+      <div class="container bakery-grid">
+        <div class="bakery-media">
+          <figure class="photo-slot photo-bakery">
+            <div class="photo-brief">
+              <span class="photo-code">FOTO 02 · HORIZONTAL 4:3</span>
+              <p class="photo-scene">Mãos a amassar massa húmida sobre bancada de madeira enfarinhada, ou balcão real da loja com sacos de papel pardo alinhados e pão acabado de sair.</p>
+              <span class="photo-light">Luz da manhã pela montra · img/padaria-bancada.jpg</span>
+            </div>
+            <img
+              src="img/padaria-bancada.jpg"
+              alt="Balcão da padaria com farinha na bancada de madeira e sacos de papel pardo com pão acabado de sair do forno"
+              class="photo-real"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+        </div>
+
+        <div class="bakery-copy">
+          <p class="eyebrow">A Nossa Padaria</p>
+          <h2 class="section-title">Farinha, tempo e o forno aceso antes do sol.</h2>
+          <!-- Máximo 3 frases diretas -->
+          <p class="bakery-story">
+            Moemos parte do centeio e trabalhamos com farinhas de trigo T65 e T80 vindas de moinho pequeno, água, sal marinho e um isco de massa mãe alimentado todas as noites. Cada massa repousa entre 24 e 36 horas a frio antes de ir para o forno de pedra, para que a côdea ganhe cor e estale ao partir sem secar o miolo. Abrimos cedo no bairro para quem entra no turno ou leva os miúdos à escola, com o pão ainda morno em sacos de papel e sem conversas compridas.
+          </p>
+
+          <dl class="bakery-facts">
+            <div>
+              <dt>24–36h</dt>
+              <dd>Fermentação fria</dd>
+            </div>
+            <div>
+              <dt>T65 / T80</dt>
+              <dd>Trigo, centeio e espelta</dd>
+            </div>
+            <div>
+              <dt>07h30</dt>
+              <dd>Primeira fornada</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer limpo e prático -->
+  <footer class="site-footer" id="contactos">
+    <div class="container footer-grid">
+      <div class="footer-col-main">
+        <div class="footer-brand">Forno do Largo</div>
+        <p class="footer-address">
+          Largo do Mercado, nº 12<br>
+          2070-000 Cartaxo (morada de exemplo)
+        </p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Cartaxo+Portugal"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary btn-sm footer-map-btn"
+        >
+          Abrir no Google Maps ↗
+        </a>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Horário</h3>
+        <p class="footer-text tabular">
+          Terça a Sábado: 07h30–19h00<br>
+          Domingo: 08h00–13h00<br>
+          Segunda: Encerrado
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Contacto Direto</h3>
+        <ul class="footer-links tabular">
+          <li><a href="tel:+351243000000">+351 243 000 000</a></li>
+          <li>
+            <a href="https://wa.me/351910000000?text=Ol%C3%A1%20Forno%20do%20Largo%2C%20queria%20saber%20o%20que%20est%C3%A1%20a%20sair%20do%20forno." target="_blank" rel="noopener">
+              WhatsApp direto ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener">
+              Instagram @fornodolargo ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Atalhos</h3>
+        <ul class="footer-links">
+          <li><a href="#fornadas">Horários das Fornadas</a></li>
+          <li><a href="#montra">Montra de Hoje</a></li>
+          <li><a href="#encomendas">Encomendar</a></li>
+          <li><a href="#padaria">A Nossa Padaria</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Forno do Largo · Protótipo com dados ilustrativos (substituir antes de publicar).</span>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast discreto ao adicionar item -->
+  <div class="cart-toast" id="cart-toast" role="status" aria-live="polite" hidden>
+    <span id="cart-toast-text">Adicionado ao saco</span>
+    <a href="#encomendas" class="toast-link">Ver saco →</a>
+  </div>
+
+  <!-- Barra fixa inferior exclusiva em telemóvel -->
+  <div class="mobile-action-bar" aria-label="Ações rápidas">
+    <a href="#fornadas" class="mob-btn mob-btn-ghost">Ver Fornadas</a>
+    <a href="#encomendas" class="mob-btn mob-btn-solid">
+      <span>Encomendar</span>
+      <span class="mob-cart-count" id="mob-cart-count" hidden>0</span>
+    </a>
+  </div>
+</body>
+</html>
