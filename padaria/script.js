@@ -1,751 +1,648 @@
 'use strict';
 
 /* ==========================================================================
-   CONFIGURAÇÃO DA PADARIA — altera aqui os dados reais antes de publicar
+   Dados centrais da padaria — altera aqui antes de publicar
    ========================================================================== */
-const BAKERY = {
+const SHOP = {
   name: 'Forno do Largo',
-  whatsapp: '351910000000', // formato internacional sem + nem espaços
-  timezone: 'Europe/Lisbon',
-  storageKey: 'forno_do_largo_saco_v1',
-  deliveryFee: 2.50,
-  freeDeliveryMin: 20.00,
-  batches: [
-    { key: '07:30', mins: 7 * 60 + 30, label: '07h30', items: 'carcaças e papo-secos' },
-    { key: '09:00', mins: 9 * 60, label: '09h00', items: 'pão de campanha e broa' },
-    { key: '12:00', mins: 12 * 60, label: '12h00', items: 'pão de água e espelta' },
-    { key: '16:30', mins: 16 * 60 + 30, label: '16h30', items: 'pão com chouriço e bola' }
+  whatsapp: '351910000000',
+  tz: 'Europe/Lisbon',
+  storageKey: 'forno_do_largo_v2',
+  deliveryFee: 2.5,
+  freeMin: 20,
+  bakes: [
+    { key: '07:30', mins: 7 * 60 + 30, label: '07h30', what: 'papo-secos quentes' },
+    { key: '09:00', mins: 9 * 60, label: '09h00', what: 'pão de campanha e broa' },
+    { key: '12:00', mins: 12 * 60, label: '12h00', what: '2.ª fornada de papo-secos' },
+    { key: '16:30', mins: 16 * 60 + 30, label: '16h30', what: 'pão com chouriço' }
   ]
 };
 
 /* ==========================================================================
-   CATÁLOGO DA MONTRA (4 separadores · preços unitários em €)
+   Catálogo editorial — itens com `img` aparecem em destaque fotográfico;
+   os restantes compõem a ementa impressa mesmo por baixo.
    ========================================================================== */
-const CATALOG = [
-  // PÃO (6)
+const MENU = [
+  // PÃO
+  {
+    id: 'papo-secos-6',
+    cat: 'pao',
+    name: 'Papo-Secos (6 un.)',
+    price: 2.1,
+    meta: 'Fornadas 07h30 e 12h00 · Saco de papel',
+    desc: 'Côdea dourada e fina que estala no dente, fenda aberta e miolo leve ainda a fumegar. Perfeitos para o café da manhã ou para abrir com manteiga e queijo.',
+    img: 'images/papo-secos.jpg',
+    alt: 'Papo-secos dourados a sair de um saco de papel pardo, com um partido ao meio',
+    featured: true
+  },
   {
     id: 'pao-campanha',
-    category: 'pao',
-    code: 'P-01',
+    cat: 'pao',
     name: 'Pão de Campanha',
-    price: 3.60,
-    tag: 'Fornada 09h00 · 750g',
+    price: 3.6,
+    meta: 'Fornada 09h00 · 750 g',
     desc: 'Côdea grossa e escura, miolo macio e elástico com alvéolos abertos. 36h de fermentação fria. Peso: 750g.',
-    img: 'img/pao-campanha.jpg',
-    scene: 'Bola de pão de campanha cortada a meio sobre tábua de madeira, côdea tostada e miolo húmido.'
+    img: 'images/pao-campanha.jpg',
+    alt: 'Pão de campanha cortado em tábua de madeira com côdea grossa e miolo húmido'
   },
   {
     id: 'broa-milho',
-    category: 'pao',
-    code: 'P-02',
-    name: 'Broa de Milho e Centeio',
-    price: 3.40,
-    tag: 'Fornada 09h00 · 700g',
-    desc: 'Milho amarelo escaldado e um toque de centeio. Casca fendida, sabor doce a cereais e miolo denso. Peso: 700g.',
-    img: 'img/broa-milho.jpg',
-    scene: 'Broa de milho rachada em cima, salpicada de farinha amarela em pano de linho cru.'
+    cat: 'pao',
+    name: 'Broa de Milho',
+    price: 3.4,
+    meta: 'Fornada 09h00 · 700 g',
+    desc: 'Milho amarelo escaldado e um toque de centeio. Casca fendida, sabor adocicado a cereal e fatia densa. Peso: 700g.',
+    img: 'images/broa-milho.jpg',
+    alt: 'Broa de milho fendida e enfarinhada com fatia cortada sobre linho cru'
   },
   {
     id: 'pao-agua',
-    category: 'pao',
-    code: 'P-03',
+    cat: 'pao',
     name: 'Pão de Água',
-    price: 2.20,
-    tag: 'Fornada 12h00 · 400g',
-    desc: 'Côdea fina e estaladiça, miolo muito leve e húmido para açordas ou sandes de manteiga e queijo. Peso: 400g.',
-    img: 'img/pao-agua.jpg',
-    scene: 'Pão de água comprido com brilho dourado e farinha leve numa mesa com luz direta da janela.'
-  },
-  {
-    id: 'carcacas-4',
-    category: 'pao',
-    code: 'P-04',
-    name: 'Carcaças Estaladiças (4 un.)',
-    price: 1.40,
-    tag: 'Fornada 07h30 · Pack 4',
-    desc: 'Papo-secos baixos de côdea estaladiça que não murcham depressa. Saem quentes logo às 07h30.',
-    img: 'img/carcacas.jpg',
-    scene: 'Saco de papel pardo aberto com quatro carcaças douradas ainda com fenda aberta.'
+    price: 2.2,
+    meta: 'Fornada 12h00 · 400 g · Côdea fina e miolo húmido para açorda ou sandes.'
   },
   {
     id: 'centeio-sementes',
-    category: 'pao',
-    code: 'P-05',
+    cat: 'pao',
     name: 'Centeio com Sementes',
-    price: 4.10,
-    tag: 'Fornada 09h00 · 650g',
-    desc: 'Centeio escuro com linhaça, girassol e sésamo tostados. Aguenta fresco quatro dias sem torrar. Peso: 650g.',
-    img: 'img/centeio-sementes.jpg',
-    scene: 'Fatias grossas de pão de centeio escuro coberto de sementes crocantes sobre pedra mate.'
+    price: 4.1,
+    meta: 'Fornada 09h00 · 650 g · Linhaça, girassol e sésamo tostado. Dura quatro dias.'
   },
   {
     id: 'espelta-integral',
-    category: 'pao',
-    code: 'P-06',
+    cat: 'pao',
     name: 'Espelta Integral',
-    price: 3.90,
-    tag: 'Fornada 12h00 · 600g',
-    desc: 'Sabor suave a noz, farinha T80 e 24h de descanso lento. Ótimo para torrar de manhã com azeite. Peso: 600g.',
-    img: 'img/espelta.jpg',
-    scene: 'Pão oval de espelta cortado em fatias regulares com migalhas soltas na bancada.'
+    price: 3.9,
+    meta: 'Fornada 12h00 · 600 g · Farinha T80, 24h a frio, sabor suave a noz.'
   },
 
-  // PASTELARIA (5)
+  // PASTELARIA
   {
     id: 'pastel-nata-4',
-    category: 'pastelaria',
-    code: 'D-01',
+    cat: 'pastelaria',
     name: 'Pastel de Nata (4 un.)',
-    price: 5.40,
-    tag: 'Fornada 07h30 e 12h00',
-    desc: 'Massa folhada estaladiça com manteiga e creme de gema bem queimado por cima. Levam saqueta de canela.',
-    img: 'img/pastel-nata.jpg',
-    scene: 'Tabuleiro metálico com pastéis de nata mornos de topo caramelizado e folhado bem aberto.'
+    price: 5.4,
+    meta: 'Fornadas 07h30 e 12h00 · Com canela',
+    desc: 'Folhado estaladiço de manteiga e creme de gema bem tostado no topo. Saem em caixa baixa para não suar nem perder o estaladiço.',
+    img: 'images/pastel-nata.jpg',
+    alt: 'Tabuleiro metálico com pastéis de nata mornos de topo caramelizado',
+    featured: true
   },
   {
     id: 'bola-berlim',
-    category: 'pastelaria',
-    code: 'D-02',
+    cat: 'pastelaria',
     name: 'Bola de Berlim (2 un.)',
-    price: 3.60,
-    tag: 'Com creme de ovo',
-    desc: 'Massa fofa e leve, frita de manhã em óleo limpo e recheada no momento com creme de ovo caseiro.',
-    img: 'img/bola-berlim.jpg',
-    scene: 'Duas bolas de berlim partidas com creme amarelo brilhante e açúcar fino à volta.'
+    price: 3.6,
+    meta: 'Manhã · Massa fofa frita cedo e recheada na hora com creme de ovo.'
   },
   {
     id: 'croissant-brioche',
-    category: 'pastelaria',
-    code: 'D-03',
+    cat: 'pastelaria',
     name: 'Croissant de Brioche (2 un.)',
-    price: 3.40,
-    tag: 'Manteiga dos Açores',
-    desc: 'Miolo macio em fios, leve brilho de calda sem encharcar. Bom simples ou aberto com fiambre e queijo.',
-    img: 'img/croissant.jpg',
-    scene: 'Dois croissants dourados acabados de sair sobre papel vegetal em cima de madeira clara.'
+    price: 3.4,
+    meta: 'Manteiga dos Açores · Miolo em fios, pincelado com calda leve.'
   },
   {
     id: 'tartelete-maca',
-    category: 'pastelaria',
-    code: 'D-04',
+    cat: 'pastelaria',
     name: 'Tartelete de Maçã e Canela',
-    price: 2.60,
-    tag: 'Individual · Forno 09h00',
-    desc: 'Base quebrada fina, maçã reineta assada em lâminas e açúcar mascavado tostado nas pontas.',
-    img: 'img/tartelete-maca.jpg',
-    scene: 'Close-up de tartelete individual de maçã dourada com canela em pó e bordos estaladiços.'
+    price: 2.6,
+    meta: 'Fornada 09h00 · Individual · Base quebrada e maçã reineta assada.'
   },
   {
     id: 'queijada-requeijao',
-    category: 'pastelaria',
-    code: 'D-05',
+    cat: 'pastelaria',
     name: 'Queijada de Requeijão (2 un.)',
-    price: 3.20,
-    tag: 'Fornada 16h30',
-    desc: 'Requeijão fresco batido com raspa de limão e canela. Interior húmido e beira dourada.',
-    img: 'img/queijada.jpg',
-    scene: 'Duas queijadas assadas de topo rachado dourado sobre prato de cerâmica bege.'
+    price: 3.2,
+    meta: 'Fornada 16h30 · Raspa de limão, canela e interior húmido.'
   },
 
-  // SALGADOS (4)
+  // SALGADOS
   {
     id: 'pao-chourico',
-    category: 'salgados',
-    code: 'S-01',
+    cat: 'salgados',
     name: 'Pão com Chouriço',
-    price: 3.20,
-    tag: 'Fornada 16h30 · Quente',
-    desc: 'Massa de pão tenra enrolada com fatias de chouriço fumado e pimentão, para sair da loja ainda a fumegar.',
-    img: 'img/pao-chourico.jpg',
-    scene: 'Pão com chouriço partido a meio mostrando a gordura alaranjada e a massa bem cozida.'
+    price: 3.2,
+    meta: 'Fornada 16h30 · Sai quente',
+    desc: 'Massa tenra enrolada com fatias grossas de chouriço fumado e pimentão, para abrir ainda quente no caminho para casa.',
+    img: 'images/pao-chourico.jpg',
+    alt: 'Pão com chouriço partido ao meio sobre papel pardo',
+    featured: true
   },
   {
     id: 'bola-carne',
-    category: 'salgados',
-    code: 'S-02',
+    cat: 'salgados',
     name: 'Bola de Carne (2 fatias)',
-    price: 4.50,
-    tag: 'Fornada 16h30',
-    desc: 'Camadas de chouriço, presunto e entrecosto desfiado numa massa húmida e temperada com azeite.',
-    img: 'img/bola-carne.jpg',
-    scene: 'Duas fatias altas de bola de carne em tabuleiro de madeira com migalhas grossas.'
+    price: 4.5,
+    meta: 'Fornada 16h30 · Chouriço, presunto e entrecosto em massa de azeite.'
   },
   {
     id: 'empada-galinha',
-    category: 'salgados',
-    code: 'S-03',
+    cat: 'salgados',
     name: 'Empada de Galinha (2 un.)',
-    price: 4.20,
-    tag: 'Fornada 12h00',
-    desc: 'Frango cozido lentamente com caldo, salsa e limão dentro de massa amanteigada que não se desfaz na mão.',
-    img: 'img/empada-galinha.jpg',
-    scene: 'Empadas de galinha douradas com uma aberta ao meio a revelar recheio bem ligado.'
+    price: 4.2,
+    meta: 'Fornada 12h00 · Caldo apurado com salsa e limão em massa amanteigada.'
   },
   {
     id: 'folhado-alheira',
-    category: 'salgados',
-    code: 'S-04',
+    cat: 'salgados',
     name: 'Folhado de Alheira',
-    price: 2.80,
-    tag: 'Com espinafres',
-    desc: 'Massa folhada esfarelada com alheira grelhada e folha de espinafres. Bom para o almoço rápido.',
-    img: 'img/folhado-alheira.jpg',
-    scene: 'Folhado retangular bem folhado cortado na diagonal sobre saco de papel kraft.'
+    price: 2.8,
+    meta: 'Manhã e almoço · Alheira grelhada com espinafres frescos.'
   },
 
-  // PACKS / CABAZES (4)
+  // PACKS / CABAZES
   {
-    id: 'cabaz-fim-semana',
-    category: 'packs',
-    code: 'C-01',
-    name: 'Cabaz do Fim de Semana',
-    price: 12.50,
-    tag: 'Serve 4 a 6 pessoas',
-    desc: '1 Pão de Campanha, 1 Broa de Milho, 4 Pastéis de Nata e 4 Carcaças prontas a ir para a mesa.',
-    img: 'img/cabaz-fim-semana.jpg',
-    scene: 'Saco grande de papel kraft na bancada cheio de pão, broa e caixa de pastéis de nata.'
+    id: 'cabaz-mesa',
+    cat: 'packs',
+    name: 'Cabaz da Mesa (Fim de Semana)',
+    price: 12.5,
+    meta: 'Serve 4 a 6 pessoas',
+    desc: '6 Papo-secos estaladiços, 1 Pão de Campanha, 1 Broa de Milho e 4 Pastéis de Nata prontos a ir para a mesa.',
+    img: 'images/hero-paes-fundo.jpg',
+    alt: 'Mesa com papo-secos dourados, pão de campanha e broa de milho',
+    featured: true
   },
   {
     id: 'caixa-pequeno-almoco',
-    category: 'packs',
-    code: 'C-02',
+    cat: 'packs',
     name: 'Caixa Pequeno-Almoço',
-    price: 10.90,
-    tag: '4 pessoas',
-    desc: '4 Carcaças estaladiças, 2 Croissants de brioche, 2 Bolas de berlim e 2 Pastéis de nata.',
-    img: 'img/caixa-pequeno-almoco.jpg',
-    scene: 'Caixa de cartão simples aberta com pães e bolos de pequeno-almoço bem arrumados.'
+    price: 10.9,
+    meta: '4 pessoas · 6 Papo-secos, 2 Croissants, 2 Bolas de berlim e 2 Pastéis de nata.'
   },
   {
     id: 'pack-semanal',
-    category: 'packs',
-    code: 'C-03',
+    cat: 'packs',
     name: 'Pack Semanal de Casa',
-    price: 9.80,
-    tag: 'Para congelar fatiado',
-    desc: '1 Pão de Campanha, 1 Centeio com Sementes e 1 Pão de Água (já vão fatiados se indicares nas notas).',
-    img: 'img/pack-semanal.jpg',
-    scene: 'Três pães inteiros lado a lado sobre pano de cozinha com farinha polvilhada.'
+    price: 9.8,
+    meta: '1 Campanha, 1 Centeio com Sementes e 1 Pão de Água (ótimo para fatiar e congelar).'
   },
   {
     id: 'tabuleiro-lanche',
-    category: 'packs',
-    code: 'C-04',
+    cat: 'packs',
     name: 'Tabuleiro de Lanche / Empresa',
-    price: 22.00,
-    tag: '8 a 10 pessoas · Entrega grátis',
-    desc: '2 Pães com chouriço, 4 fatias de bola de carne, 4 empadas de galinha e 6 pastéis de nata.',
-    img: 'img/tabuleiro-lanche.jpg',
-    scene: 'Tabuleiro de cartão pardo com salgados variados cortados em porções prontas a servir.'
+    price: 22.0,
+    meta: '8 a 10 pessoas · Entrega grátis · 2 Pães com chouriço, 4 fatias de bola, 4 empadas e 6 natas.'
   }
 ];
 
-const euroFormatter = new Intl.NumberFormat('pt-PT', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2
-});
-const formatEuro = (val) => `${euroFormatter.format(val)} €`;
+const euro = (v) =>
+  `${new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)} €`;
 
 document.addEventListener('DOMContentLoaded', () => {
-  let activeCategory = 'pao';
-  let cart = loadCart();
-  let lastOrderSummary = '';
+  let bag = readBag();
+  let lastText = '';
   let toastTimer = null;
 
-  function loadCart() {
+  function readBag() {
     try {
-      const raw = localStorage.getItem(BAKERY.storageKey);
-      const parsed = raw ? JSON.parse(raw) : {};
+      const parsed = JSON.parse(localStorage.getItem(SHOP.storageKey) || '{}');
       return parsed && typeof parsed === 'object' ? parsed : {};
     } catch {
       return {};
     }
   }
 
-  function saveCart() {
-    try {
-      localStorage.setItem(BAKERY.storageKey, JSON.stringify(cart));
-    } catch {
-      // ignora se o browser bloquear storage
-    }
+  function writeBag() {
+    try { localStorage.setItem(SHOP.storageKey, JSON.stringify(bag)); } catch {}
   }
 
-  function getItem(id) {
-    return CATALOG.find((item) => item.id === id);
-  }
+  const findItem = (id) => MENU.find((x) => x.id === id);
+  const bagCount = () => Object.values(bag).reduce((s, n) => s + n, 0);
+  const bagSubtotal = () => Object.entries(bag).reduce((s, [id, q]) => {
+    const it = findItem(id);
+    return it ? s + it.price * q : s;
+  }, 0);
+  const isDelivery = () => document.querySelector('input[name="mode"]:checked')?.value === 'entrega';
 
-  function getCartCount() {
-    return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
-  }
+  /* 1. Cabeçalho flutuante -> fundo creme no scroll */
+  const masthead = document.getElementById('masthead');
+  const syncMasthead = () => masthead?.classList.toggle('is-solid', window.scrollY > 40);
+  syncMasthead();
+  window.addEventListener('scroll', syncMasthead, { passive: true });
 
-  function getSubtotal() {
-    return Object.entries(cart).reduce((sum, [id, qty]) => {
-      const item = getItem(id);
-      return item ? sum + item.price * qty : sum;
-    }, 0);
-  }
-
-  // 1. Estado real da próxima fornada (Europe/Lisbon)
-  function updateBatchStatus() {
-    const heroBox = document.getElementById('hero-batch-status');
-    const heroText = document.getElementById('hero-batch-text');
-    const batchCards = document.querySelectorAll('.batch-item');
-
+  /* 2. Horário real da próxima fornada (Europe/Lisbon) */
+  function syncBakes() {
+    const coverLabel = document.getElementById('cover-next-bake');
+    const stops = document.querySelectorAll('.bake-stop');
     const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: BAKERY.timezone,
+      timeZone: SHOP.tz,
       weekday: 'short',
       hour: '2-digit',
       minute: '2-digit',
       hour12: false
     }).formatToParts(new Date());
 
-    const get = (t) => parts.find((p) => p.type === t)?.value || '';
+    const get = (k) => parts.find((p) => p.type === k)?.value || '';
     const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
     const day = dayMap[get('weekday')] ?? 2;
-    const nowMins = Number(get('hour')) * 60 + Number(get('minute'));
+    const now = Number(get('hour')) * 60 + Number(get('minute'));
 
-    batchCards.forEach((el) => {
-      el.classList.remove('is-live', 'is-next');
-      const tag = el.querySelector('.batch-tag');
-      if (tag) tag.hidden = true;
+    stops.forEach((s) => {
+      s.classList.remove('is-live', 'is-next');
+      const st = s.querySelector('.bake-state');
+      if (st) st.hidden = true;
     });
 
     if (day === 1) {
-      if (heroBox) heroBox.classList.add('is-closed');
-      if (heroText) heroText.textContent = 'Encerrados hoje (segunda) · Fornada amanhã às 07h30';
+      if (coverLabel) coverLabel.textContent = 'Encerrados segunda · Fornada amanhã às 07h30';
       return;
     }
 
-    if (day === 0 && nowMins >= 13 * 60) {
-      if (heroBox) heroBox.classList.add('is-closed');
-      if (heroText) heroText.textContent = 'Fornadas de domingo esgotadas · Voltamos terça às 07h30';
-      return;
-    }
+    const list = day === 0 ? SHOP.bakes.filter((b) => b.mins <= 12 * 60) : SHOP.bakes;
+    const live = list.find((b) => now >= b.mins && now <= b.mins + 45);
+    const next = list.find((b) => b.mins > now);
 
-    // Procura fornada a sair nos últimos 45 min
-    const availableBatches = day === 0
-      ? BAKERY.batches.filter((b) => b.mins <= 12 * 60)
-      : BAKERY.batches;
-
-    const liveBatch = availableBatches.find((b) => nowMins >= b.mins && nowMins <= b.mins + 45);
-    const nextBatch = availableBatches.find((b) => b.mins > nowMins);
-
-    if (heroBox) heroBox.classList.remove('is-closed');
-
-    if (liveBatch) {
-      if (heroText) heroText.textContent = `A sair agora (${liveBatch.label}): ${liveBatch.items}`;
-      const el = document.querySelector(`.batch-item[data-batch-time="${liveBatch.key}"]`);
+    if (live) {
+      if (coverLabel) coverLabel.textContent = `A sair agora (${live.label}): ${live.what}`;
+      const el = document.querySelector(`.bake-stop[data-time="${live.key}"]`);
       if (el) {
         el.classList.add('is-live');
-        const tag = el.querySelector('.batch-tag');
-        if (tag) {
-          tag.textContent = 'A sair agora';
-          tag.hidden = false;
-        }
+        const st = el.querySelector('.bake-state');
+        if (st) { st.textContent = 'A sair agora'; st.hidden = false; }
       }
       return;
     }
 
-    if (nextBatch) {
-      if (heroText) heroText.textContent = `Próxima fornada às ${nextBatch.label} · ${nextBatch.items}`;
-      const el = document.querySelector(`.batch-item[data-batch-time="${nextBatch.key}"]`);
+    if (next) {
+      if (coverLabel) coverLabel.textContent = `Próxima fornada às ${next.label}`;
+      const el = document.querySelector(`.bake-stop[data-time="${next.key}"]`);
       if (el) {
         el.classList.add('is-next');
-        const tag = el.querySelector('.batch-tag');
-        if (tag) {
-          tag.textContent = 'Próxima';
-          tag.hidden = false;
-        }
+        const st = el.querySelector('.bake-state');
+        if (st) { st.textContent = 'Próxima'; st.hidden = false; }
       }
       return;
     }
 
-    if (heroBox) heroBox.classList.add('is-closed');
-    if (heroText) {
-      heroText.textContent = day === 6
-        ? 'Última fornada de hoje já saiu · Amanhã às 07h30'
-        : 'Última fornada de hoje já saiu · Amanhã às 07h30';
+    if (coverLabel) {
+      coverLabel.textContent = day === 0
+        ? 'Voltamos terça às 07h30'
+        : 'Última fornada saiu · Amanhã às 07h30';
     }
   }
-  updateBatchStatus();
+  syncBakes();
 
-  // 2. Header subtle border on scroll
-  const header = document.getElementById('site-header');
-  const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
-  syncHeader();
-  window.addEventListener('scroll', syncHeader, { passive: true });
+  /* 3. Renderização editorial da montra (destaque + pares + ementa) */
+  const showcaseBody = document.getElementById('showcase-body');
+  const tabs = Array.from(document.querySelectorAll('.cat-tab'));
 
-  // 3. Menu mobile
-  const menuToggle = document.getElementById('menu-toggle');
-  const menuClose = document.getElementById('menu-close');
-  const mobileNav = document.getElementById('mobile-nav');
-  const navOverlay = document.getElementById('nav-overlay');
-
-  const openMenu = () => {
-    if (!mobileNav || !navOverlay) return;
-    mobileNav.hidden = false;
-    navOverlay.hidden = false;
-    menuToggle?.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('no-scroll');
-    window.setTimeout(() => menuClose?.focus(), 20);
+  const addBtnMarkup = (id) => {
+    const qty = bag[id] || 0;
+    return `<button type="button" class="add-item-btn${qty ? ' in-bag' : ''}" data-add-id="${id}">${qty ? `+ Encomendar (${qty})` : '+ Encomendar'}</button>`;
   };
 
-  const closeMenu = () => {
-    if (!mobileNav || mobileNav.hidden) return;
-    mobileNav.hidden = true;
-    navOverlay.hidden = true;
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('no-scroll');
-  };
+  function renderCategory(cat) {
+    if (!showcaseBody) return;
+    const items = MENU.filter((i) => i.cat === cat);
+    const lead = items.find((i) => i.featured);
+    const duo = items.filter((i) => i.img && !i.featured);
+    const ledger = items.filter((i) => !i.img);
 
-  menuToggle?.addEventListener('click', openMenu);
-  menuClose?.addEventListener('click', closeMenu);
-  navOverlay?.addEventListener('click', closeMenu);
-  mobileNav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
-  });
+    let html = '';
 
-  // 4. Montra de produtos com separadores (tabs)
-  const productGrid = document.getElementById('product-grid');
-  const panel = document.getElementById('panel-produtos');
-  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
-
-  function renderProducts(category) {
-    if (!productGrid) return;
-    const items = CATALOG.filter((item) => item.category === category);
-
-    productGrid.innerHTML = items.map((item) => {
-      const qty = cart[item.id] || 0;
-      const btnClass = qty > 0 ? 'add-btn has-qty' : 'add-btn';
-      const btnText = qty > 0 ? `+ Encomendar (${qty})` : '+ Encomendar';
-
-      return `
-        <article class="product-card">
-          <figure class="photo-slot photo-card">
-            <div class="photo-brief">
-              <span class="photo-code">${item.code} · 4:3</span>
-              <p class="photo-scene">${item.scene}</p>
-              <span class="photo-light">Luz natural · ${item.img}</span>
-            </div>
-            <img
-              src="${item.img}"
-              alt="${item.name}"
-              class="photo-real"
-              loading="lazy"
-              onerror="this.remove()"
-            />
+    if (lead) {
+      html += `
+        <article class="editorial-lead">
+          <figure>
+            <img src="${lead.img}" alt="${lead.alt}" loading="lazy" />
           </figure>
-          <div class="product-body">
-            <div class="product-title-row">
-              <h3 class="product-name">${item.name}</h3>
-              <span class="product-price">${formatEuro(item.price)}</span>
-            </div>
-            <p class="product-desc">${item.desc}</p>
-            <div class="product-foot">
-              <span class="product-tag">${item.tag}</span>
-              <button type="button" class="${btnClass}" data-add-id="${item.id}">
-                ${btnText}
-              </button>
+          <div>
+            <span class="ed-tag">${lead.meta}</span>
+            <h3>${lead.name}</h3>
+            <p>${lead.desc}</p>
+            <div class="ed-buy-row">
+              <span class="ed-price">${euro(lead.price)}</span>
+              ${addBtnMarkup(lead.id)}
             </div>
           </div>
-        </article>
-      `;
-    }).join('');
+        </article>`;
+    }
+
+    if (duo.length) {
+      html += `<div class="photo-duo">${duo.map((item) => `
+        <article class="duo-card">
+          <figure><img src="${item.img}" alt="${item.alt}" loading="lazy" /></figure>
+          <div class="duo-body">
+            <div class="duo-head">
+              <h3>${item.name}</h3>
+              <span class="duo-price">${euro(item.price)}</span>
+            </div>
+            <p class="duo-desc">${item.desc}</p>
+            <div class="duo-foot">
+              <span class="duo-meta">${item.meta}</span>
+              ${addBtnMarkup(item.id)}
+            </div>
+          </div>
+        </article>`).join('')}</div>`;
+    }
+
+    if (ledger.length) {
+      html += `
+        <div class="menu-ledger">
+          <p class="ledger-title">Também na bancada</p>
+          <ul class="ledger-list">
+            ${ledger.map((item) => `
+              <li class="ledger-row">
+                <div class="ledger-main">
+                  <div class="ledger-name-line">
+                    <span class="ledger-name">${item.name}</span>
+                    <span class="ledger-dots" aria-hidden="true"></span>
+                  </div>
+                  <span class="ledger-meta">${item.meta}</span>
+                </div>
+                <div class="ledger-side">
+                  <span class="ledger-price">${euro(item.price)}</span>
+                  ${addBtnMarkup(item.id)}
+                </div>
+              </li>`).join('')}
+          </ul>
+        </div>`;
+    }
+
+    showcaseBody.innerHTML = html;
   }
 
   function selectTab(btn) {
-    const category = btn.dataset.category;
-    activeCategory = category;
-    tabBtns.forEach((t) => {
-      const selected = t === btn;
-      t.classList.toggle('is-active', selected);
-      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+    tabs.forEach((t) => {
+      const on = t === btn;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    if (panel) panel.setAttribute('aria-labelledby', btn.id);
-    renderProducts(category);
+    showcaseBody?.setAttribute('aria-labelledby', btn.id);
+    renderCategory(btn.dataset.cat);
   }
 
-  tabBtns.forEach((btn, idx) => {
+  tabs.forEach((btn, idx) => {
     btn.addEventListener('click', () => selectTab(btn));
     btn.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
-      const nextIdx = e.key === 'ArrowRight'
-        ? (idx + 1) % tabBtns.length
-        : (idx - 1 + tabBtns.length) % tabBtns.length;
-      tabBtns[nextIdx].focus();
-      selectTab(tabBtns[nextIdx]);
+      const next = e.key === 'ArrowRight'
+        ? (idx + 1) % tabs.length
+        : (idx - 1 + tabs.length) % tabs.length;
+      tabs[next].focus();
+      selectTab(tabs[next]);
     });
   });
 
-  // 5. Gestão do saco / encomenda
-  const navCartCount = document.getElementById('nav-cart-count');
-  const mobCartCount = document.getElementById('mob-cart-count');
-  const drawerCartCount = document.getElementById('drawer-cart-count');
-  const cartEmpty = document.getElementById('cart-empty');
-  const cartList = document.getElementById('cart-list');
-  const cartTotals = document.getElementById('cart-totals');
-  const clearCartBtn = document.getElementById('clear-cart-btn');
-  const subtotalEl = document.getElementById('cart-subtotal');
-  const feeRow = document.getElementById('delivery-fee-row');
-  const feeEl = document.getElementById('cart-delivery-fee');
-  const totalEl = document.getElementById('cart-total');
-  const deliveryHint = document.getElementById('delivery-hint');
-  const toastEl = document.getElementById('cart-toast');
-  const toastText = document.getElementById('cart-toast-text');
+  /* 4. Gavetas laterais (Menu & Saco) */
+  const backdrop = document.getElementById('drawer-backdrop');
+  const navDrawer = document.getElementById('nav-drawer');
+  const bagDrawer = document.getElementById('bag-drawer');
+  const navBurger = document.getElementById('nav-burger');
+  const headerBagBtn = document.getElementById('header-bag-btn');
 
-  function showToast(itemName) {
-    if (!toastEl || !toastText) return;
-    toastText.textContent = `+1 ${itemName}`;
+  function closeDrawers() {
+    backdrop.hidden = true;
+    navDrawer.hidden = true;
+    bagDrawer.hidden = true;
+    navBurger?.setAttribute('aria-expanded', 'false');
+    headerBagBtn?.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('lock-scroll');
+  }
+
+  function openDrawer(drawer, trigger) {
+    closeDrawers();
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    trigger?.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('lock-scroll');
+    drawer.querySelector('.drawer-close')?.focus();
+  }
+
+  navBurger?.addEventListener('click', () => openDrawer(navDrawer, navBurger));
+  headerBagBtn?.addEventListener('click', () => openDrawer(bagDrawer, headerBagBtn));
+  document.getElementById('hero-order-btn')?.addEventListener('click', () => openDrawer(bagDrawer));
+  document.getElementById('guide-open-bag')?.addEventListener('click', () => openDrawer(bagDrawer));
+  document.getElementById('dock-bag-btn')?.addEventListener('click', () => openDrawer(bagDrawer));
+  document.getElementById('nav-to-bag')?.addEventListener('click', () => openDrawer(bagDrawer));
+  document.getElementById('toast-open-bag')?.addEventListener('click', () => {
+    document.getElementById('toast').hidden = true;
+    openDrawer(bagDrawer);
+  });
+
+  backdrop?.addEventListener('click', closeDrawers);
+  document.querySelectorAll('[data-close-drawer]').forEach((el) => el.addEventListener('click', closeDrawers));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawers();
+  });
+
+  /* 5. Estado do saco + toast */
+  const bagItemsEl = document.getElementById('bag-items');
+  const bagEmptyEl = document.getElementById('bag-empty');
+  const bagClearRow = document.getElementById('bag-clear-row');
+  const bagFeeRow = document.getElementById('bag-fee-row');
+  const bagFeeEl = document.getElementById('bag-fee');
+  const bagTotalEl = document.getElementById('bag-total');
+  const bagHintEl = document.getElementById('bag-free-hint');
+  const toastEl = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-msg');
+
+  function showToast(name) {
+    if (!toastEl || !toastMsg) return;
+    toastMsg.textContent = `+1 ${name}`;
     toastEl.hidden = false;
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2600);
+    toastTimer = window.setTimeout(() => { toastEl.hidden = true; }, 2500);
   }
 
-  function isDeliveryMode() {
-    const selected = document.querySelector('input[name="fulfillment"]:checked');
-    return selected?.value === 'entrega';
+  function addItem(id) {
+    const it = findItem(id);
+    if (!it) return;
+    bag[id] = (bag[id] || 0) + 1;
+    writeBag();
+    syncBagUI();
+    showToast(it.name);
   }
 
-  function addToCart(id, notify = true) {
-    const item = getItem(id);
-    if (!item) return;
-    cart[id] = (cart[id] || 0) + 1;
-    saveCart();
-    updateUI();
-    if (notify) showToast(item.name);
+  function updateQty(id, delta) {
+    const next = (bag[id] || 0) + delta;
+    if (next <= 0) delete bag[id];
+    else bag[id] = next;
+    writeBag();
+    syncBagUI();
   }
 
-  function changeQty(id, delta) {
-    const current = cart[id] || 0;
-    const next = current + delta;
-    if (next <= 0) {
-      delete cart[id];
-    } else {
-      cart[id] = next;
-    }
-    saveCart();
-    updateUI();
-  }
+  function syncBagUI() {
+    const count = bagCount();
+    const sub = bagSubtotal();
+    const deliv = isDelivery();
+    const fee = deliv && sub > 0 && sub < SHOP.freeMin ? SHOP.deliveryFee : 0;
+    const total = sub + fee;
 
-  function updateUI() {
-    const count = getCartCount();
-    const subtotal = getSubtotal();
-    const delivery = isDeliveryMode();
-    const fee = delivery && subtotal > 0 && subtotal < BAKERY.freeDeliveryMin ? BAKERY.deliveryFee : 0;
-    const total = subtotal + fee;
-
-    if (navCartCount) {
-      navCartCount.textContent = String(count);
-      navCartCount.hidden = count === 0;
-    }
-    if (mobCartCount) {
-      mobCartCount.textContent = String(count);
-      mobCartCount.hidden = count === 0;
-    }
-    if (drawerCartCount) {
-      drawerCartCount.textContent = String(count);
-    }
-
-    // Atualiza badges nos cartões visíveis da montra
-    document.querySelectorAll('[data-add-id]').forEach((btn) => {
-      const qty = cart[btn.dataset.addId] || 0;
-      btn.classList.toggle('has-qty', qty > 0);
-      btn.textContent = qty > 0 ? `+ Encomendar (${qty})` : '+ Encomendar';
+    ['header-bag-count', 'dock-bag-count'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = String(count); el.hidden = count === 0; }
+    });
+    ['guide-bag-count', 'nav-drawer-count'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(count);
     });
 
-    const hasItems = count > 0;
-    if (cartEmpty) cartEmpty.hidden = hasItems;
-    if (cartList) cartList.hidden = !hasItems;
-    if (cartTotals) cartTotals.hidden = !hasItems;
-    if (clearCartBtn) clearCartBtn.hidden = !hasItems;
+    document.querySelectorAll('.add-item-btn[data-add-id]').forEach((btn) => {
+      const q = bag[btn.dataset.addId] || 0;
+      btn.classList.toggle('in-bag', q > 0);
+      btn.textContent = q ? `+ Encomendar (${q})` : '+ Encomendar';
+    });
 
-    if (cartList && hasItems) {
-      cartList.innerHTML = Object.entries(cart).map(([id, qty]) => {
-        const item = getItem(id);
-        if (!item) return '';
+    const has = count > 0;
+    bagEmptyEl.hidden = has;
+    bagItemsEl.hidden = !has;
+    bagClearRow.hidden = !has;
+
+    if (has) {
+      bagItemsEl.innerHTML = Object.entries(bag).map(([id, qty]) => {
+        const it = findItem(id);
+        if (!it) return '';
         return `
-          <li class="cart-item">
-            <div class="cart-item-info">
-              <strong>${item.name}</strong>
-              <span>${formatEuro(item.price)} / un.</span>
+          <li class="bag-row">
+            <div>
+              <strong>${it.name}</strong>
+              <small>${euro(it.price)} / un.</small>
             </div>
-            <div class="cart-item-actions">
-              <div class="qty-stepper" aria-label="Quantidade de ${item.name}">
-                <button type="button" class="qty-btn" data-qty-id="${id}" data-delta="-1" aria-label="Retirar uma unidade">−</button>
-                <span class="qty-val">${qty}</span>
-                <button type="button" class="qty-btn" data-qty-id="${id}" data-delta="1" aria-label="Adicionar uma unidade">+</button>
+            <div class="bag-ctrl">
+              <div class="qty-box">
+                <button type="button" data-q-id="${id}" data-d="-1" aria-label="Menos uma unidade">−</button>
+                <span>${qty}</span>
+                <button type="button" data-q-id="${id}" data-d="1" aria-label="Mais uma unidade">+</button>
               </div>
-              <span class="cart-line-price">${formatEuro(item.price * qty)}</span>
+              <span class="bag-line-total">${euro(it.price * qty)}</span>
             </div>
-          </li>
-        `;
+          </li>`;
       }).join('');
     }
 
-    if (subtotalEl) subtotalEl.textContent = formatEuro(subtotal);
-    if (feeRow) feeRow.hidden = !delivery || !hasItems;
-    if (feeEl) feeEl.textContent = fee === 0 ? 'Grátis' : formatEuro(fee);
-    if (totalEl) totalEl.textContent = formatEuro(total);
+    bagFeeRow.hidden = !deliv || !has;
+    bagFeeEl.textContent = fee === 0 ? 'Grátis' : euro(fee);
+    bagTotalEl.textContent = euro(total);
 
-    if (deliveryHint) {
-      if (delivery && hasItems && subtotal < BAKERY.freeDeliveryMin) {
-        const remaining = BAKERY.freeDeliveryMin - subtotal;
-        deliveryHint.textContent = `Faltam ${formatEuro(remaining)} para entrega grátis na zona.`;
-        deliveryHint.hidden = false;
-      } else {
-        deliveryHint.hidden = true;
-      }
+    if (deliv && has && sub < SHOP.freeMin) {
+      bagHintEl.textContent = `Faltam ${euro(SHOP.freeMin - sub)} para entrega grátis.`;
+      bagHintEl.hidden = false;
+    } else {
+      bagHintEl.hidden = true;
     }
   }
 
-  // Event delegation nos produtos e carrinho
-  productGrid?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-add-id]');
-    if (!btn) return;
-    addToCart(btn.dataset.addId, true);
+  document.body.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-add-id]');
+    if (addBtn) { addItem(addBtn.dataset.addId); return; }
+
+    const qBtn = e.target.closest('[data-q-id]');
+    if (qBtn) updateQty(qBtn.dataset.qId, Number(qBtn.dataset.d));
   });
 
-  cartList?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-qty-id]');
-    if (!btn) return;
-    changeQty(btn.dataset.qtyId, Number(btn.dataset.delta));
+  document.getElementById('bag-clear-btn')?.addEventListener('click', () => {
+    bag = {};
+    writeBag();
+    syncBagUI();
   });
 
-  document.querySelectorAll('[data-quick-add]').forEach((chip) => {
-    chip.addEventListener('click', () => addToCart(chip.dataset.quickAdd, true));
-  });
+  const addrWrap = document.getElementById('b-addr-wrap');
+  const addrInput = document.getElementById('b-addr');
+  const slotLabel = document.getElementById('b-slot-label');
 
-  clearCartBtn?.addEventListener('click', () => {
-    cart = {};
-    saveCart();
-    updateUI();
-  });
-
-  // Alternar Levantamento / Entrega
-  const addressField = document.getElementById('address-field');
-  const addressInput = document.getElementById('ord-address');
-  const slotLabel = document.getElementById('slot-label');
-
-  document.querySelectorAll('input[name="fulfillment"]').forEach((radio) => {
-    radio.addEventListener('change', () => {
-      const delivery = isDeliveryMode();
-      if (addressField) addressField.hidden = !delivery;
-      if (addressInput) addressInput.required = delivery;
-      if (slotLabel) {
-        slotLabel.textContent = delivery ? 'Janela de entrega' : 'Hora de levantamento';
-      }
-      updateUI();
+  document.querySelectorAll('input[name="mode"]').forEach((r) => {
+    r.addEventListener('change', () => {
+      const d = isDelivery();
+      addrWrap.hidden = !d;
+      addrInput.required = d;
+      slotLabel.textContent = d ? 'Janela de entrega' : 'Hora de levantamento';
+      syncBagUI();
     });
   });
 
-  // 6. Validação e geração da encomenda para WhatsApp
-  const orderForm = document.getElementById('order-form');
-  const orderError = document.getElementById('order-error');
-  const orderConfirmation = document.getElementById('order-confirmation');
-  const orderRefEl = document.getElementById('order-ref');
-  const summaryBox = document.getElementById('order-summary-text');
-  const waLink = document.getElementById('wa-order-link');
-  const copyBtn = document.getElementById('copy-order-btn');
-  const editBtn = document.getElementById('edit-order-btn');
+  /* 6. Fecho de pedido para WhatsApp */
+  const bagForm = document.getElementById('bag-form');
+  const bagError = document.getElementById('bag-error');
+  const bagDone = document.getElementById('bag-done');
+  const bagFooter = document.getElementById('bag-footer');
+  const bagSummary = document.getElementById('bag-summary');
+  const bagWaLink = document.getElementById('bag-wa-link');
+  const bagCopyBtn = document.getElementById('bag-copy-btn');
 
-  orderForm?.addEventListener('submit', (e) => {
+  bagForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!orderError) return;
-    orderError.textContent = '';
+    bagError.textContent = '';
 
-    if (getCartCount() === 0) {
-      orderError.textContent = 'Adiciona pelo menos um pão ou bolo ao saco antes de enviar.';
+    if (bagCount() === 0) {
+      bagError.textContent = 'Adiciona pelo menos um pão ou bolo ao saco.';
       return;
     }
 
-    const name = document.getElementById('ord-name').value.trim();
-    const phone = document.getElementById('ord-phone').value.trim();
-    const digits = phone.replace(/\D/g, '');
-    const day = document.getElementById('ord-day').value;
-    const slot = document.getElementById('ord-slot').value;
-    const notes = document.getElementById('ord-notes').value.trim();
-    const delivery = isDeliveryMode();
-    const address = addressInput ? addressInput.value.trim() : '';
+    const name = document.getElementById('b-name').value.trim();
+    const phone = document.getElementById('b-phone').value.trim();
+    const deliv = isDelivery();
+    const addr = addrInput.value.trim();
 
     if (name.length < 2) {
-      orderError.textContent = 'Indica o teu nome para identificarmos o saco no balcão.';
-      document.getElementById('ord-name').focus();
+      bagError.textContent = 'Escreve o teu nome para identificarmos o saco.';
+      document.getElementById('b-name').focus();
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 9) {
+      bagError.textContent = 'Indica um número de telemóvel válido.';
+      document.getElementById('b-phone').focus();
+      return;
+    }
+    if (deliv && addr.length < 6) {
+      bagError.textContent = 'Indica a morada para a entrega.';
+      addrInput.focus();
       return;
     }
 
-    if (digits.length < 9) {
-      orderError.textContent = 'Indica um número de telemóvel válido (mínimo 9 dígitos).';
-      document.getElementById('ord-phone').focus();
-      return;
-    }
+    const sub = bagSubtotal();
+    const fee = deliv && sub < SHOP.freeMin ? SHOP.deliveryFee : 0;
+    const day = document.getElementById('b-day').value;
+    const slot = document.getElementById('b-slot').value;
+    const notes = document.getElementById('b-notes').value.trim();
 
-    if (delivery && address.length < 6) {
-      orderError.textContent = 'Indica a morada completa para fazermos a entrega.';
-      addressInput?.focus();
-      return;
-    }
-
-    const subtotal = getSubtotal();
-    const fee = delivery && subtotal < BAKERY.freeDeliveryMin ? BAKERY.deliveryFee : 0;
-    const total = subtotal + fee;
-    const ref = `ENC-${String(Math.floor(100 + Math.random() * 900))}`;
-
-    const itemLines = Object.entries(cart).map(([id, qty]) => {
-      const item = getItem(id);
-      return item ? `- ${qty}x ${item.name} (${formatEuro(item.price * qty)})` : '';
+    const rows = Object.entries(bag).map(([id, q]) => {
+      const it = findItem(id);
+      return it ? `• ${q}x ${it.name} (${euro(it.price * q)})` : '';
     }).filter(Boolean);
 
     const lines = [
-      `ENCOMENDA ${ref} — ${BAKERY.name}`,
-      `Modo: ${delivery ? 'Entrega na zona' : 'Levantamento no balcão'}`,
+      `Olá ${SHOP.name}! Quero reservar:`,
+      ...rows,
+      '',
+      `Modo: ${deliv ? 'Entrega local' : 'Levantamento no balcão'}`,
       `Quando: ${day} · ${slot}`,
-      `Nome: ${name}`,
-      `Telemóvel: ${phone}`
+      `Nome: ${name} (${phone})`
     ];
+    if (deliv) lines.push(`Morada: ${addr}`);
+    if (deliv) lines.push(`Entrega: ${fee === 0 ? 'Grátis' : euro(fee)}`);
+    lines.push(`Total estimado: ${euro(sub + fee)}`);
+    if (notes) lines.push(`Nota: ${notes}`);
 
-    if (delivery) lines.push(`Morada: ${address}`);
-    lines.push('', 'Itens:');
-    lines.push(...itemLines);
-    if (delivery) lines.push(`Entrega: ${fee === 0 ? 'Grátis' : formatEuro(fee)}`);
-    lines.push(`Total estimado: ${formatEuro(total)}`);
-    if (notes) lines.push(`Notas: ${notes}`);
+    lastText = lines.join('\n');
+    bagSummary.textContent = lastText;
+    bagWaLink.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(lastText)}`;
 
-    lastOrderSummary = lines.join('\n');
-
-    if (orderRefEl) orderRefEl.textContent = ref;
-    if (summaryBox) summaryBox.textContent = lastOrderSummary;
-    if (waLink) {
-      waLink.href = `https://wa.me/${BAKERY.whatsapp}?text=${encodeURIComponent(lastOrderSummary)}`;
-    }
-
-    orderForm.hidden = true;
-    orderConfirmation.hidden = false;
+    bagForm.hidden = true;
+    bagFooter.hidden = true;
+    bagDone.hidden = false;
   });
 
-  copyBtn?.addEventListener('click', async () => {
-    if (!lastOrderSummary) return;
-    const original = copyBtn.textContent;
+  bagCopyBtn?.addEventListener('click', async () => {
+    const label = bagCopyBtn.textContent;
     try {
-      await navigator.clipboard.writeText(lastOrderSummary);
-      copyBtn.textContent = 'Resumo copiado ✓';
+      await navigator.clipboard.writeText(lastText);
+      bagCopyBtn.textContent = 'Copiado ✓';
     } catch {
-      copyBtn.textContent = 'Seleciona e copia manualmente';
+      bagCopyBtn.textContent = 'Seleciona e copia';
     }
-    window.setTimeout(() => {
-      copyBtn.textContent = original;
-    }, 1800);
+    window.setTimeout(() => { bagCopyBtn.textContent = label; }, 1700);
   });
 
-  editBtn?.addEventListener('click', () => {
-    orderForm.hidden = false;
-    orderConfirmation.hidden = true;
+  document.getElementById('bag-back-btn')?.addEventListener('click', () => {
+    bagDone.hidden = true;
+    bagForm.hidden = false;
+    bagFooter.hidden = false;
   });
 
-  // Render inicial
-  renderProducts(activeCategory);
-  updateUI();
+  renderCategory('pao');
+  syncBagUI();
 });
