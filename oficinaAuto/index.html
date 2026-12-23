@@ -1,328 +1,653 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auto Nogueira — Oficina Automóvel</title>
-  <meta name="description" content="Oficina automóvel multimarca em Santarém. Revisões, pneus, travões, diagnóstico e pré-IPO por marcação. Conceito demonstrativo — Portefólio Factor 5.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js" defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Oficina Calibre — Mecânica geral, diagnóstico e revisões multimarca | Cartaxo</title>
+  <meta name="description" content="Oficina automóvel multimarca no Cartaxo. Diagnóstico eletrónico, revisões, travões, suspensão, embraiagem, distribuição e pré-IPO com orçamento aprovado antes de mexer no carro." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=1" />
+  <script src="script.js?v=1" defer></script>
 </head>
 <body>
-  <!-- Bloco 1: Cabeçalho e abertura -->
-  <header class="site-header" id="topo">
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <a href="#topo" class="brand">
-          <span class="brand-name">Auto Nogueira</span>
-          <span class="brand-sub">Oficina Automóvel</span>
-        </a>
+  <a href="#conteudo" class="skip-link">Saltar para o conteúdo principal</a>
 
-        <nav class="topnav" aria-label="Navegação principal">
-          <a href="#servicos">Serviços</a>
-          <a href="#marcacao">Marcação <span class="nav-count mono" id="selected-badge">0</span></a>
-          <a href="#funcionamento">Funcionamento</a>
-          <a href="#contactos">Contactos</a>
-        </nav>
+  <!-- 1. Barra superior utilitária (muito fina) -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="utility-addr">Zona Ind. do Cartaxo · Lote 14</span>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span class="utility-hours">Seg–Sex: 08h30–18h30 · Sáb: 09h00–13h00</span>
+      </div>
 
-        <a href="#marcacao" class="btn btn-primary btn-sm">Pedir marcação</a>
+      <div class="utility-right">
+        <span class="live-status" id="live-status" role="status" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="live-status-text">A verificar horário</span>
+        </span>
+        <a href="tel:+351243000000" class="utility-phone">+351 243 000 000</a>
       </div>
     </div>
+  </div>
 
-    <div class="container hero">
-      <div class="hero-content">
-        <div class="status-line">
-          <span class="status-square" id="status-indicator" aria-hidden="true"></span>
-          <span class="mono" id="status-text">A verificar horário...</span>
-        </div>
+  <!-- 2. Navbar fixa e limpa -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Oficina Calibre — Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+            <rect x="3" y="3" width="18" height="18" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="12" y1="3" x2="12" y2="9" />
+            <line x1="12" y1="15" x2="12" y2="21" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">OFICINA CALIBRE</span>
+          <span class="brand-sub">MECÂNICA &amp; DIAGNÓSTICO</span>
+        </span>
+      </a>
 
-        <h1>Manutenção e reparação automóvel por marcação.</h1>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Como Trabalhamos</a>
+        <a href="#oficina">A Oficina</a>
+        <a href="#orcamento">Contactos</a>
+      </nav>
 
-        <p class="hero-lead">
-          Consulte a tabela indicativa de serviços, selecione as intervenções pretendidas e envie os dados da viatura por WhatsApp para confirmação de horário e validação de peças pela matrícula.
-        </p>
-
-        <p class="notice-strip">
-          Atendimento sujeito a marcação prévia. A oficina <strong>não dispõe de serviço de reboque</strong>.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#servicos" class="btn btn-primary">Selecionar serviços</a>
-          <a id="header-wa" href="#contactos" class="btn btn-outline">WhatsApp direto</a>
-        </div>
-
-        <dl class="hero-facts">
-          <div>
-            <dt>Horário</dt>
-            <dd class="mono">Seg–Sex: 08h30–12h30 · 14h00–18h30<br>Sáb: 08h30–12h30 · Dom: Encerrado</dd>
-          </div>
-          <div>
-            <dt>Morada</dt>
-            <dd id="header-address">Rua da Ferraria, n.º 24, Pavilhão B<br>2005-000 Santarém, Portugal</dd>
-          </div>
-          <div>
-            <dt>Telefone direto</dt>
-            <dd><a id="header-phone" class="mono text-link" href="tel:+351243000000">+351 243 000 000</a></dd>
-          </div>
-        </dl>
+      <div class="header-actions">
+        <a href="#orcamento" class="btn btn-primary btn-sm header-cta">Pedir Orçamento</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Abrir menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-
-      <figure class="photo-slot slot-oficina">
-        <img id="oficina-img" src="oficina.jpg" alt="Interior da Auto Nogueira com elevadores e zona de receção de viaturas">
-        <figcaption class="photo-placeholder" id="oficina-fallback" hidden>
-          <span class="mono placeholder-file">oficina.jpg</span>
-          <span class="placeholder-desc">Proporção 4:3 — Enquadramento sugerido: frente da oficina com portões abertos ou baia de trabalho limpa com elevador.</span>
-        </figcaption>
-      </figure>
     </div>
   </header>
 
-  <main>
-    <!-- Bloco 2: Tabela de serviços selecionáveis -->
-    <section id="servicos" class="section" aria-labelledby="servicos-title">
+  <!-- Navegação lateral mobile -->
+  <div class="nav-overlay" id="nav-overlay" hidden></div>
+  <aside class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
+    <div class="mobile-nav-head">
+      <span class="mono-label">MENU // CALIBRE</span>
+      <button type="button" class="icon-btn" id="menu-close" aria-label="Fechar menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#servicos">01 · Serviços</a>
+      <a href="#processo">02 · Como Trabalhamos</a>
+      <a href="#oficina">03 · A Oficina</a>
+      <a href="#transparencia">04 · Avaliações</a>
+      <a href="#orcamento">05 · Contactos / Orçamento</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <p class="mono-meta">Seg–Sex: 08h30–18h30<br>Sáb: 09h00–13h00<br>Zona Ind. do Cartaxo · Lote 14</p>
+      <a href="tel:+351243000000" class="btn btn-secondary btn-full">Ligar 243 000 000</a>
+      <a href="#orcamento" class="btn btn-primary btn-full">Pedir Orçamento</a>
+    </div>
+  </aside>
+
+  <main id="conteudo">
+    <!-- 3. Hero Section direta ao ponto (assimétrica) -->
+    <section class="hero" id="topo">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="spec-tag">
+            <span>FICHA // MULTIMARCA</span>
+            <span class="spec-sep">/</span>
+            <span>CARTAXO</span>
+          </div>
+
+          <h1 class="hero-title">Diagnóstico certo à primeira. Sem surpresas na fatura.</h1>
+
+          <p class="hero-subtitle">
+            Mecânica geral, diagnóstico eletrónico avançado e revisões dentro do plano do fabricante para ligeiros e comerciais. Identificamos a causa real antes de recomendar qualquer peça.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#orcamento" class="btn btn-primary btn-lg">Marcar Diagnóstico / Revisão</a>
+            <a href="tel:+351243000000" class="btn btn-secondary btn-lg">Ligar agora</a>
+          </div>
+
+          <ul class="trust-row" aria-label="Garantias de serviço">
+            <li>Orçamento aprovado antes de mexer no carro</li>
+            <li>Garantia de 2 anos em peças e mão de obra</li>
+            <li>Multimarca</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <!-- Cena real sugerida: elevador hidráulico numa oficina limpa com luz natural e chão técnico arrumado -->
+          <figure class="photo-frame hero-photo">
+            <img
+              src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=85"
+              alt="Interior limpo de oficina automóvel com elevador hidráulico, bancada organizada e iluminação natural"
+              class="tech-img"
+              data-scene-code="FOTO-01"
+              data-scene-label="Elevador hidráulico em oficina limpa com luz natural"
+            />
+            <figcaption class="photo-meta">
+              <span class="mono-xs">ESTAÇÃO 01 · NAVE PRINCIPAL</span>
+              <span class="mono-xs">3 ELEVADORES · 2 BAÍAS DIAGNÓSTICO</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Secção 'O que resolvemos' (Serviços — tabela moderna 2 colunas) -->
+    <section class="section" id="servicos">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-code mono">01 / Folha de serviços</p>
-            <h2 id="servicos-title">Serviços e valores indicativos</h2>
+            <p class="section-kicker">01 // SERVIÇOS TÉCNICOS</p>
+            <h2 class="section-title">O que resolvemos</h2>
           </div>
           <p class="section-note">
-            Selecione um ou mais serviços diretamente na tabela para preencher o pedido de marcação ou orçamento abaixo. Valores indicativos com IVA incluído; o custo final de peças depende da matrícula.
+            Todas as intervenções seguem os binários de aperto e especificações de óleo do fabricante. Clica em <strong>Pedir valor</strong> para preencher o pedido diretamente com o serviço.
           </p>
         </div>
 
-        <div class="category-tabs" role="tablist" aria-label="Filtrar serviços por categoria" id="category-tabs"></div>
+        <div class="services-grid">
+          <article class="service-row">
+            <div class="service-top">
+              <span class="service-code">SRV-01</span>
+              <span class="service-meta">Plano de fábrica · Desde 89 €</span>
+            </div>
+            <h3>Revisão e Manutenção</h3>
+            <p>Óleo na norma exata do motor, filtros, velas e verificação de 32 pontos sem perda de garantia de origem.</p>
+            <button
+              type="button"
+              class="service-link"
+              data-service-code="SRV-01"
+              data-service-name="Revisão e Manutenção"
+            >
+              Pedir valor <span aria-hidden="true">→</span>
+            </button>
+          </article>
 
-        <div class="table-wrap">
-          <table class="services-table" aria-describedby="table-help">
-            <caption id="table-help" class="sr-only">Tabela de serviços da Auto Nogueira com caixas de seleção, código, descrição, tempo médio e preço indicativo.</caption>
-            <thead>
-              <tr>
-                <th scope="col" class="col-check">Sel.</th>
-                <th scope="col" class="col-code">Cód.</th>
-                <th scope="col" class="col-service">Serviço e descrição</th>
-                <th scope="col" class="col-time">Tempo médio</th>
-                <th scope="col" class="col-price">Preço indicativo</th>
-              </tr>
-            </thead>
-            <tbody id="services-tbody"></tbody>
-          </table>
-        </div>
+          <article class="service-row">
+            <div class="service-top">
+              <span class="service-code">SRV-02</span>
+              <span class="service-meta">OBD + Osciloscópio · ~1h</span>
+            </div>
+            <h3>Diagnóstico Eletrónico</h3>
+            <p>Leitura de falhas, testes a sensores, injeção, EGR e filtro de partículas para isolar a avaria real.</p>
+            <button
+              type="button"
+              class="service-link"
+              data-service-code="SRV-02"
+              data-service-name="Diagnóstico Eletrónico"
+            >
+              Pedir valor <span aria-hidden="true">→</span>
+            </button>
+          </article>
 
-        <div class="table-footer">
-          <p class="mono" id="table-selection-summary">0 serviços selecionados</p>
-          <a href="#marcacao" class="btn btn-primary btn-sm">Continuar para o pedido</a>
+          <article class="service-row">
+            <div class="service-top">
+              <span class="service-code">SRV-03</span>
+              <span class="service-meta">Segurança ativa · ~2h</span>
+            </div>
+            <h3>Travões e Suspensão</h3>
+            <p>Discos, pastilhas, líquido de travões, amortecedores, braços, casquilhos e eliminação de folgas e ruídos.</p>
+            <button
+              type="button"
+              class="service-link"
+              data-service-code="SRV-03"
+              data-service-name="Travões e Suspensão"
+            >
+              Pedir valor <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <span class="service-code">SRV-04</span>
+              <span class="service-meta">Intervenção programada</span>
+            </div>
+            <h3>Embraiagem e Distribuição</h3>
+            <p>Kits de distribuição com bomba de água, correias de acessórios, embraiagens e volantes bimassa.</p>
+            <button
+              type="button"
+              class="service-link"
+              data-service-code="SRV-04"
+              data-service-name="Embraiagem e Distribuição"
+            >
+              Pedir valor <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <span class="service-code">SRV-05</span>
+              <span class="service-meta">R134a / R1234yf · ~1h</span>
+            </div>
+            <h3>Ar Condicionado</h3>
+            <p>Carregamento de gás, deteção de fugas com contraste UV, troca de filtro de habitáculo e desinfeção.</p>
+            <button
+              type="button"
+              class="service-link"
+              data-service-code="SRV-05"
+              data-service-name="Ar Condicionado"
+            >
+              Pedir valor <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <span class="service-code">SRV-06</span>
+              <span class="service-meta">Checklist pré-IPO · ~45 min</span>
+            </div>
+            <h3>Pré-Inspeção (IPO)</h3>
+            <p>Verificação de luzes, travagem, folgas, pneus e emissões de escape antes de levares o carro ao centro.</p>
+            <button
+              type="button"
+              class="service-link"
+              data-service-code="SRV-06"
+              data-service-name="Pré-Inspeção (IPO)"
+            >
+              Pedir valor <span aria-hidden="true">→</span>
+            </button>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Bloco 3: Formulário de pedido de marcação / orçamento -->
-    <section id="marcacao" class="section section-alt" aria-labelledby="marcacao-title">
-      <div class="container booking-layout">
-        <div class="section-head section-head-compact">
-          <p class="section-code mono">02 / Pedido de marcação ou orçamento</p>
-          <h2 id="marcacao-title">Dados da viatura e entrega</h2>
+    <!-- 5. Secção 'Como funciona' (Fator Confiança — 4 passos numerados) -->
+    <section class="section section-alt" id="processo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 // PROCESSO DE TRABALHO</p>
+            <h2 class="section-title">Como funciona</h2>
+          </div>
           <p class="section-note">
-            Preencha os campos obrigatórios (*). Ao submeter, o WhatsApp abre com o resumo estruturado pronto a enviar para confirmação de horário.
+            Quatro etapas sem telefonemas vagos nem valores inventados ao balcão no momento do levantamento.
           </p>
         </div>
 
-        <div class="booking-summary-box" aria-live="polite">
-          <div class="summary-head">
-            <h3>Serviços selecionados</h3>
-            <button type="button" class="btn-link" id="clear-services-btn" hidden>Limpar seleção</button>
-          </div>
-          <ul id="selected-services-list" class="selected-list"></ul>
-          <div class="summary-meta">
-            <span class="mono" id="selected-estimate">Nenhum serviço selecionado.</span>
-            <a href="#servicos" class="text-link">Alterar na tabela</a>
-          </div>
-          <p class="field-error" id="err-services" hidden></p>
-        </div>
-
-        <form id="booking-form" class="booking-form" novalidate>
-          <fieldset class="form-group">
-            <legend>Identificação da viatura</legend>
-
-            <div class="field-grid field-grid-vehicle">
-              <div class="field">
-                <label for="plate">Matrícula *</label>
-                <input type="text" id="plate" name="plate" class="mono input-plate" maxlength="8" autocomplete="off" placeholder="AA-00-AA" required>
-                <p class="field-hint">Ex.: AA-00-AA, 00-AA-00 ou 00-00-AA.</p>
-                <p class="field-error" id="err-plate" hidden></p>
-              </div>
-
-              <div class="field field-span-2">
-                <label for="vehicle-make">Marca e modelo *</label>
-                <input type="text" id="vehicle-make" name="vehicleMake" placeholder="Ex.: Renault Mégane IV 1.5 dCi" required>
-                <p class="field-error" id="err-make" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="vehicle-year">Ano *</label>
-                <input type="number" id="vehicle-year" name="vehicleYear" class="mono" inputmode="numeric" min="1950" max="2027" placeholder="Ex.: 2019" required>
-                <p class="field-error" id="err-year" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="vehicle-fuel">Combustível *</label>
-                <select id="vehicle-fuel" name="vehicleFuel" required>
-                  <option value="">Selecionar...</option>
-                  <option value="Gasóleo">Gasóleo</option>
-                  <option value="Gasolina">Gasolina</option>
-                  <option value="Híbrido">Híbrido</option>
-                  <option value="Elétrico">Elétrico</option>
-                </select>
-                <p class="field-error" id="err-fuel" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="vehicle-mileage">Quilometragem aproximada (opcional)</label>
-                <input type="number" id="vehicle-mileage" name="vehicleMileage" class="mono" inputmode="numeric" min="0" step="100" placeholder="Ex.: 145000">
-              </div>
+        <ol class="steps-grid">
+          <li class="step-item">
+            <div class="step-header">
+              <span class="step-num">01</span>
+              <span class="step-rule" aria-hidden="true"></span>
             </div>
-          </fieldset>
+            <h3>Conta-nos o problema / marcação</h3>
+            <p>Envias a matrícula e o sintoma pelo formulário, WhatsApp ou telefone. Confirmamos hora de entrada e tempo estimado.</p>
+          </li>
 
-          <fieldset class="form-group">
-            <legend>Data e janela de entrega</legend>
-
-            <div class="field-grid field-grid-schedule">
-              <div class="field">
-                <label for="booking-date">Data preferida *</label>
-                <input type="date" id="booking-date" name="bookingDate" class="mono" required>
-                <p class="field-hint" id="date-hint">Sábados apenas de manhã. Encerrado ao domingo.</p>
-                <div class="error-inline" id="err-date-wrap" hidden>
-                  <p class="field-error" id="err-date"></p>
-                  <button type="button" class="btn-link" id="next-open-day-btn">Usar próximo dia disponível</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <span class="label-text" id="window-label">Janela de entrega da viatura *</span>
-                <div class="window-grid" id="window-grid" role="radiogroup" aria-labelledby="window-label"></div>
-                <p class="field-hint" id="window-hint">Janela sujeita a confirmação de disponibilidade da oficina.</p>
-                <p class="field-error" id="err-window" hidden></p>
-              </div>
+          <li class="step-item">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <span class="step-rule" aria-hidden="true"></span>
             </div>
+            <h3>Diagnóstico e orçamento fechado</h3>
+            <p>Verificamos o carro e enviamos orçamento discriminado (peças + mão de obra) por telefone ou WhatsApp antes de avançar.</p>
+          </li>
 
-            <div class="field">
-              <label for="booking-notes">Observações (opcional)</label>
-              <textarea id="booking-notes" name="bookingNotes" rows="3" placeholder="Ex.: medida dos pneus 205/55 R16, luz avisadora no painel, ruído específico ao travar ou código de falha já conhecido"></textarea>
+          <li class="step-item">
+            <div class="step-header">
+              <span class="step-num">03</span>
+              <span class="step-rule" aria-hidden="true"></span>
             </div>
+            <h3>Reparação com peças de qualidade</h3>
+            <p>Trabalhamos com peças de origem (OEM) ou equivalentes certificados (Bosch, Sachs, Valeo, ATE, SKF) e registamos cada aperto.</p>
+          </li>
 
-            <label class="checkbox-row" for="reminder-toggle">
-              <input type="checkbox" id="reminder-toggle" name="whatsappReminder" checked>
-              <span>Receber confirmação e lembrete por WhatsApp na véspera</span>
-            </label>
-          </fieldset>
-
-          <fieldset class="form-group">
-            <legend>Contacto do cliente</legend>
-
-            <div class="field-grid field-grid-contact">
-              <div class="field">
-                <label for="customer-name">Nome *</label>
-                <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ex.: Manuel Carvalho" required>
-                <p class="field-error" id="err-name" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="customer-phone">Telemóvel *</label>
-                <input type="tel" id="customer-phone" name="customerPhone" class="mono" inputmode="tel" autocomplete="tel" placeholder="Ex.: 912 345 678" required>
-                <p class="field-error" id="err-phone" hidden></p>
-              </div>
+          <li class="step-item">
+            <div class="step-header">
+              <span class="step-num">04</span>
+              <span class="step-rule" aria-hidden="true"></span>
             </div>
-          </fieldset>
-
-          <div class="form-alert" id="form-alert" role="alert" hidden></div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="submit-booking-btn">Abrir WhatsApp com pedido</button>
-            <button type="button" class="btn-link" id="preview-toggle" aria-expanded="false" aria-controls="preview-panel">Pré-visualizar resumo</button>
-          </div>
-
-          <div class="preview-panel" id="preview-panel" hidden>
-            <pre id="preview-text" class="mono"></pre>
-            <button type="button" class="btn btn-outline btn-sm" id="copy-preview-btn">Copiar texto</button>
-          </div>
-
-          <div class="fallback-box" id="fallback-box" role="status" hidden>
-            <p>Resumo preparado. Caso o WhatsApp não abra automaticamente, utilize a ligação direta:</p>
-            <a id="fallback-wa-link" class="text-link mono" href="#contactos">Abrir WhatsApp agora</a>
-          </div>
-        </form>
+            <h3>Entrega e explicação do que foi feito</h3>
+            <p>Mostramos as peças substituídas sempre que quiseres, entregamos a fatura detalhada e ficam anotadas as próximas manutenções.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Bloco 4: Funcionamento prático -->
-    <section id="funcionamento" class="section" aria-labelledby="funcionamento-title">
-      <div class="container rules-layout">
-        <div>
-          <p class="section-code mono">03 / Condições práticas</p>
-          <h2 id="funcionamento-title">Funcionamento na oficina</h2>
+    <!-- Secção 'A Oficina' (bancada arrumada + scanner de diagnóstico + ficha técnica) -->
+    <section class="section" id="oficina">
+      <div class="container workshop-grid">
+        <div class="workshop-copy">
+          <p class="section-kicker">03 // INSTALAÇÕES &amp; MÉTODO</p>
+          <h2 class="section-title">Organização de bancada nota-se no carro.</h2>
+          <p>
+            Cada baía tem ferramentas aferidas, carro de apoio próprio e folhas de ordem de serviço individuais. Não deixamos parafusos fora do sítio, capas de banco por pôr nem óleos sem etiqueta de referência.
+          </p>
+          <p>
+            Quando um carro entra por barulho ou falha intermitente, testamos em estrada com registo de dados em tempo real em vez de começar a trocar peças por tentativa e erro.
+          </p>
 
-          <ol class="rules-list">
-            <li>
-              <strong class="mono">01</strong>
-              <p><strong>Validação de peças pela matrícula:</strong> o preço exato de peças (filtros, travões, distribuição ou bateria) é confirmado pela matrícula ou número de quadro antes da execução.</p>
-            </li>
-            <li>
-              <strong class="mono">02</strong>
-              <p><strong>Sem trabalhos extra sem aprovação:</strong> caso seja detetada uma anomalia adicional durante a inspeção, ligamos com o valor revisto e só avançamos após confirmação.</p>
-            </li>
-            <li>
-              <strong class="mono">03</strong>
-              <p><strong>Meios de pagamento:</strong> Multibanco, MB WAY e Dinheiro, liquidados no levantamento da viatura.</p>
-            </li>
-          </ol>
+          <dl class="spec-table">
+            <div>
+              <dt>03</dt>
+              <dd>Elevadores hidráulicos com inspeção anual</dd>
+            </div>
+            <div>
+              <dt>2 ANOS</dt>
+              <dd>Garantia legal em peças e mão de obra</dd>
+            </div>
+            <div>
+              <dt>REGISTO</dt>
+              <dd>Histórico digital associado à matrícula</dd>
+            </div>
+            <div>
+              <dt>OEM / EQ</dt>
+              <dd>Peças certificadas com referência na fatura</dd>
+            </div>
+          </dl>
+        </div>
 
-          <div class="quick-status-action">
-            <a id="reschedule-wa-link" href="#contactos" class="btn btn-outline">Alterar marcação / Saber estado da viatura</a>
+        <div class="workshop-photos">
+          <!-- Cena real sugerida: close-up de um técnico a fazer diagnóstico com máquina/tablet OBD -->
+          <figure class="photo-frame workshop-photo-main">
+            <img
+              src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=85"
+              alt="Técnico de oficina a inspecionar e diagnosticar componentes do motor com equipamento técnico"
+              class="tech-img"
+              loading="lazy"
+              data-scene-code="FOTO-02"
+              data-scene-label="Técnico a fazer diagnóstico eletrónico com máquina"
+            />
+            <figcaption class="photo-meta">
+              <span class="mono-xs">DIAGNÓSTICO MULTIMARCA</span>
+              <span class="mono-xs">OBD · LIVE DATA</span>
+            </figcaption>
+          </figure>
+
+          <!-- Cena real sugerida: bancada de ferramentas arrumadas por medida -->
+          <figure class="photo-frame workshop-photo-sub">
+            <img
+              src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&q=85"
+              alt="Bancada de ferramentas mecânicas limpas e organizadas por ordem de medida"
+              class="tech-img"
+              loading="lazy"
+              data-scene-code="FOTO-03"
+              data-scene-label="Bancada de ferramentas arrumadas por medida"
+            />
+            <figcaption class="photo-meta">
+              <span class="mono-xs">BANCADA &amp; BINÁRIOS</span>
+              <span class="mono-xs">ORDEM TÉCNICA</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bloco de Transparência / Prova Social Real (fundo escuro #1C1F24) -->
+    <section class="transparency-band" id="transparencia">
+      <div class="container">
+        <div class="transparency-top">
+          <div class="commitment-block">
+            <p class="section-kicker kicker-light">04 // COMPROMISSO DE TRANSPARÊNCIA</p>
+            <blockquote class="commitment-quote">
+              “Não trocamos peças à tentativa. Se um componente ainda cumpre a função, fica no carro. Se precisar de troca, mostramos-te a folga na bancada ou em vídeo por WhatsApp antes de encomendar.”
+            </blockquote>
+            <p class="commitment-by">— Direção técnica · Oficina Calibre</p>
+          </div>
+
+          <div class="rating-panel" aria-label="Classificação Google Reviews">
+            <div class="rating-score">4,8<span>/5</span></div>
+            <div class="rating-stars" aria-hidden="true">★★★★★</div>
+            <p class="rating-meta">142 avaliações verificadas<br>Google Reviews (exemplo)</p>
           </div>
         </div>
 
-        <figure class="photo-slot slot-bancada">
-          <img id="bancada-img" src="bancada.jpg" alt="Bancada técnica e ferramentas de precisão na Auto Nogueira">
-          <figcaption class="photo-placeholder" id="bancada-fallback" hidden>
-            <span class="mono placeholder-file">bancada.jpg</span>
-            <span class="placeholder-desc">Proporção 3:2 — Enquadramento sugerido: bancada de ferramentas, torquímetro ou máquina de diagnóstico junto a uma viatura.</span>
-          </figcaption>
-        </figure>
+        <div class="reviews-grid">
+          <article class="review-item">
+            <div class="review-head">
+              <span class="review-author">Mário R.</span>
+              <span class="review-stars" aria-label="5 em 5 estrelas">★★★★★</span>
+            </div>
+            <p class="review-text">
+              “Resolveram o barulho na suspensão dianteira esquerda que outra oficina não encontrou em duas visitas. Mostraram-me o casquilho gasto na bancada antes de montar o novo.”
+            </p>
+            <span class="review-tag">SRV-03 · Travões e Suspensão</span>
+          </article>
+
+          <article class="review-item">
+            <div class="review-head">
+              <span class="review-author">Carla S.</span>
+              <span class="review-stars" aria-label="5 em 5 estrelas">★★★★★</span>
+            </div>
+            <p class="review-text">
+              “Revisão anual feita no próprio dia. Enviaram o orçamento discriminado por WhatsApp a meio da manhã e a fatura final bateu certo ao cêntimo com o que aprovaram.”
+            </p>
+            <span class="review-tag">SRV-01 · Revisão e Manutenção</span>
+          </article>
+
+          <article class="review-item">
+            <div class="review-head">
+              <span class="review-author">Tiago F.</span>
+              <span class="review-stars" aria-label="5 em 5 estrelas">★★★★★</span>
+            </div>
+            <p class="review-text">
+              “Luz de motor acesa e perda de potência em autoestrada. Ligaram à máquina, testaram a válvula EGR e foram diretos no diagnóstico em vez de sugerirem trocar metade do motor.”
+            </p>
+            <span class="review-tag">SRV-02 · Diagnóstico Eletrónico</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Secção de Pedido Rápido (Formulário funcional + Morada/Mapa) -->
+    <section class="section" id="orcamento">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">05 // ORÇAMENTO &amp; LOCALIZAÇÃO</p>
+            <h2 class="section-title">Pedido rápido de orçamento ou marcação</h2>
+          </div>
+          <p class="section-note">
+            Se tiveres o carro imobilizado ou uma luz vermelha acesa no painel, liga diretamente antes de circular.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Coluna esquerda: morada, coordenadas, horários e acesso rápido -->
+          <div class="location-panel">
+            <div class="map-card">
+              <div class="map-grid-bg" aria-hidden="true"></div>
+              <div class="map-card-content">
+                <span class="mono-xs map-coords">39.1538° N, 8.7867° W</span>
+                <p class="map-title">Zona Industrial do Cartaxo · Lote 14</p>
+                <p class="map-desc">2070-218 Cartaxo · A 3 min da saída da EN3, com parqueamento à porta para entrega e recolha de viaturas.</p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Zona+Industrial+do+Cartaxo"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm map-btn"
+                >
+                  Abrir rota no Google Maps ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-specs">
+              <div class="spec-line">
+                <span class="spec-key">TELEFONE</span>
+                <a href="tel:+351243000000" class="spec-val spec-link">+351 243 000 000</a>
+              </div>
+              <div class="spec-line">
+                <span class="spec-key">WHATSAPP</span>
+                <a
+                  href="https://wa.me/351910000000?text=Ol%C3%A1%20Oficina%20Calibre%2C%20preciso%20de%20um%20or%C3%A7amento%2Fdiagn%C3%B3stico."
+                  target="_blank"
+                  rel="noopener"
+                  class="spec-val spec-link"
+                >
+                  +351 910 000 000 (direto) ↗
+                </a>
+              </div>
+              <div class="spec-line">
+                <span class="spec-key">EMAIL</span>
+                <a href="mailto:geral@oficinacalibre.pt" class="spec-val spec-link">geral@oficinacalibre.pt</a>
+              </div>
+              <div class="spec-line">
+                <span class="spec-key">HORÁRIO</span>
+                <span class="spec-val">Seg–Sex: 08h30–18h30<br>Sáb: 09h00–13h00 · Dom: Encerrado</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna direita: formulário minimalista sem fricção -->
+          <div class="form-panel">
+            <form id="quote-form" novalidate>
+              <div class="form-header">
+                <span class="mono-xs">FORM // PED-RAPIDO</span>
+                <span class="mono-xs text-accent">SEM COMPROMISSO</span>
+              </div>
+
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Nome *</span>
+                  <input type="text" id="req-name" name="name" placeholder="Ex.: João Mendes" autocomplete="name" required />
+                </label>
+
+                <label class="field">
+                  <span>Telemóvel *</span>
+                  <input type="tel" id="req-phone" name="phone" placeholder="912 345 678" inputmode="tel" autocomplete="tel" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Matrícula ou Marca / Modelo / Ano *</span>
+                <input
+                  type="text"
+                  id="req-vehicle"
+                  name="vehicle"
+                  placeholder="Ex.: AA-00-AA · ou VW Golf 1.6 TDI 2016"
+                  class="input-mono"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span>O que precisa ou que sintoma nota? *</span>
+                <textarea
+                  id="req-details"
+                  name="details"
+                  rows="4"
+                  placeholder="Ex.: Barulho metálico ao travar a baixa velocidade, revisão dos 120 000 km ou luz de motor acesa."
+                  required
+                ></textarea>
+              </label>
+
+              <p class="form-error" id="form-error" role="alert"></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-full">
+                  Enviar pedido de orçamento
+                </button>
+              </div>
+
+              <p class="form-reassurance">
+                Respondemos em poucas horas com uma estimativa ou agendamento.
+              </p>
+            </form>
+
+            <!-- Confirmação funcional após submissão -->
+            <div class="quote-result" id="quote-result" hidden aria-live="polite">
+              <div class="result-head">
+                <span class="mono-xs result-badge">PEDIDO REGISTADO (DEMO)</span>
+                <span class="mono-xs" id="quote-ref">ORC-2026-000</span>
+              </div>
+              <h3>Resumo pronto para envio</h3>
+              <p class="result-intro">
+                Como este é um protótipo frontal sem servidor, podes enviar já este pedido formatado por WhatsApp ou copiá-lo:
+              </p>
+              <pre class="result-summary" id="quote-summary-text"></pre>
+              <div class="result-actions">
+                <a href="#" id="wa-send-btn" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                  Abrir resumo no WhatsApp ↗
+                </a>
+                <button type="button" id="copy-summary-btn" class="btn btn-secondary btn-full">
+                  Copiar texto do pedido
+                </button>
+                <button type="button" id="new-quote-btn" class="service-link result-reset">
+                  ← Alterar dados ou fazer novo pedido
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Bloco 5: Rodapé -->
-  <footer id="contactos" class="site-footer">
+  <!-- 8. Footer sóbrio -->
+  <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="footer-brand">Auto Nogueira</p>
-        <p id="footer-address">Rua da Ferraria, n.º 24, Pavilhão B — 2005-000 Santarém, Portugal</p>
-        <p class="mono footer-hours">Seg–Sex: 08h30–12h30 · 14h00–18h30 | Sáb: 08h30–12h30 | Dom: Encerrado</p>
-        <p class="footer-note-muted">Atendimento por marcação. Sem serviço de reboque.</p>
+        <div class="footer-brand">OFICINA CALIBRE</div>
+        <p class="footer-desc">
+          Mecânica geral, diagnóstico eletrónico e revisões multimarca. Zona Industrial do Cartaxo, Lote 14, 2070-218 Cartaxo.
+        </p>
+        <p class="mono-xs footer-nif">NIF: 000 000 000 (exemplo)</p>
       </div>
 
-      <div class="footer-contacts">
-        <p>Telefone: <a id="footer-phone" class="mono text-link" href="tel:+351243000000">+351 243 000 000</a></p>
-        <p>Telemóvel / WhatsApp: <a id="footer-mobile" class="mono text-link" href="tel:+351910000000">+351 910 000 000</a></p>
-        <p>E-mail: <a id="footer-email" class="text-link" href="mailto:oficina@exemplo-factor5.pt">oficina@exemplo-factor5.pt</a></p>
-        <p><a id="footer-wa-link" class="text-link" href="#contactos">Enviar mensagem por WhatsApp</a></p>
+      <div>
+        <h3 class="footer-title">HORÁRIO</h3>
+        <p class="footer-mono">
+          Seg–Sex: 08h30–18h30<br>
+          Sáb: 09h00–13h00<br>
+          Dom e Feriados: Encerrado
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-title">NAVEGAÇÃO</h3>
+        <ul class="footer-links">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#processo">Como Trabalhamos</a></li>
+          <li><a href="#oficina">A Oficina</a></li>
+          <li><a href="#orcamento">Pedir Orçamento</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">ACESSO DIRETO</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+351243000000">+351 243 000 000</a></li>
+          <li><a href="https://wa.me/351910000000" target="_blank" rel="noopener">WhatsApp direto ↗</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Zona+Industrial+do+Cartaxo" target="_blank" rel="noopener">Google Maps ↗</a></li>
+        </ul>
       </div>
     </div>
 
-    <div class="container footer-legal">
-      <p>Conceito demonstrativo — Portefólio Factor 5</p>
-      <p>Morada, contactos e valores indicativos fictícios.</p>
+    <div class="container footer-bottom">
+      <span>© 2026 Oficina Calibre · Protótipo com dados ilustrativos (substituir antes de publicar).</span>
+      <a href="#topo">Topo ↑</a>
     </div>
   </footer>
 
-  <!-- Barra compacta fixa em telemóvel quando há serviços selecionados -->
-  <div class="mobile-bar" id="mobile-bar" hidden>
-    <span class="mono" id="mobile-bar-text">0 serviços</span>
-    <a href="#marcacao" id="mobile-bar-link" class="btn btn-primary btn-sm">Concluir pedido</a>
+  <!-- Barra fixa discreta no fundo do ecrã em telemóvel -->
+  <div class="mobile-action-bar" aria-label="Ações rápidas">
+    <a href="tel:+351243000000" class="mob-btn mob-btn-call">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.19a2 2 0 0 1 2.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>Ligar</span>
+    </a>
+    <a href="#orcamento" class="mob-btn mob-btn-quote">
+      <span>WhatsApp / Orçamento</span>
+      <span aria-hidden="true">→</span>
+    </a>
   </div>
 </body>
 </html>
